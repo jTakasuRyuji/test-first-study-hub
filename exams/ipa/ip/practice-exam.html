@@ -501,6 +501,97 @@
   .ref-link:hover { filter: brightness(0.95); }
   .ref-link.repo-link { background: var(--primary); border-color: var(--primary); color: #fff; }
 
+/* === VENDOR_CBT_CSS_START === */
+  /* IPA / CBT-Solutions Official 2-Pane Split CBT UI */
+  :root {
+    --hdr-bg: #1b365d;
+    --subbar-bg: #e6ecf5;
+    --accent: #f59e0b;
+    --accent-text: #111827;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #b8c5d6;
+  }
+  header.cbt-top {
+    background: #1b365d; border-bottom: 3px solid #0f2340; padding: 0.45rem 1rem;
+  }
+  .ipa-end-btn {
+    background: #dc2626; color: #fff; border: 1px solid #fca5a5; border-radius: 4px;
+    padding: 0.28rem 0.8rem; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  }
+  .ipa-end-btn:hover { background: #b91c1c; }
+  .cbt-subbar {
+    background: #e6ecf5; color: #1b365d; border-bottom: 1px solid #b8c5d6;
+  }
+  .cbt-subbar .tool-btn {
+    background: #ffffff; color: #1b365d; border: 1px solid #94a3b8; font-weight: 700;
+  }
+  .cbt-subbar .tool-btn.active { background: #f59e0b; color: #111827; border-color: #d97706; }
+  body.high-contrast .cbt-subbar { background: #1e293b; color: #e2e8f0; }
+  body.high-contrast .cbt-subbar .tool-btn { background: #334155; color: #fff; }
+
+  /* Official IPA 2-Pane Split Layout: Left=問題文の表示欄, Right=解答選択欄（ア〜エ） */
+  body.ipa-exam-active #exam-workspace {
+    max-width: none; margin: 0; padding: 0.6rem 0.75rem 4.8rem;
+  }
+  .ipa-split-wrap {
+    display: flex; align-items: stretch; gap: 0;
+    height: calc(100vh - 178px); min-height: 440px;
+    border: 2px solid #94a3b8; border-radius: 4px; background: var(--surface); overflow: hidden;
+  }
+  .ipa-pane-left {
+    width: 56%; min-width: 26%; max-width: 74%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .ipa-pane-right {
+    flex: 1; min-width: 26%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .ipa-pane-hdr {
+    background: #dbe4f0; color: #1b365d; font-size: 0.8rem; font-weight: 800;
+    padding: 0.35rem 0.8rem; border-bottom: 1px solid #b8c5d6;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  body.high-contrast .ipa-pane-hdr { background: #263547; color: #e2e8f0; }
+  .ipa-pane-body { padding: 1.15rem 1.3rem; overflow-y: auto; flex: 1; }
+  .ipa-splitter {
+    width: 10px; flex-shrink: 0; background: #cbd5e1; cursor: col-resize;
+    display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none;
+    border-left: 1px solid #94a3b8; border-right: 1px solid #94a3b8;
+  }
+  .ipa-splitter:hover, .ipa-splitter.dragging { background: #60a5fa; }
+  .ipa-splitter::after { content: "⋮"; color: #334155; font-weight: 900; font-size: 1rem; }
+
+  .ipa-unselect-hint {
+    font-size: 0.75rem; color: var(--muted); background: var(--surface-alt);
+    border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.6rem; margin-bottom: 0.7rem;
+  }
+  .opt-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.75rem; height: 1.75rem; border-radius: 3px;
+    background: #e6ecf5; color: #1b365d; font-weight: 900; margin-right: 0.35rem; flex-shrink: 0;
+  }
+  .opt-label:has(input:checked) .opt-letter { background: #1d4ed8; color: #fff; }
+  .opt-label:has(input:checked) { background: #eff6ff; border-color: #1d4ed8; border-width: 2px; }
+
+  footer.cbt-bottom {
+    background: #1b365d; border-top: 2px solid #0f2340;
+  }
+  .ipa-flag-footer {
+    display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-weight: 700;
+    font-size: 0.86rem; cursor: pointer; padding: 0.3rem 0.65rem; border-radius: 4px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+  }
+  .ipa-flag-footer.marked { background: #f59e0b; color: #111827; border-color: #fbbf24; }
+
+  @media (max-width: 780px) {
+    .ipa-split-wrap { flex-direction: column; height: auto; }
+    .ipa-pane-left { width: 100% !important; max-width: none; border-bottom: 2px solid #94a3b8; }
+    .ipa-splitter { display: none; }
+  }
+/* === VENDOR_CBT_CSS_END === */
 </style>
 </head>
 <body>
@@ -518,6 +609,8 @@
     </button>
   </div>
 </header>
+<!-- VENDOR_CBT_HTML_START -->
+<!-- VENDOR_CBT_HTML_END -->
 
 <div class="cbt-subbar hidden" id="cbt-subbar">
   <div class="subbar-group">
@@ -544,7 +637,7 @@
   <section class="card">
     <h2 style="margin:0 0 0.35rem;" id="start-heading"></h2>
     <p style="color:var(--muted); margin:0 0 1rem; font-size:0.93rem;">
-      Pearson VUE 等の本番 CBT に限りなく近づけた模擬試験環境です。右クリックでの選択肢取り消し線、問題文ハイライト、メモ帳、タイマー非表示切替、最終 Item Review 画面を備えています。
+      IPA（情報処理推進機構）× CBT-Solutions 本番試験画面を忠実に再現した模擬試験環境です。<strong>左ペイン「問題文の表示欄」・右ペイン「解答選択欄（ア〜エ）」の独立スクロール＆境界ドラッグ可変レイアウト</strong>、再クリック選択解除、右上「試験終了」ボタンを備えています。
     </p>
 
     <div class="meta-grid">
@@ -1527,6 +1620,138 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// === VENDOR_CBT_JS_START ===
+(function initIpaCbtsSplitUI() {
+  const KANA = ["ア", "イ", "ウ", "エ", "オ", "カ"];
+  const ws = $("exam-workspace");
+  const qBox = ws.querySelector(".question-box");
+
+  // Add Examinee ID & top-right red 試験終了 button in header
+  const topRight = document.querySelector("header.cbt-top .top-right");
+  const endBtn = document.createElement("button");
+  endBtn.type = "button";
+  endBtn.className = "ipa-end-btn hidden";
+  endBtn.id = "ipa-btn-end-top";
+  endBtn.textContent = "試験終了";
+  endBtn.addEventListener("click", openFinishDialog);
+  topRight.appendChild(endBtn);
+
+  // Add 後で見直す checkbox to bottom bar
+  const navLeft = document.querySelector("#exam-footer .nav-btn-group");
+  const flagLbl = document.createElement("label");
+  flagLbl.className = "ipa-flag-footer";
+  flagLbl.id = "ipa-flag-footer";
+  flagLbl.innerHTML = `<input type="checkbox" id="ipa-flag-cb"> <span>後で見直す</span>`;
+  navLeft.prepend(flagLbl);
+  $("ipa-flag-cb").addEventListener("change", () => $("btn-flag-top").click());
+
+  // Build Official IPA 2-Pane Split Layout inside #exam-workspace
+  const splitWrap = document.createElement("div");
+  splitWrap.className = "ipa-split-wrap";
+  splitWrap.innerHTML = `
+    <div class="ipa-pane-left" id="ipa-pane-left">
+      <div class="ipa-pane-hdr"><span>📄 問題文の表示欄</span><span style="font-weight:600; font-size:0.74rem;">独立スクロール可</span></div>
+      <div class="ipa-pane-body" id="ipa-left-body"></div>
+    </div>
+    <div class="ipa-splitter" id="ipa-splitter" title="左右にドラッグして表示幅を変更できます（IPA 本番 CBT 仕様）" role="separator" aria-orientation="vertical"></div>
+    <div class="ipa-pane-right" id="ipa-pane-right">
+      <div class="ipa-pane-hdr"><span>✍ 解答選択欄（ア〜エ）</span><span style="font-weight:600; font-size:0.74rem;">再クリックで選択解除可</span></div>
+      <div class="ipa-pane-body" id="ipa-right-body">
+        <div class="ipa-unselect-hint">💡 本番 IPA CBT 仕様：選択済みの記号（ア〜エ）をもう一度クリックすると<strong>未解答に解除</strong>できます。境界バーをドラッグして問題文と解答欄の幅を調整できます。</div>
+      </div>
+    </div>
+  `;
+  const leftBody = splitWrap.querySelector("#ipa-left-body");
+  const rightBody = splitWrap.querySelector("#ipa-right-body");
+
+  // Move elements into left/right panes
+  leftBody.appendChild(qBox.querySelector(".q-meta-row"));
+  leftBody.appendChild($("q-text"));
+  leftBody.appendChild($("study-controls"));
+  leftBody.appendChild($("study-feedback"));
+
+  rightBody.appendChild($("options-list"));
+  rightBody.appendChild($("multi-warn"));
+  rightBody.appendChild(qBox.querySelector(".conf-bar"));
+
+  qBox.replaceWith(splitWrap);
+
+  // Draggable vertical splitter
+  const splitter = $("ipa-splitter");
+  const leftPane = $("ipa-pane-left");
+  let dragging = false;
+  splitter.addEventListener("pointerdown", (e) => {
+    dragging = true; splitter.classList.add("dragging"); splitter.setPointerCapture(e.pointerId);
+  });
+  splitter.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const rect = splitWrap.getBoundingClientRect();
+    const pct = Math.min(74, Math.max(26, ((e.clientX - rect.left) / rect.width) * 100));
+    leftPane.style.width = pct + "%";
+  });
+  splitter.addEventListener("pointerup", () => { dragging = false; splitter.classList.remove("dragging"); });
+  splitter.addEventListener("pointercancel", () => { dragging = false; splitter.classList.remove("dragging"); });
+
+  // Rename buttons to authentic Japanese CBTS labels
+  $("btn-prev").textContent = "◀ 前の問題";
+  $("btn-open-review").textContent = "📋 問題一覧";
+
+  const origStart = startExam;
+  startExam = function(...args) {
+    origStart.apply(this, args);
+    document.body.classList.add("ipa-exam-active");
+    endBtn.classList.remove("hidden");
+  };
+
+  const origRender = renderQuestion;
+  renderQuestion = function(...args) {
+    origRender.apply(this, args);
+    if (!state) return;
+    const q = state.questions[state.index];
+    $("hdr-qcount").textContent = `問 ${state.index + 1} / ${state.questions.length}`;
+    $("btn-next").textContent = state.index === state.questions.length - 1 ? "問題一覧へ ▶" : "次の問題 ▶";
+    const flg = state.flags.has(q.id);
+    $("ipa-flag-cb").checked = flg;
+    $("ipa-flag-footer").classList.toggle("marked", flg);
+    $("btn-flag-top").textContent = flg ? "⚑ 後で見直す（設定中）" : "⚑ 後で見直す";
+
+    // Convert option letters A/B/C/D -> ア/イ/ウ/エ AND enable click-again-to-unselect for single-choice!
+    const rows = $("options-list").querySelectorAll(".opt-row");
+    rows.forEach((row, idx) => {
+      const letterEl = row.querySelector(".opt-letter");
+      if (letterEl && KANA[idx]) letterEl.textContent = KANA[idx];
+      const inp = row.querySelector("input[type='radio']");
+      if (inp) {
+        inp.addEventListener("click", () => {
+          const cur = state.answers[q.id] || [];
+          if (inp.dataset.wasChecked === "1") {
+            inp.checked = false;
+            inp.dataset.wasChecked = "0";
+            state.answers[q.id] = [];
+            updateTimerUI();
+          } else {
+            rows.forEach(r => {
+              const ri = r.querySelector("input[type='radio']");
+              if (ri) ri.dataset.wasChecked = "0";
+            });
+            inp.dataset.wasChecked = "1";
+          }
+        });
+        if (inp.checked) inp.dataset.wasChecked = "1";
+      }
+    });
+    leftBody.scrollTop = 0;
+    rightBody.scrollTop = 0;
+  };
+
+  const origFinish = finishExam;
+  finishExam = function(...args) {
+    document.body.classList.remove("ipa-exam-active");
+    endBtn.classList.add("hidden");
+    origFinish.apply(this, args);
+  };
+})();
+// === VENDOR_CBT_JS_END ===
 loadExamMeta(currentExamKey);
 </script>
 </body>

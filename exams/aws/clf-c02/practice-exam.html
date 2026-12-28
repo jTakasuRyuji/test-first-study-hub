@@ -501,6 +501,79 @@
   .ref-link:hover { filter: brightness(0.95); }
   .ref-link.repo-link { background: var(--primary); border-color: var(--primary); color: #fff; }
 
+/* === VENDOR_CBT_CSS_START === */
+  /* Pearson VUE / OnVUE Official AWS Exam UI */
+  :root {
+    --hdr-bg: #005a9c;
+    --subbar-bg: #dce7f3;
+    --accent: #ff9900;
+    --accent-text: #111827;
+    --primary: #005a9c;
+    --primary-hover: #00447c;
+    --primary-soft: #eef5fc;
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-alt: #f5f8fb;
+    --border: #b8c9dc;
+  }
+  header.cbt-top {
+    background: linear-gradient(180deg, #0066b2 0%, #004e8c 100%);
+    border-bottom: 3px solid #ff9900;
+    padding: 0.5rem 1.25rem;
+  }
+  .cbt-subbar {
+    background: #dce7f3;
+    color: #102a43;
+    border-bottom: 2px solid #9fb8d4;
+    padding: 0.4rem 1.25rem;
+  }
+  .cbt-subbar .tool-btn {
+    background: #ffffff;
+    color: #0b3558;
+    border: 1px solid #8aa9c7;
+    font-weight: 700;
+  }
+  .cbt-subbar .tool-btn:hover { background: #eaf2fa; }
+  .cbt-subbar .tool-btn.active { background: #d97706; color: #fff; border-color: #b45309; }
+  body.high-contrast .cbt-subbar { background: #1e293b; color: #e2e8f0; }
+  body.high-contrast .cbt-subbar .tool-btn { background: #334155; color: #fff; border-color: #64748b; }
+
+  .question-box {
+    border: 1px solid #a9bfd6;
+    border-top: 4px solid #005a9c;
+    border-radius: 3px;
+  }
+  footer.cbt-bottom {
+    background: linear-gradient(180deg, #005a9c 0%, #004275 100%);
+    border-top: 2px solid #00335c;
+  }
+  footer.cbt-bottom .btn-accent {
+    background: #ff9900; color: #111827; border-color: #e68a00; font-weight: 800;
+  }
+
+  /* OnVUE Whiteboard Popover Dialog */
+  #aws-whiteboard-dialog {
+    border: 2px solid #005a9c; border-radius: 6px; padding: 0; width: min(640px, 95vw);
+    background: var(--surface); color: var(--text); box-shadow: 0 12px 36px rgba(0,0,0,0.32);
+    overscroll-behavior: contain;
+  }
+  .wb-hdr {
+    background: #005a9c; color: #fff; padding: 0.5rem 0.8rem;
+    display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; font-weight: 800;
+  }
+  .wb-toolbar {
+    display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+    padding: 0.45rem 0.7rem; background: #dce7f3; border-bottom: 1px solid #a9bfd6;
+  }
+  .wb-btn {
+    padding: 0.22rem 0.55rem; border: 1px solid #8aa9c7; border-radius: 3px;
+    background: #fff; color: #102a43; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .wb-btn.active { background: #005a9c; color: #fff; border-color: #00335c; }
+  #whiteboard-canvas {
+    display: block; width: 100%; height: 280px; background: #ffffff; cursor: crosshair; touch-action: none;
+  }
+/* === VENDOR_CBT_CSS_END === */
 </style>
 </head>
 <body>
@@ -518,6 +591,23 @@
     </button>
   </div>
 </header>
+<!-- VENDOR_CBT_HTML_START -->
+<dialog id="aws-whiteboard-dialog" popover="manual" aria-labelledby="wb-title">
+  <div class="wb-hdr">
+    <span id="wb-title">🎨 Pearson VUE OnVUE ホワイトボード（手書き＆メモ）</span>
+    <button type="button" popovertarget="aws-whiteboard-dialog" popovertargetaction="hide" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:3px;padding:0.15rem 0.55rem;cursor:pointer;font-weight:700;">閉じる</button>
+  </div>
+  <div class="wb-toolbar">
+    <button type="button" class="wb-btn active" data-wb-color="#111827">🖊 黒ペン</button>
+    <button type="button" class="wb-btn" data-wb-color="#005a9c">🖊 青ペン</button>
+    <button type="button" class="wb-btn" data-wb-color="#c62828">🖊 赤ペン</button>
+    <button type="button" class="wb-btn" data-wb-color="#ffffff" data-wb-width="16">🧹 消しゴム</button>
+    <button type="button" class="wb-btn" id="wb-clear">🗑 全消去</button>
+    <span style="margin-left:auto; font-size:0.74rem; color:#334e68;">アーキテクチャ図・CIDR 計算にどうぞ</span>
+  </div>
+  <canvas id="whiteboard-canvas" width="620" height="280"></canvas>
+</dialog>
+<!-- VENDOR_CBT_HTML_END -->
 
 <div class="cbt-subbar hidden" id="cbt-subbar">
   <div class="subbar-group">
@@ -544,7 +634,7 @@
   <section class="card">
     <h2 style="margin:0 0 0.35rem;" id="start-heading"></h2>
     <p style="color:var(--muted); margin:0 0 1rem; font-size:0.93rem;">
-      Pearson VUE 等の本番 CBT に限りなく近づけた模擬試験環境です。右クリックでの選択肢取り消し線、問題文ハイライト、メモ帳、タイマー非表示切替、最終 Item Review 画面を備えています。
+      Pearson VUE / OnVUE 本番 AWS 認定試験 UI を再現した模擬試験環境です。上部ブルーヘッダー＋スチールブルー操作バー、手書き対応の OnVUE ホワイトボード、右クリック消去線、ハイライト、最終 Item Review 画面を備えています。
     </p>
 
     <div class="meta-grid">
@@ -1527,6 +1617,51 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// === VENDOR_CBT_JS_START ===
+(function initPearsonVueAwsUI() {
+  // Add OnVUE Whiteboard button to subbar
+  const grp = document.querySelector("#cbt-subbar .subbar-group");
+  if (grp) {
+    const wbBtn = document.createElement("button");
+    wbBtn.type = "button";
+    wbBtn.className = "tool-btn";
+    wbBtn.setAttribute("popovertarget", "aws-whiteboard-dialog");
+    wbBtn.textContent = "🎨 OnVUE ホワイトボード";
+    grp.appendChild(wbBtn);
+  }
+  // Wire HTML5 Canvas freehand drawing
+  const canvas = $("whiteboard-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let drawing = false, penColor = "#111827", penWidth = 2.5;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / r.width, scaleY = canvas.height / r.height;
+    return { x: (e.clientX - r.left) * scaleX, y: (e.clientY - r.top) * scaleY };
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    drawing = true; canvas.setPointerCapture(e.pointerId);
+    const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = penWidth;
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+  });
+  canvas.addEventListener("pointerup", () => { drawing = false; });
+  canvas.addEventListener("pointercancel", () => { drawing = false; });
+
+  document.querySelectorAll("[data-wb-color]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      penColor = btn.dataset.wbColor;
+      penWidth = Number(btn.dataset.wbWidth || 2.5);
+      document.querySelectorAll("[data-wb-color]").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+  $("wb-clear").addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+})();
+// === VENDOR_CBT_JS_END ===
 loadExamMeta(currentExamKey);
 </script>
 </body>
