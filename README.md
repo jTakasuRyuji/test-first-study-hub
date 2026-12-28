@@ -1,5 +1,7 @@
 # Test-First Study Hub（テスト勉強の入口はこちら）
 
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
+
 > [!TIP]
 > **『テストファースト学習法』公式コンパニオン・全13資格CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
@@ -39,6 +41,23 @@
 | **FP技能検定** | FP2級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
 | **IPA 情報処理** | ITパスポート（2027新制度対応） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
 | **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+
+---
+
+## 💖 パトロン・スポンサー募集（GitHub Sponsors）
+
+全 13 資格・771 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+
+👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
+
+### パトロン特典
+1. **🏆 ハブ＆README へのスポンサー／応援者クレジット掲載**  
+   ご希望のお名前（ハンドルネーム／企業名）および GitHub・X 等のリンクを、[ハブトップ画面](https://jtakasuryuji.github.io/test-first-study-hub/)と本 `README.md` へ掲載します。
+2. **🗳 新資格・シラバス更新の優先リクエスト権**  
+   追加してほしい資格や最新シラバス・法改正の優先反映を、[スポンサー優先リクエストフォーム](https://github.com/jTakasuRyuji/test-first-study-hub/issues/new?template=sponsor-exam-request.md)から直接リクエストいただけます。
+
+### ✨ Sponsors & Patrons（応援者一覧）
+> 現在、最初のパトロン様を募集中です！ご支援いただいた方のお名前・リンクを感謝とともにここへ掲載いたします。
 
 ---
 
