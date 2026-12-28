@@ -39,3 +39,13 @@
 | **FP技能検定** | FP2級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
 | **IPA 情報処理** | ITパスポート（2027新制度対応） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
 | **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+
+---
+
+## 免責事項（Disclaimer / ナレッジ基準日：2026年12月）
+
+> [!NOTE]
+> - 本リポジトリおよび各試験シミュレーターに収録・構成している模擬問題・解説・学習ガイドは、**2026年12月時点のナレッジ（知識カットオフ）**に基づき独自作問・整理したものです。
+> - クラウドサービスの名称・仕様変更、税制・社会保険等の法改正（FP）、および各試験団体の最新シラバス・出題形式・CBT 画面仕様は随時更新される可能性があるため、受験前には必ず各公式試験ガイドをご確認ください。
+> - 本プロジェクトは学習支援を目的とした非公式の演習環境であり、各試験実施団体およびテスト配信ベンダー（AWS / Microsoft / Google Cloud / 日本FP協会・きんざい / IPA / Pearson VUE / CBT-Solutions 等）とは一切関係ありません。
+
