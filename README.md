@@ -1,5 +1,7 @@
 # Test-First Study Hub（テスト勉強の入口はこちら）
 
+[![Test-First Study Hub — はじめる / Start](./og-image.jpg)](https://jtakasuryuji.github.io/test-first-study-hub/)
+
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
@@ -7,6 +9,23 @@
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
 参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全13資格・771問** の統合学習ガイド＆本番CBTスプリントハブです。
+
+---
+
+## 画面イメージ（実画面スクリーンショット）
+
+### 🎫 トップページ「きっぷうりば」（5路線・13資格 切符発券 UI）
+![トップページ きっぷうりば](./docs/images/screen_hub_ticket_machine.png)
+
+### 🖥 各試験ベンダー公式 CBT 再現画面
+
+| Microsoft Azure（Microsoft Exam Sandbox ＋ Microsoft Learn 分割参照） | AWS（Pearson VUE ＋ OnVUE 手書きホワイトボード） |
+| :---: | :---: |
+| ![Azure Microsoft Exam Sandbox](./docs/images/screen_azure_ms_sandbox.png) | ![AWS Pearson VUE OnVUE](./docs/images/screen_aws_pearson_onvue.png) |
+
+| IPA 情報処理（CBTS 左：問題文／右：ア〜エ 2ペイン可変） | FP 技能検定（CBTS 60問グリッド＋画面電卓） |
+| :---: | :---: |
+| ![IPA CBTS 2ペイン](./docs/images/screen_ipa_cbts_split.png) | ![FP CBTS 画面電卓](./docs/images/screen_fp_cbts_calc.png) |
 
 ---
 
