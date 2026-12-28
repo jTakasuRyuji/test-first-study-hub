@@ -3,19 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>テスト勉強の入口はこちら｜Test-First Study Hub（『テストファースト学習法』連動・全13資格CBTハブ）</title>
+<title>きっぷうりば｜テスト勉強の入口はこちら — Test-First Study Hub（『テストファースト学習法』連動）</title>
+<meta name="description" content="駅の切符売り場のように資格を選んで、今すぐ「まず10問・初期診断」から乗車！著書『テストファースト学習法』連動・全13資格771問の本番CBT＆AI弱点分析ハブ（登録不要・無料）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jtakasuryuji.github.io/test-first-study-hub/">
+<meta property="og:title" content="きっぷうりば｜テスト勉強の入口はこちら — Test-First Study Hub">
+<meta property="og:description" content="AWS / Azure / Google Cloud / FP3・2級 / IPA（ITパスポート・基本情報）全13資格771問。登録不要・まず10問診断→6象限→AI弱点分析で合格ライン+20%へ！">
+<meta property="og:image" content="https://jtakasuryuji.github.io/test-first-study-hub/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="きっぷうりば｜テスト勉強の入口はこちら — Test-First Study Hub">
+<meta name="twitter:description" content="著書『テストファースト学習法』連動。駅の券売機UIで全13資格771問の本番CBT＆AI弱点分析を今すぐ体験！">
+<meta name="twitter:image" content="https://jtakasuryuji.github.io/test-first-study-hub/og-image.jpg">
 <style>
   :root {
-    --bg: #f4f7fb;
+    --station-navy: #0d1f3c;
+    --station-navy-2: #16325c;
+    --bezel: #1f2937;
+    --bezel-light: #334155;
+    --screen-bg: #dbe6f2;
+    --bg: #edf2f7;
     --surface: #ffffff;
-    --surface-2: #f8fafc;
     --ink: #0f172a;
     --muted: #475569;
     --border: #cbd5e1;
-    --brand: #1d4ed8;
-    --brand-dark: #0f2340;
-    --accent: #d97706;
-    --ok: #15803d;
+    --jr-green: #008b47;
+    --jr-green-dark: #006633;
+    --line-aws: #ea580c;
+    --line-azure: #0284c7;
+    --line-gc: #16a34a;
+    --line-fp: #7c3aed;
+    --line-ipa: #0d9488;
+    --ticket-cream: #f7f2df;
+    --ticket-border: #c9b98c;
     --danger: #dc2626;
   }
   * { box-sizing: border-box; }
@@ -24,152 +43,317 @@
     font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
-  /* ===== Hero ===== */
-  .hero {
-    background: linear-gradient(135deg, #0f2340 0%, #1d4ed8 65%, #0284c7 100%);
+  /* ===== Station Overhead Signboard ===== */
+  .signboard {
+    background: var(--station-navy);
     color: #fff;
-    padding: 2.5rem 1.25rem 2.2rem;
+    border-bottom: 5px solid #f59e0b;
+    position: relative;
+    overflow: hidden;
   }
-  .hero-inner { max-width: 1120px; margin: 0 auto; }
-  .hero-kicker {
-    display: inline-block;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.32);
-    border-radius: 999px;
-    padding: 0.22rem 0.85rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
+  .sign-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 0 1.25rem;
   }
-  .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.65rem, 3.5vw, 2.35rem); line-height: 1.25; }
-  .hero p { margin: 0; max-width: 780px; color: #e2e8f0; font-size: 0.98rem; }
-
-  .flow-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 0.8rem;
-    margin-top: 1.5rem;
+  .line-stripes {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
   }
-  .flow-card {
-    background: rgba(255,255,255,0.11);
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-  }
-  .flow-step { font-size: 0.76rem; font-weight: 800; color: #fde68a; letter-spacing: 0.04em; }
-  .flow-title { font-size: 0.98rem; font-weight: 800; margin: 0.15rem 0 0.25rem; }
-  .flow-desc { font-size: 0.82rem; color: #e2e8f0; margin: 0; }
-
-  /* ===== Main Container ===== */
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
-
-  /* Global Progress Strip */
-  .global-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.4rem;
-  }
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-  }
-  .stat-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
-  .stat-val { font-size: 1.35rem; font-weight: 900; margin-top: 0.15rem; }
-
-  /* Filter Bar */
-  .toolbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 0.75rem; margin-bottom: 1.15rem;
-  }
-  .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .tab-btn {
-    padding: 0.45rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--border);
-    background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 700; cursor: pointer;
-  }
-  .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .search-input {
-    padding: 0.48rem 0.85rem; border-radius: 6px; border: 1.5px solid var(--border);
-    background: var(--surface); font-size: 0.88rem; min-width: 240px;
-  }
-
-  /* Exam Cards */
-  .exam-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  .line-stripes span { width: 9px; display: block; }
+  .sign-main {
+    flex: 1;
+    padding: 1.35rem 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     gap: 1rem;
   }
-  .exam-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.15rem 1.2rem;
+  .sign-kicker {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 800; color: #fde68a; letter-spacing: 0.04em;
+  }
+  .sign-title-row { display: flex; align-items: baseline; gap: 0.85rem; flex-wrap: wrap; margin: 0.2rem 0 0.3rem; }
+  .sign-jp { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 900; letter-spacing: 0.06em; margin: 0; line-height: 1.15; }
+  .sign-en { font-size: 0.92rem; font-weight: 700; color: #93c5fd; letter-spacing: 0.08em; }
+  .sign-sub { margin: 0; font-size: 0.9rem; color: #dbeafe; max-width: 680px; }
+  .sign-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+  }
+  .led-board {
+    background: #09131f;
+    border: 2px solid #334155;
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: #4ade80;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.65);
+  }
+  .led-board strong { color: #fde047; }
+  .share-x-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px; padding: 0.36rem 0.9rem; font-size: 0.8rem; font-weight: 800;
+    text-decoration: none; cursor: pointer;
+  }
+  .share-x-btn:hover { background: #1e293b; }
+
+  /* ===== Main Wrapper ===== */
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 1.35rem 1.1rem 3.5rem; }
+
+  /* ===== Ticket Vending Machine Bezel ===== */
+  .machine {
+    background: linear-gradient(180deg, #273449 0%, #1a2433 100%);
+    border: 3px solid #0f172a;
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 16px 36px rgba(15,23,42,0.22);
+  }
+  .machine-top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.65rem; padding: 0.45rem 0.85rem; margin-bottom: 0.85rem;
+    background: #0b1320; border: 1px solid #334155; border-radius: 7px; color: #e2e8f0;
+  }
+  .machine-guide {
+    font-size: 0.88rem; font-weight: 800; color: #fef08a;
+  }
+  .machine-search {
+    padding: 0.36rem 0.7rem; border-radius: 5px; border: 1px solid #475569;
+    background: #1e293b; color: #fff; font-size: 0.84rem; min-width: 220px;
+  }
+  .machine-search::placeholder { color: #94a3b8; }
+
+  /* Screen Split: Left Line Selector + Right Destination Ticket Buttons */
+  .screen-grid {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 0.85rem;
+    background: var(--screen-bg);
+    border: 3px inset #64748b;
+    border-radius: 8px;
+    padding: 0.9rem;
+  }
+  @media (max-width: 820px) {
+    .screen-grid { grid-template-columns: 1fr; }
+    .line-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  }
+  @media (max-width: 500px) {
+    .line-panel { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Left Line Buttons (券売機の左サイド路線ボタン) */
+  .line-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .line-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 6px;
+    border: 2px solid #94a3b8;
+    border-bottom: 4px solid #64748b;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.06s;
+  }
+  .line-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .line-btn .dot {
+    width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+  }
+  .line-btn.active {
+    background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+    color: #fff;
+    border-color: #93c5fd;
+    border-bottom-color: #172554;
+  }
+  .line-cnt {
+    font-size: 0.75rem; padding: 0.08rem 0.42rem; border-radius: 999px;
+    background: rgba(15,23,42,0.1);
+  }
+  .line-btn.active .line-cnt { background: rgba(255,255,255,0.22); }
+
+  /* Destination / Exam Ticket Buttons (切符ボタン群) */
+  .ticket-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 0.65rem;
+    align-content: start;
+  }
+  .tbtn {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    text-align: left;
+    padding: 0.72rem 0.82rem 0.68rem 0.95rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 2px solid #94a3b8;
+    border-bottom: 5px solid #64748b;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: transform 0.06s, box-shadow 0.12s;
+    overflow: hidden;
   }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
-  .cat-pill {
-    font-size: 0.73rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 4px;
-    color: #fff;
+  .tbtn::before {
+    content: "";
+    position: absolute; top: 0; bottom: 0; left: 0; width: 7px;
+    background: var(--btn-line, #1d4ed8);
   }
-  .cat-aws { background: #c2410c; }
-  .cat-azure { background: #0369a1; }
-  .cat-gc { background: #15803d; }
-  .cat-fp { background: #7c3aed; }
-  .cat-ipa { background: #0f766e; }
-  .q-pill { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
-  .exam-title { margin: 0 0 0.25rem; font-size: 1.08rem; font-weight: 800; }
-  .exam-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.75rem; }
-  .mastery-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
-    padding: 0.5rem 0.7rem; margin-bottom: 0.85rem; font-size: 0.78rem;
+  .tbtn:hover { background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%); border-color: #2563eb; }
+  .tbtn:active { transform: translateY(2px); border-bottom-width: 3px; }
+  .tbtn.selected {
+    background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+    border-color: #d97706;
+    border-bottom-color: #b45309;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.3);
   }
-  .m-bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
-  .m-bar-fill { height: 100%; background: var(--ok); transition: width 0.25s; }
-  .card-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
-    padding: 0.48rem 0.85rem; border-radius: 5px; font-size: 0.84rem; font-weight: 700;
-    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
-    background: var(--surface); color: var(--ink);
+  .tbtn-row1 { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .st-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem; font-weight: 900; padding: 0.1rem 0.42rem;
+    border-radius: 4px; color: #fff; background: var(--btn-line, #1d4ed8);
   }
-  .btn:hover { filter: brightness(0.96); }
-  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .fare-qs {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.12rem; font-weight: 900; color: #0f172a; letter-spacing: -0.02em;
+  }
+  .tbtn-name { font-size: 0.96rem; font-weight: 900; margin: 0.35rem 0 0.12rem; line-height: 1.3; }
+  .tbtn-sub { font-size: 0.73rem; color: var(--muted); }
+  .tbtn-foot {
+    margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px dashed #cbd5e1;
+    display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700;
+  }
 
-  /* Book Synergy Section */
-  .book-section {
-    margin-top: 2.2rem;
+  /* ===== Magnetic Ticket Issue Slot (発券トレイ) ===== */
+  .issue-tray {
+    margin-top: 0.9rem;
+    background: #111827;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    padding: 0.95rem 1.05rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (max-width: 780px) {
+    .issue-tray { grid-template-columns: 1fr; }
+  }
+  .mag-ticket {
+    position: relative;
+    background:
+      repeating-linear-gradient(45deg, rgba(180,155,95,0.06) 0 6px, transparent 6px 12px),
+      var(--ticket-cream);
+    border: 2px solid var(--ticket-border);
+    border-radius: 6px;
+    padding: 0.9rem 1.35rem;
+    color: #1e293b;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  /* Classic semicircular ticket notches */
+  .mag-ticket::before, .mag-ticket::after {
+    content: "";
+    position: absolute; top: 50%; width: 18px; height: 18px;
+    background: #111827; border-radius: 50%; transform: translateY(-50%);
+  }
+  .mag-ticket::before { left: -10px; }
+  .mag-ticket::after { right: -10px; }
+  .tk-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 0.5rem; font-size: 0.74rem; font-weight: 800; color: #64748b;
+    border-bottom: 1.5px solid #d6c79c; padding-bottom: 0.35rem; margin-bottom: 0.5rem;
+  }
+  .tk-route {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem;
+    font-size: 1.1rem; font-weight: 900; margin-bottom: 0.25rem;
+  }
+  .tk-arrow { color: var(--jr-green); font-weight: 900; }
+  .tk-meta { font-size: 0.82rem; color: #475569; margin-bottom: 0.45rem; }
+  .tk-progress {
+    display: flex; align-items: center; gap: 0.65rem; font-size: 0.78rem; font-weight: 800;
+  }
+  .tk-bar { flex: 1; height: 8px; background: #e2dac0; border-radius: 999px; overflow: hidden; }
+  .tk-bar-fill { height: 100%; background: var(--jr-green); }
+
+  .issue-actions {
+    display: flex; flex-direction: column; gap: 0.5rem; min-width: 230px;
+  }
+  .btn-issue {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    padding: 0.85rem 1.35rem; border-radius: 7px;
+    background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+    border: 2px solid #86efac; border-bottom: 4px solid #14532d;
+    color: #fff; font-size: 1.02rem; font-weight: 900; text-decoration: none; cursor: pointer;
+  }
+  .btn-issue:hover { filter: brightness(1.06); }
+  .btn-issue:active { transform: translateY(2px); }
+  .sub-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+  .btn-sub {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.48rem 0.6rem; border-radius: 5px;
+    background: #1e293b; border: 1px solid #64748b; color: #f8fafc;
+    font-size: 0.82rem; font-weight: 700; text-decoration: none;
+  }
+  .btn-sub:hover { background: #334155; }
+
+  /* ===== Book Synergy & SNS Section ===== */
+  .book-card {
+    margin-top: 1.65rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--brand);
+    border-top: 5px solid var(--station-navy);
     border-radius: 10px;
-    padding: 1.4rem 1.5rem;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
   }
-  .book-section h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+  .book-card h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+  .steps-3 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.8rem; margin: 1rem 0 1.2rem;
+  }
+  .step-box {
+    background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--station-navy);
+    border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.85rem;
+  }
+  .step-box strong { display: block; font-size: 0.94rem; margin-bottom: 0.25rem; }
   .ref-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.9rem; margin-top: 0.9rem;
   }
   .ref-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.95rem 1.05rem; font-size: 0.85rem;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.9rem 1rem; font-size: 0.84rem;
   }
-  .ref-box h3 { margin: 0 0 0.5rem; font-size: 0.96rem; }
+  .ref-box h3 { margin: 0 0 0.45rem; font-size: 0.95rem; }
   .ref-box ul { margin: 0; padding-left: 1.15rem; }
-  .ref-box li { margin-bottom: 0.3rem; }
+  .ref-box li { margin-bottom: 0.28rem; }
   .prompt-bar {
     display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
     margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border);
   }
+  .btn-plain {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.52rem 0.95rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    cursor: pointer; text-decoration: none;
+  }
+  .btn-plain.primary { background: var(--station-navy); border-color: var(--station-navy); color: #fff; }
+  .btn-plain:hover { filter: brightness(0.95); }
   footer {
     text-align: center; padding: 1.5rem 1rem; font-size: 0.82rem; color: var(--muted);
   }
@@ -177,71 +361,128 @@
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <span class="hero-kicker">📘 著書『テストファースト学習法』公式コンパニオン・演習ハブ</span>
-    <h1>テスト勉強の入口はこちら — Test-First Study Hub</h1>
-    <p>参考書を最初から読む「フルスキャン」をやめ、<strong>まず10問解いて現在地（As-Is）を測る</strong>ことから始める全13資格の学習ガイド＆本番CBTスプリント環境です。ブラウザに6象限の進捗が自動保存されます。</p>
-
-    <div class="flow-grid">
-      <div class="flow-card">
-        <div class="flow-step">STEP 1｜まず10問・初期診断</div>
-        <div class="flow-title">10分で現在地（As-Is）を測る</div>
-        <p class="flow-desc">下の資格カードから「試験開始」→「まず10問・初期診断」を選び、自信度（↑/→/↓）を付けながら解きます。</p>
+<!-- ===== Station Overhead Signboard ===== -->
+<header class="signboard">
+  <div class="sign-inner">
+    <div class="line-stripes" aria-hidden="true">
+      <span style="background:var(--line-aws);"></span>
+      <span style="background:var(--line-azure);"></span>
+      <span style="background:var(--line-gc);"></span>
+      <span style="background:var(--line-fp);"></span>
+      <span style="background:var(--line-ipa);"></span>
+    </div>
+    <div class="sign-main">
+      <div>
+        <div class="sign-kicker">📘 著書『テストファースト学習法』公式コンパニオン・演習ハブ</div>
+        <div class="sign-title-row">
+          <h1 class="sign-jp">きっぷうりば</h1>
+          <span class="sign-en">TEST-FIRST STUDY HUB｜テスト勉強の入口はこちら</span>
+        </div>
+        <p class="sign-sub">参考書の「フルスキャン」をやめ、券売機から目的地（資格）を選んで<strong>まず10問・初期診断</strong>へ乗車しましょう。</p>
       </div>
-      <div class="flow-card">
-        <div class="flow-step">STEP 2｜6象限 × 3ゾーン判定</div>
-        <div class="flow-title">ムダ（↑○）を除外・誤解（↑×）を特定</div>
-        <p class="flow-desc">合格ライン+20%の「良品ゾーン」なら即受験。ボーダーなら <code>↑×</code> と特定分野の「ムラ」だけに集中投資。</p>
-      </div>
-      <div class="flow-card">
-        <div class="flow-step">STEP 3｜AI弱点分析＆リベンジ</div>
-        <div class="flow-title">1クリックでAI壁打ち → 2周目へ</div>
-        <p class="flow-desc">結果画面の「これをAIに貼り付けて弱点分析」ボタンでなぜなぜ分析し、<code>↑○</code>除外リベンジで穴を潰します。</p>
+      <div class="sign-right">
+        <div class="led-board" id="led-status">
+          運行中: <strong>13資格 / 771問</strong> ｜ ↑○除外 <strong id="led-mastered">0</strong>問 ｜ 🚨↑× <strong id="led-danger">0</strong>問
+        </div>
+        <a class="share-x-btn" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 でシェア (#テストファースト学習法)</a>
       </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="global-stats" aria-label="全体の学習進捗">
-    <div class="stat-card">
-      <div class="stat-lbl">収録資格 / 総問題数</div>
-      <div class="stat-val" id="st-total">13資格 / 771問</div>
+  <!-- ===== Ticket Vending Machine Console ===== -->
+  <section class="machine" aria-label="資格きっぷ自動券売機">
+    <div class="machine-top-bar">
+      <div class="machine-guide">▶ 路線をえらんで、受験する資格の「きっぷボタン」を押してください（登録不要・無料）</div>
+      <input type="search" class="machine-search" id="search-box" placeholder="駅名・資格コードで検索（例: SAA, FP2, IP）">
     </div>
-    <div class="stat-card">
-      <div class="stat-lbl">↑○ 復習除外済（ムダ排除）</div>
-      <div class="stat-val" style="color:var(--ok);" id="st-mastered">0 問</div>
+
+    <div class="screen-grid">
+      <!-- Left Vertical Line Buttons -->
+      <nav class="line-panel" aria-label="路線選択">
+        <button type="button" class="line-btn active" data-cat="all">
+          <span><span class="dot" style="background:#0f172a;"></span> 全路線</span>
+          <span class="line-cnt">13</span>
+        </button>
+        <button type="button" class="line-btn" data-cat="aws">
+          <span><span class="dot" style="background:var(--line-aws);"></span> AWS線</span>
+          <span class="line-cnt">3</span>
+        </button>
+        <button type="button" class="line-btn" data-cat="azure">
+          <span><span class="dot" style="background:var(--line-azure);"></span> Azure線</span>
+          <span class="line-cnt">3</span>
+        </button>
+        <button type="button" class="line-btn" data-cat="gc">
+          <span><span class="dot" style="background:var(--line-gc);"></span> Google Cloud線</span>
+          <span class="line-cnt">3</span>
+        </button>
+        <button type="button" class="line-btn" data-cat="fp">
+          <span><span class="dot" style="background:var(--line-fp);"></span> FP線（電卓付）</span>
+          <span class="line-cnt">2</span>
+        </button>
+        <button type="button" class="line-btn" data-cat="ipa">
+          <span><span class="dot" style="background:var(--line-ipa);"></span> IPA 情報処理線</span>
+          <span class="line-cnt">2</span>
+        </button>
+      </nav>
+
+      <!-- Main Destination Ticket Button Grid -->
+      <div class="ticket-btn-grid" id="ticket-grid" role="listbox" aria-label="資格きっぷ一覧"></div>
     </div>
-    <div class="stat-card">
-      <div class="stat-lbl">🚨 ↑× 危険な誤解（最優先）</div>
-      <div class="stat-val" style="color:var(--danger);" id="st-danger">0 問</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-lbl">着手済みの資格数</div>
-      <div class="stat-val" id="st-started">0 / 13 資格</div>
+
+    <!-- Bottom Magnetic Ticket Issue Slot -->
+    <div class="issue-tray" id="issue-tray" aria-live="polite">
+      <div class="mag-ticket">
+        <div class="tk-head">
+          <span id="tk-line-label">普通乗車券｜AWS線</span>
+          <span id="tk-code-label">駅番号 AW-01｜全 55 問</span>
+        </div>
+        <div class="tk-route">
+          <span>現在地 (As-Is)</span>
+          <span class="tk-arrow">━━━▶</span>
+          <span id="tk-dest">AWS SAA-C03（合格ライン+20% 良品ゾーン）</span>
+        </div>
+        <div class="tk-meta" id="tk-meta">2026年10月 v1.1 準拠・130分・合格720/1000｜まず10問初期診断・6象限・AI弱点分析対応</div>
+        <div class="tk-progress">
+          <span id="tk-mastery-txt">↑○ 除外済: 0 / 55問</span>
+          <div class="tk-bar"><div class="tk-bar-fill" id="tk-bar-fill" style="width:0%"></div></div>
+          <span id="tk-danger-txt" style="color:var(--danger);"></span>
+        </div>
+      </div>
+
+      <div class="issue-actions">
+        <a class="btn-issue" id="tk-start" href="./exams/aws/saa-c03/">🎫 発券して試験開始</a>
+        <div class="sub-links">
+          <a class="btn-sub" id="tk-syllabus" href="#" target="_blank" rel="noopener noreferrer">シラバス確認 ↗</a>
+          <a class="btn-sub" id="tk-guide" href="#" target="_blank" rel="noopener noreferrer">学習ガイド ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="toolbar">
-    <div class="tabs" role="tablist" aria-label="資格カテゴリ">
-      <button type="button" class="tab-btn active" data-cat="all">すべて (13)</button>
-      <button type="button" class="tab-btn" data-cat="aws">AWS (3)</button>
-      <button type="button" class="tab-btn" data-cat="azure">Azure (3)</button>
-      <button type="button" class="tab-btn" data-cat="gc">Google Cloud (3)</button>
-      <button type="button" class="tab-btn" data-cat="fp">FP技能検定 (2)</button>
-      <button type="button" class="tab-btn" data-cat="ipa">IPA 情報処理 (2)</button>
-    </div>
-    <input type="search" class="search-input" id="search-box" placeholder="資格名・コードで検索（例: SAA, FP2, IP）">
-  </section>
-
-  <section class="exam-grid" id="exam-grid" aria-live="polite"></section>
-
-  <section class="book-section">
-    <h2>📘 『テストファースト学習法』実践リファレンス＆AIプロンプト</h2>
+  <!-- ===== Book Synergy Section ===== -->
+  <section class="book-card">
+    <h2>📘 『テストファースト学習法』乗車ガイド＆AIプロンプト集</h2>
     <p style="margin:0; font-size:0.88rem; color:var(--muted);">
-      試験の合間に確認できる「良品条件 3ゾーン」「6象限マトリクス」の早見表と、付録プロンプトのワンクリックコピーです。
+      著書『テストファースト学習法 〜AI×「ムダ・ムラ・ムリ」ゼロで合格ラインを大きく超える成果を〜』のメソッドをそのままブラウザで実践できます。
     </p>
+
+    <div class="steps-3">
+      <div class="step-box">
+        <strong>① まず10問・初期診断（10分）</strong>
+        きっぷを発券したら、まず「初期診断スプリント」で全分野均等10問を解き、現在地（As-Is）を測ります。
+      </div>
+      <div class="step-box">
+        <strong>② 6象限×3ゾーンで仕分け</strong>
+        <code>↑○</code>（自信あり×正解）は復習から完全除外。<code>🚨 ↑×</code>（自信満々の誤答）と特定分野の「ムラ」だけを狙い撃ちします。
+      </div>
+      <div class="step-box">
+        <strong>③ 1クリックでAI弱点分析→2周目</strong>
+        結果画面の「これをAIに貼り付けて弱点分析」ボタンでなぜなぜ分析し、<code>↑○</code>除外リベンジで合格ライン+20%へ到達させます。
+      </div>
+    </div>
+
     <div class="ref-grid">
       <div class="ref-box">
         <h3>定量的な「良品条件」3ゾーン（第2章）</h3>
@@ -255,7 +496,7 @@
         <h3>6象限マトリクス運用ルール（第4章）</h3>
         <ul>
           <li><strong>↑○（自信あり×正解）</strong>：復習から<strong>完全除外</strong>（ムダ排除）。</li>
-          <li><strong>🚨 ↑×（自信あり×誤答）</strong>：<strong>最優先でなぜなぜ分析</strong>（誤解の放置が最大の失点源）。</li>
+          <li><strong>🚨 ↑×（自信あり×誤答）</strong>：<strong>最優先でなぜなぜ分析</strong>（最大の失点源）。</li>
           <li><strong>→○ / ↓○（迷い・勘×正解）</strong>：実力ではないため復習対象に残す。</li>
           <li><strong>→× / ↓×（迷い・勘×誤答）</strong>：解説・ガイドで知識の穴を埋める。</li>
         </ul>
@@ -263,9 +504,10 @@
     </div>
 
     <div class="prompt-bar">
-      <button type="button" class="btn btn-primary" id="btn-copy-swot">📋 学習版SWOT分析プロンプトをコピー（第1章・付録A）</button>
-      <button type="button" class="btn" id="btn-copy-recovery">📋 不合格時リカバリー分析プロンプトをコピー（付録B）</button>
-      <span id="hub-copy-msg" style="font-size:0.84rem; font-weight:700; color:var(--ok);"></span>
+      <button type="button" class="btn-plain primary" id="btn-copy-swot">📋 学習版SWOT分析プロンプトをコピー（第1章・付録A）</button>
+      <button type="button" class="btn-plain" id="btn-copy-recovery">📋 不合格時リカバリー分析プロンプトをコピー（付録B）</button>
+      <button type="button" class="btn-plain" id="btn-copy-url">🔗 このハブのURLをコピー</button>
+      <span id="hub-copy-msg" style="font-size:0.84rem; font-weight:700; color:var(--jr-green);"></span>
     </div>
   </section>
 </main>
@@ -275,106 +517,140 @@
 </footer>
 
 <script>
+const LINE_COLORS = {
+  aws: "#ea580c",
+  azure: "#0284c7",
+  gc: "#16a34a",
+  fp: "#7c3aed",
+  ipa: "#0d9488",
+};
+
 const EXAMS = [
-  { cat: "aws", catLabel: "AWS", code: "SAA-C03", storageKey: "tf_cbt_mastery_v1_SAA-C03", title: "AWS SAA-C03 (Solutions Architect - Associate)", sub: "2026年10月 v1.1 準拠・130分・合格720/1000", count: 55, path: "./exams/aws/saa-c03/", syllabus: "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/saa-c03/README.md" },
-  { cat: "aws", catLabel: "AWS", code: "CLF-C02", storageKey: "tf_cbt_mastery_v1_CLF-C02", title: "AWS CLF-C02 (Cloud Practitioner)", sub: "2026年10月 v1.3 準拠・90分・合格700/1000", count: 68, path: "./exams/aws/clf-c02/", syllabus: "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/clf-c02/README.md" },
-  { cat: "aws", catLabel: "AWS", code: "AIF-C01", storageKey: "tf_cbt_mastery_v1_AIF-C01", title: "AWS AIF-C01 (AI Practitioner)", sub: "2026年10月 v1.2 準拠（Agentic AI/MCP対応）・90分", count: 54, path: "./exams/aws/aif-c01/", syllabus: "https://aws.amazon.com/jp/certification/certified-ai-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/aif-c01/README.md" },
-  { cat: "azure", catLabel: "Azure", code: "AZ-900", storageKey: "tf_cbt_mastery_v1_AZ-900", title: "Azure AZ-900 (Azure Fundamentals)", sub: "2026年7月改定準拠・45分・合格700/1000", count: 64, path: "./exams/azure/az-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-900/README.md" },
-  { cat: "azure", catLabel: "Azure", code: "AZ-104", storageKey: "tf_cbt_mastery_v1_AZ-104", title: "Azure AZ-104 (Administrator Associate)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-104/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-104/README.md" },
-  { cat: "azure", catLabel: "Azure", code: "AZ-305", storageKey: "tf_cbt_mastery_v1_AZ-305", title: "Azure AZ-305 (Solutions Architect Expert)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-305/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-305/README.md" },
-  { cat: "gc", catLabel: "Google Cloud", code: "CDL", storageKey: "tf_cbt_mastery_v1_CDL", title: "Google Cloud Digital Leader (CDL)", sub: "2026年8月6分野改定準拠・90分・合格目安70%", count: 64, path: "./exams/google-cloud/cdl/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-digital-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/cdl/README.md" },
-  { cat: "gc", catLabel: "Google Cloud", code: "ACE", storageKey: "tf_cbt_mastery_v1_ACE", title: "Google Cloud Associate Cloud Engineer (ACE)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/ace/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-engineer", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/ace/README.md" },
-  { cat: "gc", catLabel: "Google Cloud", code: "PCA", storageKey: "tf_cbt_mastery_v1_PCA", title: "Google Cloud Professional Cloud Architect (PCA)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/pca/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-architect", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/pca/README.md" },
-  { cat: "fp", catLabel: "FP技能検定", code: "FP-Grade3", storageKey: "tf_fp_mastery_v1_FP-Grade3", title: "FP3級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026年4月1日・90分60問・合格60%", count: 60, path: "./exams/fp/grade3/", syllabus: "https://www.jafp.or.jp/exam/subjects_03/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade3/README.md" },
-  { cat: "fp", catLabel: "FP技能検定", code: "FP-Grade2", storageKey: "tf_fp_mastery_v1_FP-Grade2", title: "FP2級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026年4月1日・120分60問・合格60%", count: 60, path: "./exams/fp/grade2/", syllabus: "https://www.jafp.or.jp/exam/subjects_02/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade2/README.md" },
-  { cat: "ipa", catLabel: "IPA 情報処理", code: "IPA-IP", storageKey: "tf_cbt_mastery_v1_IPA-IP", title: "IPA ITパスポート（IP）2027新制度対応", sub: "2027年4月新3分野（ビジネス/テクノロジ/セキュリティ・倫理）", count: 65, path: "./exams/ipa/ip/", syllabus: "https://www.ipa.go.jp/shiken/minaoshi/index.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/ip/README.md" },
-  { cat: "ipa", catLabel: "IPA 情報処理", code: "IPA-FE", storageKey: "tf_cbt_mastery_v1_IPA-FE", title: "IPA 基本情報技術者（FE）科目A＋科目B", sub: "2027年新制度対応・アルゴリズム/セキュリティ実践収録", count: 65, path: "./exams/ipa/fe/", syllabus: "https://www.ipa.go.jp/shiken/kubun/fe.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/fe/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-01", code: "SAA-C03", storageKey: "tf_cbt_mastery_v1_SAA-C03", title: "AWS SAA-C03", fullTitle: "AWS Solutions Architect - Associate (SAA-C03)", sub: "2026年10月 v1.1・130分・合格720/1000", count: 55, path: "./exams/aws/saa-c03/", syllabus: "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/saa-c03/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-02", code: "CLF-C02", storageKey: "tf_cbt_mastery_v1_CLF-C02", title: "AWS CLF-C02", fullTitle: "AWS Cloud Practitioner (CLF-C02)", sub: "2026年10月 v1.3・90分・合格700/1000", count: 68, path: "./exams/aws/clf-c02/", syllabus: "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/clf-c02/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-03", code: "AIF-C01", storageKey: "tf_cbt_mastery_v1_AIF-C01", title: "AWS AIF-C01", fullTitle: "AWS AI Practitioner (AIF-C01)", sub: "2026年10月 v1.2（Agentic AI/MCP対応）", count: 54, path: "./exams/aws/aif-c01/", syllabus: "https://aws.amazon.com/jp/certification/certified-ai-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/aif-c01/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-01", code: "AZ-900", storageKey: "tf_cbt_mastery_v1_AZ-900", title: "Azure AZ-900", fullTitle: "Azure Fundamentals (AZ-900)", sub: "2026年7月改定・45分・合格700/1000", count: 64, path: "./exams/azure/az-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-900/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-02", code: "AZ-104", storageKey: "tf_cbt_mastery_v1_AZ-104", title: "Azure AZ-104", fullTitle: "Azure Administrator Associate (AZ-104)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-104/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-104/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-03", code: "AZ-305", storageKey: "tf_cbt_mastery_v1_AZ-305", title: "Azure AZ-305", fullTitle: "Azure Solutions Architect Expert (AZ-305)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-305/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-305/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-01", code: "CDL", storageKey: "tf_cbt_mastery_v1_CDL", title: "Google Cloud CDL", fullTitle: "Cloud Digital Leader (CDL)", sub: "2026年8月6分野改定・90分・合格目安70%", count: 64, path: "./exams/google-cloud/cdl/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-digital-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/cdl/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-02", code: "ACE", storageKey: "tf_cbt_mastery_v1_ACE", title: "Google Cloud ACE", fullTitle: "Associate Cloud Engineer (ACE)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/ace/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-engineer", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/ace/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-03", code: "PCA", storageKey: "tf_cbt_mastery_v1_PCA", title: "Google Cloud PCA", fullTitle: "Professional Cloud Architect (PCA)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/pca/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-architect", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/pca/README.md" },
+  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-03", code: "FP-Grade3", storageKey: "tf_fp_mastery_v1_FP-Grade3", title: "FP3級 学科", fullTitle: "FP3級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・90分60問・合格60%", count: 60, path: "./exams/fp/grade3/", syllabus: "https://www.jafp.or.jp/exam/subjects_03/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade3/README.md" },
+  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-02", code: "FP-Grade2", storageKey: "tf_fp_mastery_v1_FP-Grade2", title: "FP2級 学科", fullTitle: "FP2級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・120分60問・合格60%", count: 60, path: "./exams/fp/grade2/", syllabus: "https://www.jafp.or.jp/exam/subjects_02/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade2/README.md" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-01", code: "IPA-IP", storageKey: "tf_cbt_mastery_v1_IPA-IP", title: "ITパスポート (IP)", fullTitle: "IPA ITパスポート（2027新制度対応）", sub: "2027年4月新3分野・120分・合格600点", count: 65, path: "./exams/ipa/ip/", syllabus: "https://www.ipa.go.jp/shiken/minaoshi/index.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/ip/README.md" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-02", code: "IPA-FE", storageKey: "tf_cbt_mastery_v1_IPA-FE", title: "基本情報技術者 (FE)", fullTitle: "IPA 基本情報技術者（科目A＋科目B実践）", sub: "2027年新制度対応・科目A/B収録", count: 65, path: "./exams/ipa/fe/", syllabus: "https://www.ipa.go.jp/shiken/kubun/fe.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/fe/README.md" },
 ];
 
 let activeCat = "all";
 let searchQuery = "";
+let selectedCode = EXAMS[0].code;
 
 function readMastery(key) {
   try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
 }
 
-function renderAll() {
-  const grid = document.getElementById("exam-grid");
-  grid.textContent = "";
+function selectExam(code, scrollOnMobile) {
+  selectedCode = code;
+  const ex = EXAMS.find(e => e.code === code) || EXAMS[0];
+  const m = readMastery(ex.storageKey);
+  const vals = Object.values(m);
+  const mastered = vals.filter(v => v === "high_ok").length;
+  const danger = vals.filter(v => v === "high_ng").length;
+  const pct = Math.round((mastered / ex.count) * 100);
 
-  let totalMastered = 0, totalDanger = 0, startedExams = 0, totalQs = 0;
+  document.getElementById("tk-line-label").textContent = `普通乗車券｜${ex.lineName}`;
+  document.getElementById("tk-code-label").textContent = `駅番号 ${ex.st}｜全 ${ex.count} 問`;
+  document.getElementById("tk-dest").textContent = `${ex.fullTitle}（合格+20% 良品ゾーン）`;
+  document.getElementById("tk-meta").textContent = `${ex.sub}｜まず10問初期診断・6象限・AI弱点分析コピー対応`;
+  document.getElementById("tk-mastery-txt").textContent = `↑○ 除外済: ${mastered} / ${ex.count}問 (${pct}%)`;
+  document.getElementById("tk-bar-fill").style.width = `${pct}%`;
+  document.getElementById("tk-danger-txt").textContent = danger ? `🚨 ↑× ${danger}問` : "";
+  document.getElementById("tk-start").href = ex.path;
+  document.getElementById("tk-syllabus").href = ex.syllabus;
+  document.getElementById("tk-guide").href = ex.guide;
+
+  document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("selected", b.dataset.code === ex.code));
+  if (scrollOnMobile && window.innerWidth <= 780) {
+    document.getElementById("issue-tray").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function renderMachine() {
+  let totalMastered = 0, totalDanger = 0;
   EXAMS.forEach(ex => {
-    totalQs += ex.count;
-    const m = readMastery(ex.storageKey);
-    const vals = Object.values(m);
-    if (vals.length > 0) startedExams++;
+    const vals = Object.values(readMastery(ex.storageKey));
     totalMastered += vals.filter(v => v === "high_ok").length;
     totalDanger += vals.filter(v => v === "high_ng").length;
   });
-  document.getElementById("st-total").textContent = `${EXAMS.length}資格 / ${totalQs}問`;
-  document.getElementById("st-mastered").textContent = `${totalMastered} 問`;
-  document.getElementById("st-danger").textContent = `${totalDanger} 問`;
-  document.getElementById("st-started").textContent = `${startedExams} / ${EXAMS.length} 資格`;
+  document.getElementById("led-mastered").textContent = String(totalMastered);
+  document.getElementById("led-danger").textContent = String(totalDanger);
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = EXAMS.filter(ex => {
     if (activeCat !== "all" && ex.cat !== activeCat) return false;
-    if (q && !(ex.title + " " + ex.code + " " + ex.sub + " " + ex.catLabel).toLowerCase().includes(q)) return false;
+    if (q && !(ex.title + " " + ex.fullTitle + " " + ex.code + " " + ex.st + " " + ex.sub + " " + ex.lineName).toLowerCase().includes(q)) return false;
     return true;
   });
 
+  const grid = document.getElementById("ticket-grid");
+  grid.textContent = "";
   filtered.forEach(ex => {
-    const m = readMastery(ex.storageKey);
-    const vals = Object.values(m);
+    const vals = Object.values(readMastery(ex.storageKey));
     const mastered = vals.filter(v => v === "high_ok").length;
     const danger = vals.filter(v => v === "high_ng").length;
-    const pct = Math.round((mastered / ex.count) * 100);
 
-    const card = document.createElement("article");
-    card.className = "exam-card";
-    card.innerHTML = `
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tbtn" + (ex.code === selectedCode ? " selected" : "");
+    btn.dataset.code = ex.code;
+    btn.style.setProperty("--btn-line", LINE_COLORS[ex.cat]);
+    btn.innerHTML = `
       <div>
-        <div class="card-top">
-          <span class="cat-pill cat-${ex.cat}">${ex.catLabel}</span>
-          <span class="q-pill">全 ${ex.count} 問</span>
+        <div class="tbtn-row1">
+          <span class="st-code">${ex.st}</span>
+          <span class="fare-qs">${ex.count}問</span>
         </div>
-        <h2 class="exam-title">${ex.title}</h2>
-        <p class="exam-sub">${ex.sub}</p>
-        <div class="mastery-box">
-          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-            <span>↑○ 除外済: <strong>${mastered}/${ex.count}問</strong> (${pct}%)</span>
-            <span style="color:${danger ? "var(--danger)" : "var(--muted)"}; font-weight:700;">${danger ? `🚨 ↑× ${danger}問` : vals.length ? "↑× 0問" : "未着手"}</span>
-          </div>
-          <div class="m-bar-track"><div class="m-bar-fill" style="width:${pct}%"></div></div>
-        </div>
+        <div class="tbtn-name">${ex.title}</div>
+        <div class="tbtn-sub">${ex.sub}</div>
       </div>
-      <div class="card-actions">
-        <a class="btn btn-primary" href="${ex.path}">試験開始</a>
-        <a class="btn" href="${ex.syllabus}" target="_blank" rel="noopener noreferrer">シラバス確認 ↗</a>
-        <a class="btn" href="${ex.guide}" target="_blank" rel="noopener noreferrer">学習ガイド ↗</a>
+      <div class="tbtn-foot">
+        <span>${vals.length ? `↑○ ${mastered}/${ex.count}` : "未乗車"}</span>
+        <span style="color:${danger ? "var(--danger)" : "var(--jr-green)"};">${danger ? `🚨↑× ${danger}` : "発券可"}</span>
       </div>
     `;
-    grid.appendChild(card);
+    btn.addEventListener("click", () => selectExam(ex.code, true));
+    grid.appendChild(btn);
   });
+
+  if (filtered.length && !filtered.some(e => e.code === selectedCode)) {
+    selectExam(filtered[0].code, false);
+  } else {
+    selectExam(selectedCode, false);
+  }
 }
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
+document.querySelectorAll(".line-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     activeCat = btn.dataset.cat;
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    renderAll();
+    document.querySelectorAll(".line-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderMachine();
   });
 });
 document.getElementById("search-box").addEventListener("input", (e) => {
   searchQuery = e.target.value;
-  renderAll();
+  renderMachine();
 });
 
-async function copyPrompt(text, label) {
+// X Share URL
+const shareText = encodeURIComponent("駅の切符売り場みたいに資格を選んで、登録不要で「まず10問」から始められる本番CBTハブ（全13資格771問・6象限・AI弱点分析コピー付き）🎫 #テストファースト学習法");
+const shareUrl = encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/");
+document.getElementById("btn-share-x").href = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+
+async function copyText(text, label) {
   const el = document.getElementById("hub-copy-msg");
   try {
     await navigator.clipboard.writeText(text);
-    el.textContent = `✓ 「${label}」をコピーしました！AIに貼り付けて始めてください`;
+    el.textContent = `✓ 「${label}」をコピーしました！`;
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -387,7 +663,7 @@ async function copyPrompt(text, label) {
 }
 
 document.getElementById("btn-copy-swot").addEventListener("click", () => {
-  const text = `あなたは著書『テストファースト学習法』の学習コーチです。
+  copyText(`あなたは著書『テストファースト学習法』の学習コーチです。
 これから受験する資格について「学習版SWOT分析」と「勝ち筋（3行）」を一緒に設計してください。
 
 # 私の前提情報（ここを埋めて送信）
@@ -400,12 +676,11 @@ document.getElementById("btn-copy-swot").addEventListener("click", () => {
 # 依頼
 1. S（強み）×ムダの排除：「やらないこと」を決めてください。
 2. W（弱み）×O（機会）：AI壁打ちとスプリントで集中攻略する手順を提案してください。
-3. 私の「勝ち筋」を3行テンプレートで言語化してください。`;
-  copyPrompt(text, "学習版SWOT分析プロンプト");
+3. 私の「勝ち筋」を3行テンプレートで言語化してください。`, "学習版SWOT分析プロンプト");
 });
 
 document.getElementById("btn-copy-recovery").addEventListener("click", () => {
-  const text = `あなたは著書『テストファースト学習法』の冷静な分析コーチです。
+  copyText(`あなたは著書『テストファースト学習法』の冷静な分析コーチです。
 直近の資格試験で惜しくも不合格となりました。感情ではなくデータで原因を切り分け、最短の再起計画（再デプロイ計画）を作成してください。
 
 # 受験レポート（ここを埋めて送信）
@@ -416,11 +691,14 @@ document.getElementById("btn-copy-recovery").addEventListener("click", () => {
 
 # 依頼
 1. 失点要因を「知識不足」「誤解（↑×）」「時間・運用トラブル」に分解してください。
-2. 記憶が熱いうち（2〜4週間以内）に合格ライン+20%へ乗せるためのスプリント計画を作ってください。`;
-  copyPrompt(text, "不合格時リカバリー分析プロンプト");
+2. 記憶が熱いうち（2〜4週間以内）に合格ライン+20%へ乗せるためのスプリント計画を作ってください。`, "不合格時リカバリー分析プロンプト");
 });
 
-renderAll();
+document.getElementById("btn-copy-url").addEventListener("click", () => {
+  copyText("https://jtakasuryuji.github.io/test-first-study-hub/", "ハブURL");
+});
+
+renderMachine();
 </script>
 </body>
 </html>
