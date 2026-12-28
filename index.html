@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テスト勉強の入口はこちら｜Test-First Study Hub（『テストファースト学習法』連動・全13資格CBTハブ）</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --brand: #1d4ed8;
+    --brand-dark: #0f2340;
+    --accent: #d97706;
+    --ok: #15803d;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #0f2340 0%, #1d4ed8 65%, #0284c7 100%);
+    color: #fff;
+    padding: 2.5rem 1.25rem 2.2rem;
+  }
+  .hero-inner { max-width: 1120px; margin: 0 auto; }
+  .hero-kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.32);
+    border-radius: 999px;
+    padding: 0.22rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.65rem, 3.5vw, 2.35rem); line-height: 1.25; }
+  .hero p { margin: 0; max-width: 780px; color: #e2e8f0; font-size: 0.98rem; }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  .flow-card {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .flow-step { font-size: 0.76rem; font-weight: 800; color: #fde68a; letter-spacing: 0.04em; }
+  .flow-title { font-size: 0.98rem; font-weight: 800; margin: 0.15rem 0 0.25rem; }
+  .flow-desc { font-size: 0.82rem; color: #e2e8f0; margin: 0; }
+
+  /* ===== Main Container ===== */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+
+  /* Global Progress Strip */
+  .global-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .stat-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+  .stat-val { font-size: 1.35rem; font-weight: 900; margin-top: 0.15rem; }
+
+  /* Filter Bar */
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.75rem; margin-bottom: 1.15rem;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tab-btn {
+    padding: 0.45rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .search-input {
+    padding: 0.48rem 0.85rem; border-radius: 6px; border: 1.5px solid var(--border);
+    background: var(--surface); font-size: 0.88rem; min-width: 240px;
+  }
+
+  /* Exam Cards */
+  .exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+  .exam-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+  .cat-pill {
+    font-size: 0.73rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 4px;
+    color: #fff;
+  }
+  .cat-aws { background: #c2410c; }
+  .cat-azure { background: #0369a1; }
+  .cat-gc { background: #15803d; }
+  .cat-fp { background: #7c3aed; }
+  .cat-ipa { background: #0f766e; }
+  .q-pill { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+  .exam-title { margin: 0 0 0.25rem; font-size: 1.08rem; font-weight: 800; }
+  .exam-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.75rem; }
+  .mastery-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.5rem 0.7rem; margin-bottom: 0.85rem; font-size: 0.78rem;
+  }
+  .m-bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+  .m-bar-fill { height: 100%; background: var(--ok); transition: width 0.25s; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+    padding: 0.48rem 0.85rem; border-radius: 5px; font-size: 0.84rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink);
+  }
+  .btn:hover { filter: brightness(0.96); }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* Book Synergy Section */
+  .book-section {
+    margin-top: 2.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--brand);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+  }
+  .book-section h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .ref-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.95rem 1.05rem; font-size: 0.85rem;
+  }
+  .ref-box h3 { margin: 0 0 0.5rem; font-size: 0.96rem; }
+  .ref-box ul { margin: 0; padding-left: 1.15rem; }
+  .ref-box li { margin-bottom: 0.3rem; }
+  .prompt-bar {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+    margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  footer {
+    text-align: center; padding: 1.5rem 1rem; font-size: 0.82rem; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-kicker">📘 著書『テストファースト学習法』公式コンパニオン・演習ハブ</span>
+    <h1>テスト勉強の入口はこちら — Test-First Study Hub</h1>
+    <p>参考書を最初から読む「フルスキャン」をやめ、<strong>まず10問解いて現在地（As-Is）を測る</strong>ことから始める全13資格の学習ガイド＆本番CBTスプリント環境です。ブラウザに6象限の進捗が自動保存されます。</p>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-step">STEP 1｜まず10問・初期診断</div>
+        <div class="flow-title">10分で現在地（As-Is）を測る</div>
+        <p class="flow-desc">下の資格カードから「試験開始」→「まず10問・初期診断」を選び、自信度（↑/→/↓）を付けながら解きます。</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 2｜6象限 × 3ゾーン判定</div>
+        <div class="flow-title">ムダ（↑○）を除外・誤解（↑×）を特定</div>
+        <p class="flow-desc">合格ライン+20%の「良品ゾーン」なら即受験。ボーダーなら <code>↑×</code> と特定分野の「ムラ」だけに集中投資。</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 3｜AI弱点分析＆リベンジ</div>
+        <div class="flow-title">1クリックでAI壁打ち → 2周目へ</div>
+        <p class="flow-desc">結果画面の「これをAIに貼り付けて弱点分析」ボタンでなぜなぜ分析し、<code>↑○</code>除外リベンジで穴を潰します。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="global-stats" aria-label="全体の学習進捗">
+    <div class="stat-card">
+      <div class="stat-lbl">収録資格 / 総問題数</div>
+      <div class="stat-val" id="st-total">13資格 / 771問</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">↑○ 復習除外済（ムダ排除）</div>
+      <div class="stat-val" style="color:var(--ok);" id="st-mastered">0 問</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">🚨 ↑× 危険な誤解（最優先）</div>
+      <div class="stat-val" style="color:var(--danger);" id="st-danger">0 問</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">着手済みの資格数</div>
+      <div class="stat-val" id="st-started">0 / 13 資格</div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="tabs" role="tablist" aria-label="資格カテゴリ">
+      <button type="button" class="tab-btn active" data-cat="all">すべて (13)</button>
+      <button type="button" class="tab-btn" data-cat="aws">AWS (3)</button>
+      <button type="button" class="tab-btn" data-cat="azure">Azure (3)</button>
+      <button type="button" class="tab-btn" data-cat="gc">Google Cloud (3)</button>
+      <button type="button" class="tab-btn" data-cat="fp">FP技能検定 (2)</button>
+      <button type="button" class="tab-btn" data-cat="ipa">IPA 情報処理 (2)</button>
+    </div>
+    <input type="search" class="search-input" id="search-box" placeholder="資格名・コードで検索（例: SAA, FP2, IP）">
+  </section>
+
+  <section class="exam-grid" id="exam-grid" aria-live="polite"></section>
+
+  <section class="book-section">
+    <h2>📘 『テストファースト学習法』実践リファレンス＆AIプロンプト</h2>
+    <p style="margin:0; font-size:0.88rem; color:var(--muted);">
+      試験の合間に確認できる「良品条件 3ゾーン」「6象限マトリクス」の早見表と、付録プロンプトのワンクリックコピーです。
+    </p>
+    <div class="ref-grid">
+      <div class="ref-box">
+        <h3>定量的な「良品条件」3ゾーン（第2章）</h3>
+        <ul>
+          <li><strong>🟢 良品ゾーン（合格ライン +20% 以上）</strong>：即受験（本番デプロイ）！過剰品質はムダ。</li>
+          <li><strong>🟡 ボーダーゾーン（−19% 〜 +19%）</strong>：弱点補強フェーズ。<code>↑×</code> と1〜2分野のムラを集中攻略。</li>
+          <li><strong>🔴 要リビルドゾーン（−20% 以下）</strong>：丸暗記はムリ。学習ガイドで基礎の土台を組み直す。</li>
+        </ul>
+      </div>
+      <div class="ref-box">
+        <h3>6象限マトリクス運用ルール（第4章）</h3>
+        <ul>
+          <li><strong>↑○（自信あり×正解）</strong>：復習から<strong>完全除外</strong>（ムダ排除）。</li>
+          <li><strong>🚨 ↑×（自信あり×誤答）</strong>：<strong>最優先でなぜなぜ分析</strong>（誤解の放置が最大の失点源）。</li>
+          <li><strong>→○ / ↓○（迷い・勘×正解）</strong>：実力ではないため復習対象に残す。</li>
+          <li><strong>→× / ↓×（迷い・勘×誤答）</strong>：解説・ガイドで知識の穴を埋める。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prompt-bar">
+      <button type="button" class="btn btn-primary" id="btn-copy-swot">📋 学習版SWOT分析プロンプトをコピー（第1章・付録A）</button>
+      <button type="button" class="btn" id="btn-copy-recovery">📋 不合格時リカバリー分析プロンプトをコピー（付録B）</button>
+      <span id="hub-copy-msg" style="font-size:0.84rem; font-weight:700; color:var(--ok);"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Test-First Study Hub — Built for 『テストファースト学習法』｜ <a href="https://github.com/jTakasuRyuji/test-first-study-hub" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+</footer>
+
+<script>
+const EXAMS = [
+  { cat: "aws", catLabel: "AWS", code: "SAA-C03", storageKey: "tf_cbt_mastery_v1_SAA-C03", title: "AWS SAA-C03 (Solutions Architect - Associate)", sub: "2026年10月 v1.1 準拠・130分・合格720/1000", count: 55, path: "./exams/aws/saa-c03/", syllabus: "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/saa-c03/README.md" },
+  { cat: "aws", catLabel: "AWS", code: "CLF-C02", storageKey: "tf_cbt_mastery_v1_CLF-C02", title: "AWS CLF-C02 (Cloud Practitioner)", sub: "2026年10月 v1.3 準拠・90分・合格700/1000", count: 68, path: "./exams/aws/clf-c02/", syllabus: "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/clf-c02/README.md" },
+  { cat: "aws", catLabel: "AWS", code: "AIF-C01", storageKey: "tf_cbt_mastery_v1_AIF-C01", title: "AWS AIF-C01 (AI Practitioner)", sub: "2026年10月 v1.2 準拠（Agentic AI/MCP対応）・90分", count: 54, path: "./exams/aws/aif-c01/", syllabus: "https://aws.amazon.com/jp/certification/certified-ai-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/aif-c01/README.md" },
+  { cat: "azure", catLabel: "Azure", code: "AZ-900", storageKey: "tf_cbt_mastery_v1_AZ-900", title: "Azure AZ-900 (Azure Fundamentals)", sub: "2026年7月改定準拠・45分・合格700/1000", count: 64, path: "./exams/azure/az-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-900/README.md" },
+  { cat: "azure", catLabel: "Azure", code: "AZ-104", storageKey: "tf_cbt_mastery_v1_AZ-104", title: "Azure AZ-104 (Administrator Associate)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-104/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-104/README.md" },
+  { cat: "azure", catLabel: "Azure", code: "AZ-305", storageKey: "tf_cbt_mastery_v1_AZ-305", title: "Azure AZ-305 (Solutions Architect Expert)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-305/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-305/README.md" },
+  { cat: "gc", catLabel: "Google Cloud", code: "CDL", storageKey: "tf_cbt_mastery_v1_CDL", title: "Google Cloud Digital Leader (CDL)", sub: "2026年8月6分野改定準拠・90分・合格目安70%", count: 64, path: "./exams/google-cloud/cdl/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-digital-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/cdl/README.md" },
+  { cat: "gc", catLabel: "Google Cloud", code: "ACE", storageKey: "tf_cbt_mastery_v1_ACE", title: "Google Cloud Associate Cloud Engineer (ACE)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/ace/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-engineer", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/ace/README.md" },
+  { cat: "gc", catLabel: "Google Cloud", code: "PCA", storageKey: "tf_cbt_mastery_v1_PCA", title: "Google Cloud Professional Cloud Architect (PCA)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/pca/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-architect", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/pca/README.md" },
+  { cat: "fp", catLabel: "FP技能検定", code: "FP-Grade3", storageKey: "tf_fp_mastery_v1_FP-Grade3", title: "FP3級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026年4月1日・90分60問・合格60%", count: 60, path: "./exams/fp/grade3/", syllabus: "https://www.jafp.or.jp/exam/subjects_03/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade3/README.md" },
+  { cat: "fp", catLabel: "FP技能検定", code: "FP-Grade2", storageKey: "tf_fp_mastery_v1_FP-Grade2", title: "FP2級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026年4月1日・120分60問・合格60%", count: 60, path: "./exams/fp/grade2/", syllabus: "https://www.jafp.or.jp/exam/subjects_02/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade2/README.md" },
+  { cat: "ipa", catLabel: "IPA 情報処理", code: "IPA-IP", storageKey: "tf_cbt_mastery_v1_IPA-IP", title: "IPA ITパスポート（IP）2027新制度対応", sub: "2027年4月新3分野（ビジネス/テクノロジ/セキュリティ・倫理）", count: 65, path: "./exams/ipa/ip/", syllabus: "https://www.ipa.go.jp/shiken/minaoshi/index.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/ip/README.md" },
+  { cat: "ipa", catLabel: "IPA 情報処理", code: "IPA-FE", storageKey: "tf_cbt_mastery_v1_IPA-FE", title: "IPA 基本情報技術者（FE）科目A＋科目B", sub: "2027年新制度対応・アルゴリズム/セキュリティ実践収録", count: 65, path: "./exams/ipa/fe/", syllabus: "https://www.ipa.go.jp/shiken/kubun/fe.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/fe/README.md" },
+];
+
+let activeCat = "all";
+let searchQuery = "";
+
+function readMastery(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+}
+
+function renderAll() {
+  const grid = document.getElementById("exam-grid");
+  grid.textContent = "";
+
+  let totalMastered = 0, totalDanger = 0, startedExams = 0, totalQs = 0;
+  EXAMS.forEach(ex => {
+    totalQs += ex.count;
+    const m = readMastery(ex.storageKey);
+    const vals = Object.values(m);
+    if (vals.length > 0) startedExams++;
+    totalMastered += vals.filter(v => v === "high_ok").length;
+    totalDanger += vals.filter(v => v === "high_ng").length;
+  });
+  document.getElementById("st-total").textContent = `${EXAMS.length}資格 / ${totalQs}問`;
+  document.getElementById("st-mastered").textContent = `${totalMastered} 問`;
+  document.getElementById("st-danger").textContent = `${totalDanger} 問`;
+  document.getElementById("st-started").textContent = `${startedExams} / ${EXAMS.length} 資格`;
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = EXAMS.filter(ex => {
+    if (activeCat !== "all" && ex.cat !== activeCat) return false;
+    if (q && !(ex.title + " " + ex.code + " " + ex.sub + " " + ex.catLabel).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  filtered.forEach(ex => {
+    const m = readMastery(ex.storageKey);
+    const vals = Object.values(m);
+    const mastered = vals.filter(v => v === "high_ok").length;
+    const danger = vals.filter(v => v === "high_ng").length;
+    const pct = Math.round((mastered / ex.count) * 100);
+
+    const card = document.createElement("article");
+    card.className = "exam-card";
+    card.innerHTML = `
+      <div>
+        <div class="card-top">
+          <span class="cat-pill cat-${ex.cat}">${ex.catLabel}</span>
+          <span class="q-pill">全 ${ex.count} 問</span>
+        </div>
+        <h2 class="exam-title">${ex.title}</h2>
+        <p class="exam-sub">${ex.sub}</p>
+        <div class="mastery-box">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+            <span>↑○ 除外済: <strong>${mastered}/${ex.count}問</strong> (${pct}%)</span>
+            <span style="color:${danger ? "var(--danger)" : "var(--muted)"}; font-weight:700;">${danger ? `🚨 ↑× ${danger}問` : vals.length ? "↑× 0問" : "未着手"}</span>
+          </div>
+          <div class="m-bar-track"><div class="m-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="${ex.path}">試験開始</a>
+        <a class="btn" href="${ex.syllabus}" target="_blank" rel="noopener noreferrer">シラバス確認 ↗</a>
+        <a class="btn" href="${ex.guide}" target="_blank" rel="noopener noreferrer">学習ガイド ↗</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderAll();
+  });
+});
+document.getElementById("search-box").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderAll();
+});
+
+async function copyPrompt(text, label) {
+  const el = document.getElementById("hub-copy-msg");
+  try {
+    await navigator.clipboard.writeText(text);
+    el.textContent = `✓ 「${label}」をコピーしました！AIに貼り付けて始めてください`;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    el.textContent = `✓ 「${label}」をコピーしました！`;
+  }
+}
+
+document.getElementById("btn-copy-swot").addEventListener("click", () => {
+  const text = `あなたは著書『テストファースト学習法』の学習コーチです。
+これから受験する資格について「学習版SWOT分析」と「勝ち筋（3行）」を一緒に設計してください。
+
+# 私の前提情報（ここを埋めて送信）
+- 目指す資格名：
+- まず10問・初期診断の結果（正答率・苦手だった分野）：
+- 目標受験日・使える学習時間（平日/休日）：
+- 自分の強み（実務経験・得意分野）：
+- 自分の弱み・脅威（繁忙期・苦手分野）：
+
+# 依頼
+1. S（強み）×ムダの排除：「やらないこと」を決めてください。
+2. W（弱み）×O（機会）：AI壁打ちとスプリントで集中攻略する手順を提案してください。
+3. 私の「勝ち筋」を3行テンプレートで言語化してください。`;
+  copyPrompt(text, "学習版SWOT分析プロンプト");
+});
+
+document.getElementById("btn-copy-recovery").addEventListener("click", () => {
+  const text = `あなたは著書『テストファースト学習法』の冷静な分析コーチです。
+直近の資格試験で惜しくも不合格となりました。感情ではなくデータで原因を切り分け、最短の再起計画（再デプロイ計画）を作成してください。
+
+# 受験レポート（ここを埋めて送信）
+- 資格名・スコア / 合格ライン：
+- スコアレポートで低かった分野：
+- 本番で詰まった点（時間配分・計算・長文・用語・コンディション）：
+- 次回受験したい時期：
+
+# 依頼
+1. 失点要因を「知識不足」「誤解（↑×）」「時間・運用トラブル」に分解してください。
+2. 記憶が熱いうち（2〜4週間以内）に合格ライン+20%へ乗せるためのスプリント計画を作ってください。`;
+  copyPrompt(text, "不合格時リカバリー分析プロンプト");
+});
+
+renderAll();
+</script>
+</body>
+</html>
