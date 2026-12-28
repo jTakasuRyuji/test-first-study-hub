@@ -805,10 +805,10 @@
 <dialog id="finish-dialog" aria-labelledby="finish-dialog-title">
   <h1 id="finish-dialog-title">試験を終了して採点しますか？</h1>
   <p id="finish-dialog-summary" style="margin:0; color:var(--muted);"></p>
-  <form method="dialog" class="dialog-actions">
-    <button value="cancel" class="btn" autofocus>見直しに戻る</button>
-    <button value="submit" class="btn btn-danger">試験を終了して採点</button>
-  </form>
+  <div class="dialog-actions">
+    <button type="button" id="btn-finish-cancel" class="btn" autofocus>見直しに戻る</button>
+    <button type="button" id="btn-finish-confirm" class="btn btn-danger">試験を終了して採点</button>
+  </div>
 </dialog>
 
 <!-- Modal: Keyboard Shortcuts -->
@@ -1540,10 +1540,23 @@ $("ir-review-flagged").addEventListener("click", () => {
 });
 $("ir-end-exam").addEventListener("click", openFinishDialog);
 
+$("btn-finish-cancel").addEventListener("click", () => {
+  const d = $("finish-dialog");
+  if (d.open) d.close("cancel");
+});
+$("btn-finish-confirm").addEventListener("click", () => {
+  const d = $("finish-dialog");
+  if (d.open) d.close("submit");
+  try {
+    finishExam();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    console.error("finishExam error:", err);
+    alert("採点処理中にエラーが発生しました: " + (err && err.message ? err.message : err));
+  }
+});
 $("finish-dialog").addEventListener("close", (e) => {
-  const v = e.target.returnValue;
   e.target.returnValue = "";
-  if (v === "submit") finishExam();
 });
 $("btn-retry").addEventListener("click", () => {
   $("result-screen").classList.add("hidden");

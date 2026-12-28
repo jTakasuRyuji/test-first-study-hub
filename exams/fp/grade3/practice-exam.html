@@ -747,11 +747,11 @@
 <dialog id="confirm-end-dialog" aria-labelledby="confirm-end-title">
   <h1 id="confirm-end-title">試験を終了しますか？</h1>
   <p id="confirm-end-body" style="margin:0; font-size:0.92rem;"></p>
-  <form method="dialog" class="dialog-actions">
-    <button value="cancel" class="btn" autofocus>キャンセル（試験に戻る）</button>
-    <button value="review" class="btn btn-warn">見直し一覧を確認</button>
-    <button value="finish" class="btn btn-danger">はい（採点して終了）</button>
-  </form>
+  <div class="dialog-actions">
+    <button type="button" id="btn-fp-end-cancel" class="btn" autofocus>キャンセル（試験に戻る）</button>
+    <button type="button" id="btn-fp-end-review" class="btn btn-warn">見直し一覧を確認</button>
+    <button type="button" id="btn-fp-end-confirm" class="btn btn-danger">はい（採点して終了）</button>
+  </div>
 </dialog>
 
 <!-- ===== Tutorial Modal ===== -->
@@ -1246,11 +1246,28 @@ function promptEndExam() {
 }
 $("btn-end-top").addEventListener("click", promptEndExam);
 $("btn-rev-finish").addEventListener("click", promptEndExam);
+$("btn-fp-end-cancel").addEventListener("click", () => {
+  const d = $("confirm-end-dialog");
+  if (d.open) d.close("cancel");
+});
+$("btn-fp-end-review").addEventListener("click", () => {
+  const d = $("confirm-end-dialog");
+  if (d.open) d.close("review");
+  openReviewScreen();
+});
+$("btn-fp-end-confirm").addEventListener("click", () => {
+  const d = $("confirm-end-dialog");
+  if (d.open) d.close("finish");
+  try {
+    finishExam();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    console.error("finishExam error:", err);
+    alert("採点処理中にエラーが発生しました: " + (err && err.message ? err.message : err));
+  }
+});
 $("confirm-end-dialog").addEventListener("close", (e) => {
-  const v = e.target.returnValue;
   e.target.returnValue = "";
-  if (v === "finish") finishExam();
-  else if (v === "review") openReviewScreen();
 });
 
 // ===== Score Report (Test-First Learning Method) =====
