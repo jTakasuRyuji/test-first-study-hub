@@ -114,3 +114,11 @@
 > - クラウドサービスの名称・仕様変更、税制・社会保険等の法改正（FP）、および各試験団体の最新シラバス・出題形式・CBT 画面仕様は随時更新される可能性があるため、受験前には必ず各公式試験ガイドをご確認ください。
 > - 本プロジェクトは学習支援を目的とした非公式の演習環境であり、各試験実施団体およびテスト配信ベンダー（AWS / Microsoft / Google Cloud / 日本FP協会・きんざい / IPA / Pearson VUE / CBT-Solutions 等）とは一切関係ありません。
 
+
+## License
+
+- **Source Code** (`index.html`, `stats.html`, UI scripts, stylesheets): [MIT License](./LICENSE)
+- **Exam Content & Assets** (`exams/`, `docs/images/`, `appendix.html`, `og-image.jpg`, original questions & explanations): © 2026 TAKASU BOOKS. All Rights Reserved.
+  - 誤字脱字・誤答の修正や改善の Pull Request は歓迎します。無断転載・再配布・商用利用はご遠慮ください。
+
+
