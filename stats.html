@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>スタッツ／振り返り・スプリントログ印字 | Test-First Study Hub</title>
-<meta name="description" content="全25資格・1,022問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
+<meta name="description" content="全34資格・1,157問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
 <style>
   :root {
     --navy: #0f2342;
@@ -199,7 +199,7 @@
     <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
       <div>
         <strong style="font-size:1.08rem;">『テストファースト学習法』スプリントログ＆振り返りシート</strong>
-        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全25資格・Cookie＋ローカル自動記録）</span>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全34資格・Cookie＋ローカル自動記録）</span>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);" id="print-timestamp"></span>
     </div>
@@ -224,13 +224,14 @@
     <div class="action-group">
       <label for="filter-exam" style="font-size:0.82rem; font-weight:800; color:var(--muted);">絞り込み:</label>
       <select id="filter-exam" class="filter-select">
-        <option value="ALL">すべての資格（全25資格）</option>
-        <option value="TAG:ai">🤖 AI関連資格すべて（横断・7資格）</option>
+        <option value="ALL">すべての資格（全34資格）</option>
+        <option value="TAG:ai">🤖 AI関連資格すべて（横断・11資格）</option>
         <option value="VENDOR:aws">AWS（SAA / CLF / AIF）</option>
-        <option value="VENDOR:azure">Azure（AZ-900 / 104 / 305）</option>
+        <option value="VENDOR:azure">Microsoft Learn（AZ / AI / DP / SC / PL / AB）</option>
         <option value="VENDOR:gc">Google Cloud（CDL / ACE / PCA）</option>
         <option value="VENDOR:fp">FP技能検定（3級 / 2級）</option>
         <option value="VENDOR:ghai">GitHub・Claude・AI認定（5資格）</option>
+        <option value="VENDOR:dx">DX・IT基礎（Python3 / DS検定 / G検定 / LinuC / ITIL4）</option>
         <option value="VENDOR:comptia">CompTIA（Tech+ / A+ / Network+ / Project+）</option>
         <option value="VENDOR:ipa">IPA情報処理（IP / SG / FE）</option>
       </select>
@@ -259,7 +260,7 @@
   <!-- Per-Exam Mastery Board -->
   <section class="card">
     <h2>
-      <span>🎫 全25資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
+      <span>🎫 全34資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
       <span style="font-size:0.76rem; font-weight:600; color:var(--muted);">ハブ「きっぷうりば」と完全連動</span>
     </h2>
     <div class="exam-board" id="exam-board"></div>
@@ -297,6 +298,15 @@ const EXAMS_CATALOG = [
   { code: "CLAUDE-CCAO", ai: true, level: 1, vendor: "ghai", label: "Claude CCAO-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCAO", url: "./exams/ai/claude-ccao/practice-exam.html" },
   { code: "CLAUDE-CCA", ai: true, level: 2, vendor: "ghai", label: "Claude CCA-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCA", url: "./exams/ai/claude-cca/practice-exam.html" },
   { code: "GENAI-PASS", ai: true, level: 1, vendor: "ghai", label: "生成AIパスポート", total: 15, key: "tf_cbt_mastery_v1_GENAI-PASS", url: "./exams/ai/genai-passport/practice-exam.html" },
+  { code: "DP-900", level: 1, vendor: "azure", label: "Azure DP-900", total: 15, key: "tf_cbt_mastery_v1_DP-900", url: "./exams/azure/dp-900/practice-exam.html" },
+  { code: "SC-900", level: 1, vendor: "azure", label: "Microsoft SC-900", total: 15, key: "tf_cbt_mastery_v1_SC-900", url: "./exams/azure/sc-900/practice-exam.html" },
+  { code: "PL-900", level: 1, vendor: "azure", label: "Microsoft PL-900", total: 15, key: "tf_cbt_mastery_v1_PL-900", url: "./exams/azure/pl-900/practice-exam.html" },
+  { code: "AB-900", ai: true, level: 1, vendor: "azure", label: "Microsoft AB-900", total: 15, key: "tf_cbt_mastery_v1_AB-900", url: "./exams/azure/ab-900/practice-exam.html" },
+  { code: "PYTHON3-BASIC", ai: true, level: 1, vendor: "dx", label: "Python 3 基礎", total: 15, key: "tf_cbt_mastery_v1_PYTHON3-BASIC", url: "./exams/dx/python3-basic/practice-exam.html" },
+  { code: "DS-LITERACY", ai: true, level: 1, vendor: "dx", label: "DS検定 リテラシー", total: 15, key: "tf_cbt_mastery_v1_DS-LITERACY", url: "./exams/dx/ds-literacy/practice-exam.html" },
+  { code: "G-KENTEI", ai: true, level: 1, vendor: "dx", label: "JDLA G検定", total: 15, key: "tf_cbt_mastery_v1_G-KENTEI", url: "./exams/dx/g-kentei/practice-exam.html" },
+  { code: "LINUC-1", level: 1, vendor: "dx", label: "LinuC レベル 1", total: 15, key: "tf_cbt_mastery_v1_LINUC-1", url: "./exams/dx/linuc-1/practice-exam.html" },
+  { code: "ITIL4-F", level: 1, vendor: "dx", label: "ITIL 4 Foundation", total: 15, key: "tf_cbt_mastery_v1_ITIL4-F", url: "./exams/dx/itil4-foundation/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));

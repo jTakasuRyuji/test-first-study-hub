@@ -5,10 +5,10 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **『テストファースト学習法』公式コンパニオン・全25資格・1,000問超CBTハブ（GitHub Pages）**  
+> **『テストファースト学習法』公式コンパニオン・全34資格・1,157問CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全25資格・1,022問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,157問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全25資格・合計1,022問（1,000問突破！））
+## 収録資格一覧（全34資格・合計1,157問）
 
 | カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -78,12 +78,21 @@
 | **Anthropic Claude** | Claude Associate (CCAO-F) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-ccao/) | [README](./exams/ai/claude-ccao/README.md) |
 | **Anthropic Claude** | Claude Architect (CCA-F) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-cca/) | [README](./exams/ai/claude-cca/README.md) |
 | **国内AI** | 生成AIパスポート（2027新シラバス） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/genai-passport/) | [README](./exams/ai/genai-passport/README.md) |
+| **Microsoft Learn** | DP-900 (Azure Data Fundamentals) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/dp-900/) | [README](./exams/azure/dp-900/README.md) |
+| **Microsoft Learn** | SC-900 (Security, Compliance & ID) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/sc-900/) | [README](./exams/azure/sc-900/README.md) |
+| **Microsoft Learn** | PL-900 (Power Platform Fundamentals) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/pl-900/) | [README](./exams/azure/pl-900/README.md) |
+| **Microsoft Learn** | AB-900 (M365 Copilot & Agent / 旧MS-900後継) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ab-900/) | [README](./exams/azure/ab-900/README.md) |
+| **DX・IT基礎 (Lv1)** | Python 3 エンジニア認定基礎試験 | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/python3-basic/) | [README](./exams/dx/python3-basic/README.md) |
+| **DX・IT基礎 (Lv1)** | DS検定（リテラシーレベル） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/ds-literacy/) | [README](./exams/dx/ds-literacy/README.md) |
+| **DX・IT基礎 (Lv1)** | JDLA G検定 | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/g-kentei/) | [README](./exams/dx/g-kentei/README.md) |
+| **DX・IT基礎 (Lv1)** | LinuC レベル 1（101/102 統合） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/linuc-1/) | [README](./exams/dx/linuc-1/README.md) |
+| **DX・IT基礎 (Lv1)** | ITIL 4 Foundation | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/itil4-foundation/) | [README](./exams/dx/itil4-foundation/README.md) |
 
 ---
 
 ## 💖 パトロン・スポンサー募集（GitHub Sponsors）
 
-全 25 資格・1,022 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+全 34 資格・1,157 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
 
 👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
 

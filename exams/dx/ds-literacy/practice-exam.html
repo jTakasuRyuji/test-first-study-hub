@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS検定 リテラシー 想定模擬試験 | 本番 CBT シミュレーター</title>
+<style>
+  :root {
+    --hdr-bg: #1f2937;
+    --subbar-bg: #2c3a4f;
+    --accent: #4285f4;
+    --accent-text: #ffffff;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-soft: #eef6ff;
+    --bg: #eef1f5;
+    --surface: #ffffff;
+    --surface-alt: #f7f9fb;
+    --border: #cfd7df;
+    --text: #141920;
+    --muted: #525d6b;
+    --success: #0b7a2a;
+    --success-bg: #edf9f0;
+    --danger: #c62828;
+    --danger-bg: #fff1f1;
+    --flag: #d45b07;
+    --flag-bg: #fff6ea;
+    --ta-bg: #4a0e1b;
+    --ta-accent: #ff4d6d;
+    --font-scale: 1;
+    accent-color: var(--primary);
+  }
+  body.high-contrast {
+    --bg: #0f1419;
+    --surface: #182028;
+    --surface-alt: #212c37;
+    --border: #3c4c5c;
+    --text: #f3f6f9;
+    --muted: #a9b7c6;
+    --primary-soft: #1a334d;
+    --success-bg: #12311d;
+    --danger-bg: #3b171b;
+    --flag-bg: #3a2611;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: calc(16px * var(--font-scale));
+  }
+  /* Production CBT Header (Pearson VUE style) */
+  header.cbt-top {
+    background: var(--hdr-bg);
+    color: #fff;
+    padding: 0.55rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .top-left { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+  .code-tag {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .exam-name { font-size: 0.95rem; font-weight: 700; margin: 0; }
+  .exam-switcher { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .exam-tab {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 3px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .exam-tab.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .top-right { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; font-size: 0.88rem; }
+  .timer-btn {
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    padding: 0.28rem 0.7rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .timer-btn.warning { background: #991b1b; border-color: #fca5a5; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+  .q-counter { font-weight: 700; letter-spacing: 0.02em; }
+
+  /* CBT Sub-toolbar */
+  .cbt-subbar {
+    background: var(--subbar-bg);
+    color: #e2e8f0;
+    padding: 0.4rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .subbar-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .tool-btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tool-btn:hover { background: rgba(255,255,255,0.2); }
+  .tool-btn.active { background: var(--flag); border-color: var(--flag); color: #fff; }
+  .tool-btn.hl-active { background: #eab308; border-color: #eab308; color: #111; }
+
+  /* Time Attack Banner */
+  .ta-banner {
+    background: linear-gradient(90deg, var(--ta-bg), #7a1428);
+    color: #fff;
+    padding: 0.45rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .ta-pace { font-variant-numeric: tabular-nums; background: rgba(0,0,0,0.3); padding: 0.15rem 0.6rem; border-radius: 4px; }
+
+  /* Start & Result Containers */
+  .container { max-width: 920px; width: 100%; margin: 1.75rem auto; padding: 0 1rem 3rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.25rem; }
+  .meta-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 5px; padding: 0.7rem 0.85rem; }
+  .meta-label { font-size: 0.76rem; color: var(--muted); display: block; }
+  .meta-val { font-size: 1.08rem; font-weight: 800; }
+
+  .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .mode-card {
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    background: var(--surface);
+  }
+  .mode-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+  .mode-card.ta-card:has(input:checked) { border-color: var(--ta-accent); background: #fff0f3; color: #141920; }
+  body.high-contrast .mode-card.ta-card:has(input:checked) { background: #3d121d; color: #fff; }
+  .mode-card input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+
+  .ta-config {
+    background: var(--surface-alt);
+    border: 1px solid var(--ta-accent);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin: 0.75rem 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ta-presets { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+  .preset-btn {
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .preset-btn.active { background: var(--ta-accent); border-color: var(--ta-accent); color: #fff; }
+
+  /* Main CBT Exam Area */
+  .cbt-main {
+    flex: 1;
+    max-width: 1020px;
+    width: 100%;
+    margin: 1.25rem auto;
+    padding: 0 1.25rem 5.5rem;
+  }
+  .question-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 640px) { .question-box { padding: 1.1rem; } }
+  .q-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 0.76rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge.hard { background: #fde8ec; color: #9f1239; border-color: #fda4af; }
+  .badge.multi { background: #e6f2ff; color: var(--primary); border-color: #93c5fd; }
+  .q-stem {
+    font-size: 1.05em;
+    margin: 0 0 1.4rem;
+    white-space: pre-wrap;
+    user-select: text;
+  }
+  .q-stem mark { background: #fef08a; color: #111; padding: 0 2px; border-radius: 2px; }
+  .options-wrap { display: flex; flex-direction: column; gap: 0.65rem; }
+  .opt-row { display: flex; align-items: stretch; gap: 0.45rem; }
+  .opt-label {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    background: var(--surface);
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .opt-label:hover { border-color: var(--primary); }
+  .opt-label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-label.struck { opacity: 0.48; text-decoration: line-through; background: var(--surface-alt); }
+  .opt-label.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt-label.incorrect { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-label input { margin-top: 0.28rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+  .opt-letter { font-weight: 800; color: var(--muted); min-width: 1.3rem; }
+  .strike-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 0.55rem;
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .strike-btn:hover { background: var(--border); color: var(--text); }
+  .multi-warn {
+    margin-top: 0.65rem;
+    color: var(--danger);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .study-fb {
+    margin-top: 1.15rem;
+    padding: 1rem;
+    border-radius: 4px;
+    border-left: 4px solid var(--primary);
+    background: var(--surface-alt);
+  }
+  .study-fb.ok { border-left-color: var(--success); background: var(--success-bg); }
+  .study-fb.ng { border-left-color: var(--danger); background: var(--danger-bg); }
+
+  /* Authentic Item Review Screen */
+  .review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.25rem;
+    font-size: 0.9rem;
+  }
+  .review-table th, .review-table td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+  }
+  .review-table th { background: var(--surface-alt); font-weight: 700; }
+  .review-table tr:hover { background: var(--primary-soft); cursor: pointer; }
+  .st-answered { color: var(--success); font-weight: 700; }
+  .st-incomplete { color: var(--danger); font-weight: 700; }
+
+  /* Production CBT Bottom Bar */
+  footer.cbt-bottom {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--hdr-bg);
+    color: #fff;
+    padding: 0.65rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 30;
+    border-top: 2px solid rgba(255,255,255,0.15);
+  }
+  .nav-btn-group { display: flex; gap: 0.55rem; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: center;
+  }
+  .start-actions .btn {
+    font-size: 0.96rem;
+    padding: 0.68rem 1.45rem;
+  }
+  /* Test-First Learning Method Sprint UI */
+  .tf-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.6rem; margin: 0.75rem 0 0.95rem; padding: 0.65rem 0.9rem;
+    background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 5px; font-size: 0.84rem;
+  }
+  .conf-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+    margin-top: 1rem; padding: 0.65rem 0.85rem; border-radius: 5px;
+    background: var(--surface-alt); border: 1px solid var(--border);
+  }
+  .conf-label { font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-right: 0.2rem; }
+  .conf-btn {
+    padding: 0.34rem 0.75rem; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .conf-btn.active[data-conf="high"] { background: #dcfce7; border-color: #15803d; color: #14532d; }
+  .conf-btn.active[data-conf="mid"] { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .conf-btn.active[data-conf="low"] { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .zone-banner {
+    padding: 0.95rem 1.15rem; border-radius: 6px; margin: 1rem 0 1.2rem;
+    border-left: 6px solid var(--primary); background: var(--surface-alt);
+  }
+  .zone-banner.good { border-left-color: #15803d; background: rgba(21,128,61,0.1); }
+  .zone-banner.border { border-left-color: #d97706; background: rgba(217,119,6,0.12); }
+  .zone-banner.rebuild { border-left-color: #dc2626; background: rgba(220,38,38,0.1); }
+  .matrix-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin: 0.6rem 0 1rem;
+  }
+  @media (max-width: 640px) { .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
+  .mx-cell {
+    text-align: left; padding: 0.65rem 0.75rem; border-radius: 5px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .mx-cell:hover { border-color: var(--primary); }
+  .mx-cell.mx-danger { border-color: #dc2626; background: rgba(220,38,38,0.08); }
+  .mx-cell.mx-exclude { border-color: #15803d; background: rgba(21,128,61,0.08); }
+  .mx-code { font-size: 0.96rem; font-weight: 900; }
+  .mx-cnt { font-size: 1.25rem; font-weight: 900; float: right; }
+  .mx-desc { font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem; }
+  .tf-loop-bar {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+    margin: 0.9rem 0 1.25rem; padding: 0.85rem 1rem; border-radius: 6px;
+    background: var(--surface-alt); border: 1px dashed var(--primary);
+  }
+  .q-quad-badge {
+    display: inline-block; padding: 0.12rem 0.5rem; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 800; border: 1px solid var(--border);
+  }
+  .btn:hover:not(:disabled) { filter: brightness(0.95); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); color: #fff; }
+
+  /* Native Dialogs (Modern Web Guidance) */
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.35rem;
+    max-width: 480px;
+    width: calc(100% - 2rem);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  dialog:modal { overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(15, 23, 42, 0.55); overflow: hidden; overscroll-behavior: contain; }
+  dialog h1 { margin: 0 0 0.7rem; font-size: 1.1rem; }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; }
+
+  /* Non-modal Scratchpad (<dialog popover>) */
+  dialog#scratchpad-dialog {
+    position: fixed;
+    top: 5.5rem;
+    right: 1.25rem;
+    left: auto;
+    margin: 0;
+    width: 340px;
+    max-width: calc(100vw - 2rem);
+    padding: 1rem;
+  }
+  #scratchpad-area {
+    width: 100%;
+    height: 200px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86rem;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-alt);
+    color: var(--text);
+    resize: vertical;
+  }
+
+  /* Score Report */
+  .score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+  }
+  .score-hero.pass { background: var(--success-bg); border: 2px solid var(--success); }
+  .score-hero.fail { background: var(--danger-bg); border: 2px solid var(--danger); }
+  .score-num { font-size: 2.3rem; font-weight: 800; line-height: 1.1; }
+  .bar-row { margin-bottom: 0.7rem; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+  .rev-card { border: 1px solid var(--border); border-radius: 5px; padding: 1.05rem; margin-top: 0.85rem; background: var(--surface); }
+  .rev-card.ok { border-left: 4px solid var(--success); }
+  .rev-card.ng { border-left: 4px solid var(--danger); }
+  .hidden { display: none !important; }
+
+  /* Reference Dictionary Links on Wrong Answers (Test-First Learning Method) */
+  .ref-dict-box {
+    margin-top: 0.65rem;
+    padding: 0.68rem 0.85rem;
+    border-radius: 5px;
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #d97706;
+    background: rgba(245, 158, 11, 0.08);
+    font-size: 0.84rem;
+  }
+  .ref-dict-tip { font-weight: 800; margin-bottom: 0.45rem; line-height: 1.5; }
+  .ref-dict-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ref-link {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.28rem 0.68rem; border-radius: 4px;
+    font-size: 0.78rem; font-weight: 800; text-decoration: none;
+    border: 1px solid var(--border); background: var(--surface); color: var(--primary);
+  }
+  .ref-link:hover { filter: brightness(0.95); }
+  .ref-link.repo-link { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* === VENDOR_CBT_CSS_START === */
+  /* IPA / CBT-Solutions Official 2-Pane Split CBT UI */
+  :root {
+    --hdr-bg: #1b365d;
+    --subbar-bg: #e6ecf5;
+    --accent: #f59e0b;
+    --accent-text: #111827;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #b8c5d6;
+  }
+  header.cbt-top {
+    background: #1b365d; border-bottom: 3px solid #0f2340; padding: 0.45rem 1rem;
+  }
+  .ipa-end-btn {
+    background: #dc2626; color: #fff; border: 1px solid #fca5a5; border-radius: 4px;
+    padding: 0.28rem 0.8rem; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  }
+  .ipa-end-btn:hover { background: #b91c1c; }
+  .cbt-subbar {
+    background: #e6ecf5; color: #1b365d; border-bottom: 1px solid #b8c5d6;
+  }
+  .cbt-subbar .tool-btn {
+    background: #ffffff; color: #1b365d; border: 1px solid #94a3b8; font-weight: 700;
+  }
+  .cbt-subbar .tool-btn.active { background: #f59e0b; color: #111827; border-color: #d97706; }
+  body.high-contrast .cbt-subbar { background: #1e293b; color: #e2e8f0; }
+  body.high-contrast .cbt-subbar .tool-btn { background: #334155; color: #fff; }
+
+  /* Official IPA 2-Pane Split Layout: Left=問題文の表示欄, Right=解答選択欄（ア〜エ） */
+  body.ipa-exam-active #exam-workspace {
+    max-width: none; margin: 0; padding: 0.6rem 0.75rem 4.8rem;
+  }
+  .ipa-split-wrap {
+    display: flex; align-items: stretch; gap: 0;
+    height: calc(100vh - 178px); min-height: 440px;
+    border: 2px solid #94a3b8; border-radius: 4px; background: var(--surface); overflow: hidden;
+  }
+  .ipa-pane-left {
+    width: 56%; min-width: 26%; max-width: 74%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .ipa-pane-right {
+    flex: 1; min-width: 26%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .ipa-pane-hdr {
+    background: #dbe4f0; color: #1b365d; font-size: 0.8rem; font-weight: 800;
+    padding: 0.35rem 0.8rem; border-bottom: 1px solid #b8c5d6;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  body.high-contrast .ipa-pane-hdr { background: #263547; color: #e2e8f0; }
+  .ipa-pane-body { padding: 1.15rem 1.3rem; overflow-y: auto; flex: 1; }
+  .ipa-splitter {
+    width: 10px; flex-shrink: 0; background: #cbd5e1; cursor: col-resize;
+    display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none;
+    border-left: 1px solid #94a3b8; border-right: 1px solid #94a3b8;
+  }
+  .ipa-splitter:hover, .ipa-splitter.dragging { background: #60a5fa; }
+  .ipa-splitter::after { content: "⋮"; color: #334155; font-weight: 900; font-size: 1rem; }
+
+  .ipa-unselect-hint {
+    font-size: 0.75rem; color: var(--muted); background: var(--surface-alt);
+    border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.6rem; margin-bottom: 0.7rem;
+  }
+  .opt-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.75rem; height: 1.75rem; border-radius: 3px;
+    background: #e6ecf5; color: #1b365d; font-weight: 900; margin-right: 0.35rem; flex-shrink: 0;
+  }
+  .opt-label:has(input:checked) .opt-letter { background: #1d4ed8; color: #fff; }
+  .opt-label:has(input:checked) { background: #eff6ff; border-color: #1d4ed8; border-width: 2px; }
+
+  footer.cbt-bottom {
+    background: #1b365d; border-top: 2px solid #0f2340;
+  }
+  .ipa-flag-footer {
+    display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-weight: 700;
+    font-size: 0.86rem; cursor: pointer; padding: 0.3rem 0.65rem; border-radius: 4px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+  }
+  .ipa-flag-footer.marked { background: #f59e0b; color: #111827; border-color: #fbbf24; }
+
+  @media (max-width: 780px) {
+    .ipa-split-wrap { flex-direction: column; height: auto; }
+    .ipa-pane-left { width: 100% !important; max-width: none; border-bottom: 2px solid #94a3b8; }
+    .ipa-splitter { display: none; }
+  }
+/* === VENDOR_CBT_CSS_END === */
+/* === SME_QA_CSS_START === */
+  .qid-pill {
+    display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem; font-weight: 800; padding: 0.14rem 0.48rem; border-radius: 3px;
+    background: #1e293b; color: #f8fafc; letter-spacing: 0.03em;
+  }
+  code.tf-inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em; padding: 0.08rem 0.32rem; border-radius: 3px;
+    background: rgba(15, 23, 42, 0.08); border: 1px solid rgba(15, 23, 42, 0.14);
+  }
+  body.high-contrast code.tf-inline-code, [data-theme="dark"] code.tf-inline-code {
+    background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22);
+  }
+  .author-banner {
+    background: linear-gradient(90deg, #312e81, #4338ca); color: #fff;
+    padding: 0.45rem 1.15rem; font-size: 0.83rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .author-opt-meta {
+    margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem; color: var(--muted); white-space: nowrap; padding-left: 0.5rem;
+  }
+  .author-opt-meta .len-warn {
+    color: #b45309; font-weight: 800; background: #fef3c7; padding: 0.05rem 0.3rem; border-radius: 3px; margin-left: 0.25rem;
+  }
+  .author-qa-box {
+    margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 6px;
+    border: 2px solid #4f46e5; background: rgba(79, 70, 229, 0.06); font-size: 0.86rem;
+  }
+  .author-qa-actions {
+    display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; align-items: center;
+  }
+  .btn-issue-qa {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.36rem 0.75rem; border-radius: 5px; font-size: 0.8rem; font-weight: 800;
+    text-decoration: none; background: #dc2626; color: #fff; border: 1px solid #b91c1c;
+  }
+  .btn-issue-qa:hover { filter: brightness(0.92); }
+  .btn-src-qa {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.36rem 0.75rem; border-radius: 5px; font-size: 0.8rem; font-weight: 800;
+    text-decoration: none; background: #0f766e; color: #fff; border: 1px solid #115e59;
+  }
+  .btn-src-qa:hover { filter: brightness(0.92); }
+/* === SME_QA_CSS_END === */
+</style>
+</head>
+<body>
+
+<header class="cbt-top">
+  <div class="top-left"><a href="../../../index.html" style="color:#fff; text-decoration:none; font-size:0.78rem; font-weight:700; padding:0.24rem 0.55rem; border:1px solid rgba(255,255,255,0.35); border-radius:4px; background:rgba(255,255,255,0.1); white-space:nowrap;">🏠 ハブへ戻る</a>
+    <span class="code-tag" id="hdr-code"></span>
+    <h1 class="exam-name" id="hdr-title"></h1>
+    
+  </div>
+  <div class="top-right">
+    <span class="q-counter hidden" id="hdr-qcount">Question 1 of 15</span>
+    <button type="button" class="timer-btn hidden" id="hdr-timer-btn" title="クリックでタイマー表示/非表示切替（本番 CBT 仕様）">
+      <span>⏱</span><span id="hdr-timer-text">00:00</span>
+    </button>
+  </div>
+</header>
+<!-- VENDOR_CBT_HTML_START -->
+<!-- VENDOR_CBT_HTML_END -->
+
+<div class="cbt-subbar hidden" id="cbt-subbar">
+  <div class="subbar-group">
+    <button type="button" class="tool-btn" id="btn-flag-top" title="Alt+F">⚑ Flag for Review</button>
+    <button type="button" class="tool-btn" id="btn-highlight" title="問題文を選択してクリックするとハイライト">🖍 ハイライト</button>
+    <button type="button" class="tool-btn" popovertarget="scratchpad-dialog">📝 メモ帳</button>
+    <button type="button" class="tool-btn" id="btn-shortcuts">⌨ ショートカット</button>
+  </div>
+  <div class="subbar-group">
+    <span style="opacity:0.8;">文字:</span>
+    <button type="button" class="tool-btn" id="btn-font-dec">A-</button>
+    <button type="button" class="tool-btn" id="btn-font-inc">A+</button>
+    <button type="button" class="tool-btn" id="btn-contrast">🌗 配色切替</button>
+  </div>
+</div>
+
+<div class="ta-banner hidden" id="ta-banner">
+  <span id="ta-banner-title">🔥 タイムアタックモード（高難度タフ問題優先）</span>
+  <span class="ta-pace" id="ta-pace-text">目標ペース: --秒/問</span>
+</div>
+
+<!-- Start Screen -->
+<main class="container" id="start-screen">
+  <section class="card">
+    <h2 style="margin:0 0 0.35rem;" id="start-heading"></h2>
+    <p style="color:var(--muted); margin:0 0 1rem; font-size:0.93rem;">
+      DS検定（リテラシーレベル・CBT-Solutions 2ペイン画面準拠）の模擬試験環境です。<strong>左ペイン「問題文の表示欄」・右ペイン「解答選択欄（ア〜エ）」の独立スクロール＆境界ドラッグ可変レイアウト</strong>、再クリック選択解除、右上「試験終了」ボタンを備えています。
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-box"><span class="meta-label">収録問題数</span><span class="meta-val" id="meta-count"></span></div>
+      <div class="meta-box"><span class="meta-label">高難度タフ問題</span><span class="meta-val" id="meta-hard"></span></div>
+      <div class="meta-box"><span class="meta-label">本試験 制限時間</span><span class="meta-val" id="meta-time"></span></div>
+      <div class="meta-box"><span class="meta-label">合格ライン（換算）</span><span class="meta-val" id="meta-pass"></span></div>
+    </div>
+
+    <div class="tf-strip" id="tf-mastery-strip">
+      <span id="tf-mastery-text">📊 テストファースト履歴：未受験（まずは「初期診断10問スプリント」で現在地を測定しましょう）</span>
+      <button type="button" class="btn" id="btn-reset-mastery" style="padding:0.25rem 0.65rem; font-size:0.78rem;">履歴リセット</button>
+    </div>
+
+    <div class="mode-grid" role="radiogroup" aria-label="受験モード選択">
+      <label class="mode-card">
+        <input type="radio" name="examMode" value="exam" checked>
+        <div>
+          <strong>本試験モード（本番 CBT）</strong>
+          <div style="font-size:0.83rem; color:var(--muted);">全問出題。終了前に本番同様の Item Review 画面で未回答・フラグ問題を見直して採点します。</div>
+        </div>
+      </label>
+      <label class="mode-card ta-card">
+        <input type="radio" name="examMode" value="timeattack">
+        <div>
+          <strong>⚡ テストファースト・スプリントモード</strong>
+          <div style="font-size:0.83rem; color:var(--muted);">「まず10問」初期診断・高難度5/10/15分スプリント・<code>↑○</code>除外の弱点リベンジで「ムダ・ムラ・ムリ」を排除します。</div>
+        </div>
+      </label>
+      <label class="mode-card">
+        <input type="radio" name="examMode" value="study">
+        <div>
+          <strong>学習モード（即時解説）</strong>
+          <div style="font-size:0.83rem; color:var(--muted);">1 問ごとに「解答を確認」でその場で正誤と詳細な解説を確認できます。</div>
+        </div>
+      </label>
+<!-- SME_AUTHOR_MODE_START -->
+      <label class="mode-card" style="border-color:#818cf8;">
+        <input type="radio" name="examMode" value="author">
+        <div>
+          <strong>🛠 出題者・QA検証モード（全問 Look&amp;Feel）</strong>
+          <div style="font-size:0.83rem; color:var(--muted);">正解を必ず先頭（A / ア）固定＆自動選択。文字数チェック・一次情報リンク・問題ID付きGitHub Issue起票で全問を高速検証できます。</div>
+        </div>
+      </label>
+<!-- SME_AUTHOR_MODE_END -->
+    </div>
+
+    <div class="ta-config hidden" id="ta-config">
+      <div><strong>⚡ スプリント種別（テストファースト学習法）:</strong></div>
+      <div class="ta-presets" role="group" aria-label="スプリントプリセット">
+        <button type="button" class="preset-btn active" data-sprint="diagnostic" data-min="10" data-qs="10">🩺 まず10問・初期診断（10分 / 全分野均等）</button>
+        <button type="button" class="preset-btn" data-sprint="sprint5" data-min="5" data-qs="6">🔥 5分ハード（高難度 6問 / 50秒/問）</button>
+        <button type="button" class="preset-btn" data-sprint="sprint10" data-min="10" data-qs="12">🔥 10分ハード（高難度 12問 / 50秒/問）</button>
+        <button type="button" class="preset-btn" data-sprint="sprint15" data-min="15" data-qs="18">🔥 15分ハード（高難度 18問 / 50秒/問）</button>
+        <button type="button" class="preset-btn" data-sprint="revenge" data-min="10" data-qs="10">🎯 弱点リベンジ（↑○除外・↑×最優先）</button>
+      </div>
+    </div>
+
+    <label style="display:flex; align-items:center; gap:0.5rem; margin:0.9rem 0 1.2rem; font-size:0.9rem; cursor:pointer;">
+      <input type="checkbox" id="opt-shuffle" checked>
+      <span>問題の出題順をシャッフルする</span>
+    </label>
+
+    <div class="start-actions">
+      <button type="button" class="btn btn-primary" id="btn-start">
+        試験開始
+      </button>
+      <a class="btn" id="btn-syllabus" href="#" target="_blank" rel="noopener noreferrer">
+        シラバス確認 ↗
+      </a>
+      <a class="btn" id="btn-guide" href="#" target="_blank" rel="noopener noreferrer">
+        学習ガイド ↗
+      </a>
+    </div>
+<!-- TF_DISCLAIMER_START -->
+    <div class="tf-disclaimer" style="margin-top:1rem; padding:0.7rem 0.9rem; border-radius:5px; border:1px solid #f59e0b; border-left:4px solid #d97706; background:rgba(245,158,11,0.09); font-size:0.8rem; line-height:1.55; color:var(--muted);">
+      <strong style="color:var(--text);">⚠ 免責事項（ナレッジ基準日：2026年12月）:</strong>
+      本模擬試験の構成問題・解説は <strong>2026年12月時点のナレッジ（知識カットオフ）</strong> に基づき独自作問したものです。サービス仕様・法改正・試験範囲は改定される場合があるため、受験前に必ず「シラバス確認」から最新の公式情報をご確認ください（非公式の学習支援ツールです）。
+    </div>
+<!-- TF_DISCLAIMER_END -->
+  </section>
+</main>
+
+<!-- CBT Question Workspace -->
+<main class="cbt-main hidden" id="exam-workspace">
+  <section class="question-box">
+    <div class="q-meta-row">
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+        <span class="badge" id="q-domain"></span>
+        <span class="badge hard hidden" id="q-hard-badge">🔥 高難度タフ問題</span>
+        <span class="badge multi hidden" id="q-multi-badge">2 つ選択</span>
+      </div>
+      <span style="color:var(--muted); font-size:0.78rem;">💡 選択肢を右クリック（または S ボタン）で消去線を引けます</span>
+    </div>
+    <p class="q-stem" id="q-text"></p>
+    <div class="options-wrap" id="options-list"></div>
+    <div class="multi-warn hidden" id="multi-warn" role="alert"></div>
+
+    <div class="conf-bar" role="group" aria-label="6象限マトリクス用 自信度記録">
+      <span class="conf-label">自信度（6象限記録）:</span>
+      <button type="button" class="conf-btn" data-conf="high" title="ショートカット: Q">↑ 自信あり（根拠あり）</button>
+      <button type="button" class="conf-btn active" data-conf="mid" title="ショートカット: W">→ 迷いあり（曖昧）</button>
+      <button type="button" class="conf-btn" data-conf="low" title="ショートカット: E">↓ 勘・わからない（KKD）</button>
+    </div>
+
+    <div style="margin-top:1rem;" id="study-controls" class="hidden">
+      <button type="button" class="btn btn-primary" id="btn-check-study">この問題の解答を確認</button>
+    </div>
+    <div class="study-fb hidden" id="study-feedback"></div>
+  </section>
+</main>
+
+<!-- Authentic Pearson VUE Item Review Screen -->
+<main class="container hidden" id="item-review-screen">
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <div>
+        <h2 style="margin:0;">Item Review（解答見直し画面）</h2>
+        <p style="margin:0.25rem 0 0; color:var(--muted); font-size:0.9rem;" id="ir-summary"></p>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn" id="ir-review-incomplete">未回答を見直す</button>
+        <button type="button" class="btn" id="ir-review-flagged">⚑ フラグ問題を見直す</button>
+        <button type="button" class="btn btn-danger" id="ir-end-exam">End Exam（採点へ進む）</button>
+      </div>
+    </div>
+    <table class="review-table">
+      <thead>
+        <tr>
+          <th style="width:90px;">問題番号</th>
+          <th style="width:90px;">フラグ</th>
+          <th style="width:130px;">状態</th>
+          <th>分野 / 難易度</th>
+        </tr>
+      </thead>
+      <tbody id="ir-tbody"></tbody>
+    </table>
+    <button type="button" class="btn btn-primary" id="ir-back-to-q">問題画面に戻る</button>
+  </section>
+</main>
+
+<!-- Result Screen -->
+<main class="container hidden" id="result-screen">
+  <section class="card">
+    <div class="score-hero" id="score-hero">
+      <div>
+        <div style="font-size:0.92rem; font-weight:800;" id="res-status"></div>
+        <div class="score-num" id="res-score"></div>
+        <div style="font-size:0.88rem; color:var(--muted);" id="res-detail"></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-retry">モード選択へ戻る</button>
+    </div>
+
+    <div class="zone-banner" id="zone-banner">
+      <div style="font-weight:900; font-size:1rem;" id="zone-title"></div>
+      <div style="font-size:0.88rem; margin-top:0.25rem;" id="zone-desc"></div>
+    </div>
+
+    <h3 style="margin:0.2rem 0 0.35rem;">6象限マトリクス（自信度 × 正誤）— クリックで絞り込み</h3>
+    <div class="matrix-grid" id="matrix-grid"></div>
+
+    <div class="tf-loop-bar">
+      <button type="button" class="btn btn-primary" id="btn-copy-ai-prompt">🤖 これをAIに貼り付けて弱点分析（プロンプトをコピー）</button>
+      <button type="button" class="btn" id="btn-revenge-now">🔁 ↑○除外・リベンジスプリント開始</button>
+      <a class="btn" href="../../../stats.html" style="text-decoration:none;">📊 スタッツ／振り返り・印字 ↗</a>
+      <span id="copy-ai-status" style="font-size:0.82rem; font-weight:700; color:var(--success);"></span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+      <div>
+        <h3 style="margin-top:0;">分野別スコア分析（ムラ可視化）</h3>
+        <div id="domain-breakdown"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">難易度・スピード分析</h3>
+        <div id="difficulty-breakdown"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem;">
+      <h3 style="margin:0;">解答・解説レビュー</h3>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <button type="button" class="btn" id="rev-all">すべて</button>
+        <button type="button" class="btn" id="rev-danger">🚨 ↑× 危険な誤解</button>
+        <button type="button" class="btn" id="rev-non-master">↑○除外（伸び代のみ）</button>
+        <button type="button" class="btn" id="rev-wrong">不正解のみ</button>
+        <button type="button" class="btn" id="rev-flagged">フラグ付き</button>
+      </div>
+    </div>
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<!-- CBT Bottom Bar -->
+<footer class="cbt-bottom hidden" id="exam-footer">
+  <div class="nav-btn-group">
+    <button type="button" class="btn btn-ghost" id="btn-open-review">📋 Review / End Exam</button>
+  </div>
+  <div class="nav-btn-group">
+    <button type="button" class="btn btn-ghost" id="btn-prev" title="Alt+P">← Previous</button>
+    <button type="button" class="btn btn-accent" id="btn-next" title="Alt+N">Next →</button>
+  </div>
+</footer>
+
+<!-- Native Non-Modal Scratchpad (<dialog popover>) -->
+<dialog id="scratchpad-dialog" popover="manual" aria-labelledby="sp-title">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+    <strong id="sp-title">📝 CBT メモ帳（ホワイトボード）</strong>
+    <button type="button" class="btn" style="padding:0.2rem 0.55rem;" popovertarget="scratchpad-dialog" popovertargetaction="hide">閉じる</button>
+  </div>
+  <textarea id="scratchpad-area" placeholder="CIDR 計算、SLA 計算、要件整理メモなどに自由に使えます（試験中ずっと保持されます）"></textarea>
+</dialog>
+
+<!-- Modal: Finish Confirmation -->
+<dialog id="finish-dialog" aria-labelledby="finish-dialog-title">
+  <h1 id="finish-dialog-title">試験を終了して採点しますか？</h1>
+  <p id="finish-dialog-summary" style="margin:0; color:var(--muted);"></p>
+  <div class="dialog-actions">
+    <button type="button" id="btn-finish-cancel" class="btn" autofocus>見直しに戻る</button>
+    <button type="button" id="btn-finish-confirm" class="btn btn-danger">試験を終了して採点</button>
+  </div>
+</dialog>
+
+<!-- Modal: Keyboard Shortcuts -->
+<dialog id="shortcuts-dialog" aria-labelledby="sc-title">
+  <h1 id="sc-title">⌨ CBT キーボードショートカット</h1>
+  <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+    <li><code>Alt + N</code> / <code>→</code> : 次の問題 (Next)</li>
+    <li><code>Alt + P</code> / <code>←</code> : 前の問題 (Previous)</li>
+    <li><code>Alt + F</code> : 見直しフラグ切替 (Flag for Review)</li>
+    <li><code>1</code> 〜 <code>5</code> : 選択肢 A〜E を選択</li>
+    <li><strong>選択肢を右クリック</strong> : 消去法（取り消し線）を切替</li>
+    <li><strong>タイマーをクリック</strong> : 残り時間の表示/非表示を切替</li>
+  </ul>
+  <form method="dialog" class="dialog-actions">
+    <button value="close" class="btn btn-primary" autofocus>閉じる</button>
+  </form>
+</dialog>
+
+<script>
+
+const TF_DOMAIN_REFS = [["#domain-0", "https://www.datascientist.or.jp/dscertification/", "DS検定 公式（データサイエンス力）"], ["#domain-1", "https://www.datascientist.or.jp/dscertification/", "DS検定 公式（データエンジニアリング力）"], ["#domain-2", "https://www.datascientist.or.jp/dscertification/", "DS検定 公式（ビジネス力）"]];
+const TF_GUIDE_BASE = "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/dx/ds-literacy/README.md";
+function tfOneLiner(expl) {
+  const s = String(expl || "").replace(/\s+/g, " ").trim();
+  const cut = s.indexOf("。");
+  const first = cut > 0 ? s.slice(0, cut + 1) : s;
+  return first.length > 90 ? first.slice(0, 88) + "…" : first;
+}
+function buildRefDictHtml(q) {
+  const ref = TF_DOMAIN_REFS[q.domain] || TF_DOMAIN_REFS[0];
+  const anchor = ref[0] || "";
+  const offUrl = ref[1] || "#";
+  const offLbl = ref[2] || "公式ドキュメント";
+  const tip = tfOneLiner(q.explanation);
+  const esc = (t) => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return `<div class="ref-dict-box"><div class="ref-dict-tip">📌 覚える一言：${esc(tip)}</div><div class="ref-dict-links"><a class="ref-link repo-link" href="${TF_GUIDE_BASE}${anchor}" target="_blank" rel="noopener noreferrer">📖 自分の学習ガイド（該当分野へ） ↗</a><a class="ref-link" href="${offUrl}" target="_blank" rel="noopener noreferrer">🌐 公式情報（${esc(offLbl)}） ↗</a></div></div>`;
+}
+
+const EXAMS = {"DS-LITERACY": {"code": "DS-LITERACY", "title": "DS検定（データサイエンティスト検定 リテラシーレベル）", "shortTitle": "DS検定 リテラシー 想定模擬試験", "durationMinutes": 100, "passingScore": 780, "syllabusUrl": "https://www.datascientist.or.jp/dscertification/", "guideUrl": "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/dx/ds-literacy/README.md", "domains": ["データサイエンス力（統計基礎・確率・機械学習・評価指標）", "データエンジニアリング力（SQL/DB・データ前処理・クラウド・セキュリティ）", "ビジネス力（課題定義・KPI・可視化・倫理/個人情報保護）"], "questions": [{"id": 1, "domain": 0, "multi": false, "difficulty": "standard", "text": "日本の世帯年収のように、一部の極端に高額な外れ値が存在して右に裾が長い（正の歪みを持つ）単峰型の分布における代表値の特徴として、最も適切なものはどれか。", "options": ["平均値は外れ値の影響を受けにくいため、一般に「平均値 ＜ 中央値 ＜ 最頻値」の順になりやすい。", "中央値は全データの合計を件数で割って求めるため、極端な外れ値に強く引っ張られて値が大きくなる。", "中央値は外れ値の影響を受けにくく、一般に「最頻値 ＜ 中央値 ＜ 平均値」の順になりやすい。", "最頻値は最大値と最小値の中点として定義されるため、分布の歪みにかかわらず平均値と常に一致する。"], "answer": [2], "explanation": "右に裾が長い（正の歪みを持つ）単峰型分布では、極端に大きい外れ値に平均値が引き上げられる一方、データを昇順に並べた中央の値である中央値は外れ値の影響を受けにくいため、一般に「最頻値 ＜ 中央値 ＜ 平均値」となります。全データの合計を件数で割るのは平均値であり、最頻値は最も出現回数が多い値です。", "qid": "DS-LIT-Q001"}, {"id": 2, "domain": 0, "multi": false, "difficulty": "hard", "text": "ある工場の製品のうち不良品は全体の 1% である。この製品を自動検査機に通したとき、不良品を正しく「不良（陽性）」と判定する確率は 90%、良品を誤って「不良（陽性）」と判定する確率は 5% である。検査機で「不良（陽性）」と判定された製品が、実際に不良品である確率（陽性適中率）に最も近いものはどれか。", "options": ["約 15.4%", "約 45.0%", "約 85.0%", "約 90.0%"], "answer": [0], "explanation": "ベイズの定理（条件付き確率）で計算します。全体で 10,000 個の製品があると仮定すると、不良品は 100 個でそのうち陽性判定は 100 × 0.90 = 90 個（真陽性）です。良品は 9,900 個でそのうち誤って陽性判定されるのは 9,900 × 0.05 = 495 個（偽陽性）です。したがって、陽性判定された合計 585 個のうち実際の不良品は 90 / 585 ≒ 0.1538（約 15.4%）となります。事前確率（不良率）が低い場合、検査精度が高くても偽陽性が多くなる点に注意が必要です。", "qid": "DS-LIT-Q002"}, {"id": 3, "domain": 0, "multi": false, "difficulty": "standard", "text": "統計的仮説検定において、「帰無仮説が実際には正しいにもかかわらず、誤って帰無仮説を棄却してしまう誤り」を指す用語と、その確率の上限として事前に設定する基準の組合せとして、最も適切なものはどれか。", "options": ["第2種の過誤（βエラー）と検出力（1 − β）", "第2種の過誤（βエラー）と有意水準（α）", "第1種の過誤（αエラー）と検出力（1 − β）", "第1種の過誤（αエラー）と有意水準（α）"], "answer": [3], "explanation": "帰無仮説が正しいのに誤って棄却してしまう誤りを「第1種の過誤（αエラー、あわてものの誤り）」と呼び、その発生確率の上限として分析前に設定する基準が「有意水準（α：通常 5% や 1%）」です。一方、帰無仮説が誤っているのに棄却できない誤りを「第2種の過誤（βエラー、ぼんやりものの誤り）」と呼び、正しく棄却できる確率 1 − β を検出力といいます。", "qid": "DS-LIT-Q003"}, {"id": 4, "domain": 0, "multi": false, "difficulty": "standard", "text": "教師あり学習で予測モデルを構築した際、訓練データに対する予測精度は非常に高い一方で、未知のテストデータに対する予測精度が大きく低下する「過学習（Overfitting）」が発生した。この対策として最も適切なものはどれか。", "options": ["モデルの表現力をさらに高めるため、多項式特徴量を大量に追加してパラメータ数を増やす。", "正則化（L1/L2 正則化）を導入し、交差検証を用いてハイパーパラメータを適切に調整する。", "テストデータを訓練データにすべて統合して再学習させ、評価用データを設けないようにする。", "学習時の反復回数（エポック数）を極端に増やし、訓練誤差が完全に 0 になるまで学習を続ける。"], "answer": [1], "explanation": "過学習はモデルが訓練データのノイズまで過剰に学習して汎化性能が落ちた状態です。対策としては、パラメータの大きさにペナルティを課す正則化（L1/L2）、交差検証による適切なハイパーパラメータ調整、学習データの増加、不要な特徴量の削減、Early Stopping などが有効です。特徴量やエポック数を無闇に増やすと過学習が悪化し、テストデータを訓練に混ぜるとデータリークとなり正しい評価ができません。", "qid": "DS-LIT-Q004"}, {"id": 5, "domain": 0, "multi": false, "difficulty": "hard", "text": "クレジットカードの不正利用検知システムにおいて、実際の不正利用を見逃す（偽陰性：FN）ことによる損失が極めて大きいため、見逃しを最小限に抑えることを最優先としたい。この目的において特に重視すべき評価指標とその定義の組合せとして、最も適切なものはどれか。", "options": ["正解率（Accuracy）：全予測件数のうち、正例・負例を問わず正しく予測できた件数の割合", "適合率（Precision）：モデルが不正と予測した件数のうち、実際に不正であった件数の割合", "再現率（Recall）：実際に不正であった件数のうち、モデルが正しく不正と予測できた件数の割合", "特異度（Specificity）：実際に正常であった件数のうち、モデルが正しく正常と予測できた件数の割合"], "answer": [2], "explanation": "偽陰性（FN：見逃し）を減らしたい場合に重視すべき指標は「再現率（Recall = TP / (TP + FN)）」です。実際の正例（不正利用）のうちどれだけ漏れなく検知できたかを表します。適合率（Precision = TP / (TP + FP)）は誤検知を減らしたい場合に重視し、正解率（Accuracy）は不正件数が極端に少ない不均衡データでは評価指標として不適切になりやすい点に注意が必要です。", "qid": "DS-LIT-Q005"}, {"id": 6, "domain": 1, "multi": false, "difficulty": "standard", "text": "SQL を用いて売上明細テーブルから「店舗ごとに売上金額を集計し、合計売上金額が 100 万円以上の店舗だけを抽出する」クエリを作成したい。`GROUP BY` 句でグループ化した後の集計結果に対して条件を指定するために用いる句はどれか。", "options": ["HAVING 句", "WHERE 句", "ORDER BY 句", "DISTINCT 句"], "answer": [0], "explanation": "`HAVING` 句は `GROUP BY` によって集約されたグループに対する絞り込み条件（例：`HAVING SUM(sales) >= 1000000`）を指定するために使います。`WHERE` 句はグループ化前の個々の行に対する条件指定に用いるため、集計関数を直接条件に書くことはできません。`ORDER BY` 句は並び替え、`DISTINCT` は重複行の除外に用います。", "qid": "DS-LIT-Q006"}, {"id": 7, "domain": 1, "multi": false, "difficulty": "standard", "text": "関係データベース（RDB）のテーブル設計において、データの重複を排除し、挿入・更新・削除時に発生するデータ不整合（更新異常）を防ぐためにテーブルを段階的に分割するプロセスに関する説明として、最も適切なものはどれか。", "options": ["非正規化と呼ばれ、すべてのマスタ情報とトランザクション情報を 1 つの巨大なテーブルへ統合する。", "パーティショニングと呼ばれ、主キーを削除して同一のレコードを複数回登録できるようにする。", "インデックス作成と呼ばれ、テーブル内の文字列データをすべて固定長のバイナリ形式へ圧縮する。", "正規化と呼ばれ、関数従属に基づいてテーブルを分割し、主キーと外部キーで参照整合性を保つ。"], "answer": [3], "explanation": "関係データベースにおいてデータの冗長性を減らし、更新時の不整合を防ぐ設計手法を「正規化（第1正規形〜第3正規形など）」と呼びます。関数従属に着目してテーブルを分割し、主キーと外部キーで関連付けて参照整合性を維持します。非正規化は検索性能向上のために意図的に冗長性を持たせる手法、パーティショニングは物理的な分割、インデックスは検索高速化のための索引です。", "qid": "DS-LIT-Q007"}, {"id": 8, "domain": 1, "multi": false, "difficulty": "standard", "text": "顧客データに含まれる「年齢（20〜70）」と「年収（300万〜1,500万）」のように単位やスケールが大きく異なる量的変数を用いて、k-近傍法や主成分分析（PCA）を行う際の前処理として「標準化（Zスコア変換）」を適用する。この処理の説明として最も適切なものはどれか。", "options": ["各変数の最小値が 0、最大値が 1 になるように線形変換し、外れ値をすべて 1 に置き換える。", "各変数の値から平均を引き標準偏差で割ることで、平均 0・標準偏差 1 のスケールに揃える。", "数値データを等間隔の階級に区切り、カテゴリ変数へ変換したうえで 0 と 1 のダミー変数を作る。", "欠損しているセルをすべて 0 で補完したうえで、各変数の値が正の整数になるように対数変換する。"], "answer": [1], "explanation": "標準化（Zスコア変換）は、各データ x を (x − 平均) ÷ 標準偏差 によって変換し、平均 0・標準偏差 1 に揃える前処理です。距離計算や分散を用いる手法（k-近傍法、SVM、PCA など）では、スケールの大きい変数に結果が支配されるのを防ぐために重要です。最小値 0・最大値 1 への変換は正規化（Min-Max スケーリング）、階級への分割はビニングに該当します。", "qid": "DS-LIT-Q008"}, {"id": 9, "domain": 1, "multi": false, "difficulty": "hard", "text": "企業のデータ分析基盤において、RDB の構造化データだけでなく、Web サイトのアクセスログ、JSON ファイル、画像や音声などの非構造化データも、事前にスキーマを厳密に定義せず生の形式のまま大量に蓄積できる仕組みとして、最も適切なものはどれか。", "options": ["データマート（Data Mart）", "OLTP データベース", "データレイク（Data Lake）", "データカタログ（Data Catalog）"], "answer": [2], "explanation": "データレイクは、構造化・半構造化・非構造化データを問わず、未加工の生データのまま安価なオブジェクトストレージ等へ大量に蓄積し、読み取り時にスキーマを適用する（スキーマオンリード）基盤です。データマートは部門や用途別に集計・抽出した小規模データベース、OLTP は日々の業務トランザクション処理用 DB、データカタログはデータの所在やメタデータを管理する台帳です。", "qid": "DS-LIT-Q009"}, {"id": 10, "domain": 1, "multi": false, "difficulty": "standard", "text": "Web サービスの利用者パスワードをデータベースに保存する際、万が一データベースが流出しても元のパスワードを復元されにくくし、さらに事前計算された辞書（レインボーテーブル）による解析攻撃も防ぐためのセキュリティ対策として、最も適切なものはどれか。", "options": ["利用者ごとにランダムな文字列（ソルト）をパスワードに付加したうえで、一方向性のハッシュ関数で変換して保存する。", "共通鍵暗号方式（AES）でパスワードを暗号化し、復号用の共通鍵を同じデータベーステーブルの別列に保存する。", "パスワードを Base64 形式でエンコードして文字列を変換し、人間が直接読み取れない状態にして保存する。", "すべての利用者のパスワードを同一の固定文字列と連結したうえで、ZIP 形式で圧縮してファイルサーバに保存する。"], "answer": [0], "explanation": "パスワード保管の標準的なベストプラクティスは、元の平文へ復元できない一方向性ハッシュ関数を用い、さらに利用者ごとに異なるランダム値（ソルト）を付与してハッシュ化することです。これにより同一パスワードでも異なるハッシュ値となり、レインボーテーブル攻撃を防げます。共通鍵を同じ DB に置くと流出時に復号され、Base64 や ZIP は暗号化ではなく容易に元へ戻せます。", "qid": "DS-LIT-Q010"}, {"id": 11, "domain": 2, "multi": false, "difficulty": "standard", "text": "データ分析プロジェクトを進める際の代表的なフレームワークである PPDAC サイクル（Problem, Plan, Data, Analysis, Conclusion）において、最初の「Problem（問題）」フェーズで行うべきこととして、最も適切なものはどれか。", "options": ["社内のあらゆるデータベースから収集可能なデータを先に全件抽出し、欠損値の補完処理を実行する。", "解決すべきビジネス課題や目的を明確化し、分析によって検証する仮説や判断基準を関係者間で合意する。", "複数の機械学習アルゴリズムをテストデータに適用し、予測精度が最も高いモデルを本番環境へ配備する。", "分析結果を経営層向けのダッシュボードに可視化し、翌月以降の定例会議で運用ルールを策定する。"], "answer": [1], "explanation": "PPDAC サイクルの最初のフェーズである Problem（問題）では、ビジネス上の背景や課題を整理し、「何を明らかにすれば意思決定につながるか」という目的・仮説・成功基準を明確化します。目的が曖昧なままデータ収集（Data）やモデリング（Analysis）を始めると、ビジネス価値につながらない分析に陥りやすくなります。", "qid": "DS-LIT-Q011"}, {"id": 12, "domain": 2, "multi": false, "difficulty": "standard", "text": "EC サイト運営において、最終目標である KGI（重要目標達成指標）を「月間売上高」と設定した。これを「訪問者数 × 購入率（CVR）× 顧客単価」のように数式や階層構造で要素分解し、現場が日々の施策で改善を追うべき中間指標（KPI）を整理する手法はどれか。", "options": ["クロス集計表", "ポートフォリオ分析（PPM）", "パレート図", "KPI ツリー"], "answer": [3], "explanation": "KGI を構成要素へロジックツリー状に分解し、KGI と各 KPI の因果関係や計算構造を可視化する手法を「KPI ツリー」といいます。どの施策がどの指標を通じて最終目標に寄与するかを明確にできます。クロス集計表は 2 軸以上のカテゴリ集計、PPM は事業ポートフォリオ評価、パレート図は重要要因の特定（ABC 分析など）に用いる手法です。", "qid": "DS-LIT-Q012"}, {"id": 13, "domain": 2, "multi": false, "difficulty": "standard", "text": "全国 5 店舗における 1 回あたりの顧客購入金額について、店舗ごとの「中央値」「データのばらつき（四分位範囲）」「外れ値の有無」を 1 つの図で直感的に比較したい。この目的に最も適したグラフはどれか。", "options": ["円グラフ", "折れ線グラフ", "箱ひげ図", "積み上げ棒グラフ"], "answer": [2], "explanation": "箱ひげ図（ボックスプロット）は、第1四分位数・中央値・第3四分位数（箱の部分）、ひげ、および外れ値を 1 つの図で表現でき、複数グループ間の分布の違いを比較するのに最適です。円グラフは全体に対する構成比、折れ線グラフは時系列推移、積み上げ棒グラフは合計値とその内訳の比較に適しています。", "qid": "DS-LIT-Q013"}, {"id": 14, "domain": 2, "multi": false, "difficulty": "hard", "text": "日本の個人情報保護法における「匿名加工情報」と「仮名加工情報」の特徴の違いに関する説明として、最も適切なものはどれか。", "options": ["仮名加工情報は社内分析向けで原則第三者提供が禁止されるが、匿名加工情報は所定義務を満たせば同意なく提供できる。", "匿名加工情報は元の個人を容易に復元できる状態を残す必要があるが、仮名加工情報は完全に復元不可能な状態まで加工する。", "仮名加工情報は個人情報保護法の規制対象外であるため、利用目的の特定や安全管理措置を講じる義務が一切発生しない。", "匿名加工情報と仮名加工情報はいずれも、作成後に必ず本人の書面による事前同意を得なければ社内分析にも利用できない。"], "answer": [0], "explanation": "仮名加工情報は、他の情報と照合しない限り特定の個人を識別できないように加工した情報であり、データの有用性を保ちつつ社内での高度な分析に活用する目的で設けられたため、原則として第三者提供が禁止されています（個人情報に該当する場合は安全管理措置等も必要）。一方、匿名加工情報は特定の個人を識別できず復元もできないよう加工したうえで、項目公表などの義務を果たせば本人同意なく第三者提供が可能です。", "qid": "DS-LIT-Q014"}, {"id": 15, "domain": 2, "multi": false, "difficulty": "hard", "text": "過去の採用選考データを用いて応募者の書類選考を支援する AI モデルを構築したところ、特定の性別や年齢層の応募者が理由なく低く評価される傾向が判明した。この問題の背景にあるリスクと、企業がとるべき適切な対応はどれか。", "options": ["ハードウェアの計算精度不足による丸め誤差が原因であるため、浮動小数点演算の桁数を増やして再学習すれば公平性が完全に保証される。", "過去の偏りが学習されたアルゴリズムバイアスであり、公平性指標の確認やデータ見直しに加え、人間による最終判断を導入する。", "応募者の個人情報保護を優先してモデルの評価指標を一切計測しないようにし、AI の出力結果をそのまま自動で合否通知へ連携する。", "学習データの件数が多すぎることで発生する次元の呪いが原因であるため、直近 1 か月分の少量データのみを使ってモデルを再構築する。"], "answer": [1], "explanation": "過去の人事判断などに含まれていた社会的・歴史的偏見が学習データを通じてモデルに引き継がれる現象を「アルゴリズムバイアス」と呼びます。単に性別などの属性列を削除するだけでは代理変数（関連する別項目）を通じてバイアスが残る場合もあるため、公平性指標による検証、学習データや特徴量の見直し、説明可能性の確保、人間が最終判断に関与する Human-in-the-Loop の運用が重要です。", "qid": "DS-LIT-Q015"}]}};
+let currentExamKey = "DS-LITERACY";
+let state = null;
+let timerHandle = null;
+let taSprintType = "diagnostic";
+let taMinutes = 10;
+let taQuestions = 10;
+let fontScale = 1.0;
+const $ = (id) => document.getElementById(id);
+
+const QUAD_META = {
+  "high_ok": { code: "↑○", label: "自信あり×正解", desc: "復習から完全除外（ムダ排除）", cls: "mx-exclude" },
+  "mid_ok":  { code: "→○", label: "迷い×正解", desc: "曖昧な正解・要定着", cls: "" },
+  "low_ok":  { code: "↓○", label: "勘×正解", desc: "まぐれ正解・要復習", cls: "" },
+  "high_ng": { code: "↑×", label: "自信あり×誤答", desc: "🚨 危険な誤解（最優先・なぜなぜ分析）", cls: "mx-danger" },
+  "mid_ng":  { code: "→×", label: "迷い×誤答", desc: "惜しい伸び代・解説で補強", cls: "" },
+  "low_ng":  { code: "↓×", label: "勘×誤答", desc: "知識不足・ガイドで基礎確認", cls: "" },
+};
+
+function masteryKey(code) { return `tf_cbt_mastery_v1_${code}`; }
+function loadMastery(code) {
+  try { return JSON.parse(localStorage.getItem(masteryKey(code)) || "{}"); } catch { return {}; }
+}
+function saveMastery(code, map) {
+  try { localStorage.setItem(masteryKey(code), JSON.stringify(map)); } catch {}
+}
+function getQuadKey(q) {
+  const c = state.confidence[q.id] || "mid";
+  return `${c}_${isCorrect(q) ? "ok" : "ng"}`;
+}
+
+function refreshMasteryStrip(ex) {
+  const m = loadMastery(ex.code);
+  const vals = Object.values(m);
+  const mastered = vals.filter(v => v === "high_ok").length;
+  const danger = vals.filter(v => v === "high_ng").length;
+  const remaining = Math.max(0, ex.questions.length - mastered);
+  const el = $("tf-mastery-text");
+  if (!vals.length) {
+    el.textContent = `📊 テストファースト履歴：未受験（まずは「まず10問・初期診断」で現在地を測定しましょう）`;
+  } else {
+    el.innerHTML = `📊 テストファースト累積：<strong>↑○ 除外済 ${mastered}/${ex.questions.length}問</strong> ｜ <strong style="color:var(--danger);">🚨 ↑× 危険な誤解 ${danger}問</strong> ｜ 残り伸び代 <strong>${remaining}問</strong>`;
+  }
+}
+
+function loadExamMeta(key) {
+  currentExamKey = key;
+  const ex = EXAMS[key];
+  const hardCount = ex.questions.filter(q => q.difficulty === "hard").length;
+  $("hdr-code").textContent = ex.code;
+  $("hdr-title").textContent = ex.title;
+  $("start-heading").textContent = ex.shortTitle;
+  $("meta-count").textContent = `${ex.questions.length} 問`;
+  $("meta-hard").textContent = `${hardCount} 問`;
+  $("meta-time").textContent = `${ex.durationMinutes} 分`;
+  $("meta-pass").textContent = `${ex.passingScore} / 1,000`;
+  if (ex.syllabusUrl) $("btn-syllabus").href = ex.syllabusUrl;
+  if (ex.guideUrl) $("btn-guide").href = ex.guideUrl;
+  refreshMasteryStrip(ex);
+  document.querySelectorAll(".exam-tab").forEach(b => b.classList.toggle("active", b.dataset.exam === key));
+}
+
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function isAnswered(q) {
+  const a = state.answers[q.id] || [];
+  return q.multi ? a.length === q.answer.length : a.length > 0;
+}
+
+function isPartiallyAnswered(q) {
+  const a = state.answers[q.id] || [];
+  return a.length > 0 && !isAnswered(q);
+}
+
+function isCorrect(q) {
+  const u = (state.answers[q.id] || []).slice().sort((a,b)=>a-b);
+  const a = q.answer.slice().sort((a,b)=>a-b);
+  return u.length === a.length && u.every((v,i)=>v===a[i]);
+}
+
+function selectBalancedDiagnostic(ex, targetN) {
+  const byDom = ex.domains.map((_, d) => shuffle(ex.questions.filter(q => q.domain === d)));
+  const picked = [];
+  let round = 0;
+  while (picked.length < targetN && round < 20) {
+    for (const bucket of byDom) {
+      if (bucket[round] && picked.length < targetN) picked.push(bucket[round]);
+    }
+    round++;
+  }
+  return picked;
+}
+
+function startExam(customOpts) {
+  const ex = EXAMS[currentExamKey];
+  const mode = (customOpts && customOpts.mode) || document.querySelector('input[name="examMode"]:checked').value;
+  const doShuffle = $("opt-shuffle").checked;
+  const sprintType = (customOpts && customOpts.sprintType) || taSprintType;
+  let qs;
+  let durationSec;
+  let sprintLabel = "";
+
+  if (customOpts && Array.isArray(customOpts.customQuestions) && customOpts.customQuestions.length) {
+    qs = doShuffle ? shuffle(customOpts.customQuestions) : customOpts.customQuestions.slice();
+    durationSec = Math.max(180, qs.length * 60);
+    sprintLabel = `🎯 ↑○除外・リベンジスプリント（厳選 ${qs.length} 問 / 目標 60秒/問）`;
+  } else if (mode === "timeattack") {
+    const targetN = Math.min(taQuestions, ex.questions.length);
+    if (sprintType === "diagnostic") {
+      qs = selectBalancedDiagnostic(ex, Math.min(10, ex.questions.length));
+      durationSec = 10 * 60;
+      sprintLabel = `🩺 まず10問・初期診断スプリント（10分 / 全分野均等 ${qs.length} 問）`;
+    } else if (sprintType === "revenge") {
+      const m = loadMastery(ex.code);
+      const prio = { high_ng: 0, mid_ng: 1, low_ng: 2, low_ok: 3, mid_ok: 4 };
+      const pool = ex.questions.filter(q => m[q.id] !== "high_ok");
+      const basePool = pool.length ? pool : ex.questions.slice();
+      basePool.sort((a, b) => (prio[m[a.id]] ?? 5) - (prio[m[b.id]] ?? 5));
+      qs = basePool.slice(0, Math.min(10, basePool.length));
+      durationSec = Math.max(180, qs.length * 60);
+      sprintLabel = `🎯 弱点リベンジ（↑○除外・↑×最優先 / ${qs.length} 問）`;
+    } else {
+      const hardQs = doShuffle ? shuffle(ex.questions.filter(q => q.difficulty === "hard")) : ex.questions.filter(q => q.difficulty === "hard");
+      const stdQs = doShuffle ? shuffle(ex.questions.filter(q => q.difficulty !== "hard")) : ex.questions.filter(q => q.difficulty !== "hard");
+      qs = hardQs.concat(stdQs).slice(0, targetN);
+      if (doShuffle) qs = shuffle(qs);
+      durationSec = taMinutes * 60;
+      sprintLabel = `🔥 ハードスプリント（${taMinutes} 分 / 高難度優先 ${qs.length} 問）`;
+    }
+  } else {
+    qs = doShuffle ? shuffle(ex.questions) : ex.questions.slice();
+    durationSec = ex.durationMinutes * 60;
+  }
+
+  state = {
+    exam: ex,
+    mode,
+    sprintType: mode === "timeattack" ? sprintType : null,
+    sprintLabel,
+    questions: qs,
+    index: 0,
+    answers: {},
+    confidence: {},
+    flags: new Set(),
+    struck: {},
+    highlights: {},
+    checkedStudy: new Set(),
+    seen: new Set([qs[0].id]),
+    remainingSec: durationSec,
+    totalDurationSec: durationSec,
+    timerHidden: false,
+    startTime: Date.now(),
+    inItemReview: false,
+  };
+
+  $("start-screen").classList.add("hidden");
+  $("result-screen").classList.add("hidden");
+  $("item-review-screen").classList.add("hidden");
+  $("exam-workspace").classList.remove("hidden");
+  $("exam-footer").classList.remove("hidden");
+  $("cbt-subbar").classList.remove("hidden");
+  $("hdr-qcount").classList.remove("hidden");
+  $("hdr-timer-btn").classList.remove("hidden");
+
+  if (mode === "timeattack") {
+    $("ta-banner").classList.remove("hidden");
+    $("ta-banner-title").textContent = sprintLabel;
+  } else {
+    $("ta-banner").classList.add("hidden");
+  }
+
+  clearInterval(timerHandle);
+  updateTimerUI();
+  timerHandle = setInterval(() => {
+    state.remainingSec--;
+    updateTimerUI();
+    if (state.remainingSec <= 0) {
+      clearInterval(timerHandle);
+      finishExam();
+    }
+  }, 1000);
+
+  renderQuestion();
+}
+
+function updateTimerUI() {
+  const btn = $("hdr-timer-btn");
+  const txt = $("hdr-timer-text");
+  const sec = Math.max(0, state.remainingSec);
+  txt.textContent = state.timerHidden ? "表示する" : formatTime(sec);
+  const warnThresh = state.mode === "timeattack" ? 60 : 300;
+  btn.classList.toggle("warning", sec <= warnThresh);
+
+  if (state.mode === "timeattack") {
+    const remQs = Math.max(1, state.questions.filter(q => !isAnswered(q)).length);
+    const pace = Math.floor(sec / remQs);
+    $("ta-pace-text").textContent = `未回答 ${remQs} 問 | 残り目標ペース: ${pace} 秒/問`;
+  }
+}
+
+function renderQuestion() {
+  const q = state.questions[state.index];
+  state.seen.add(q.id);
+  const total = state.questions.length;
+  $("hdr-qcount").textContent = `Question ${state.index + 1} of ${total}`;
+  $("q-domain").textContent = state.exam.domains[q.domain];
+  $("q-hard-badge").classList.toggle("hidden", q.difficulty !== "hard");
+
+  const mb = $("q-multi-badge");
+  if (q.multi) {
+    mb.textContent = `${q.answer.length} つ選択してください`;
+    mb.classList.remove("hidden");
+  } else {
+    mb.classList.add("hidden");
+  }
+
+  const stemEl = $("q-text");
+  if (state.highlights[q.id]) stemEl.innerHTML = state.highlights[q.id];
+  else stemEl.textContent = q.text;
+
+  $("multi-warn").classList.add("hidden");
+
+  const list = $("options-list");
+  list.innerHTML = "";
+  const sel = state.answers[q.id] || [];
+  const struck = state.struck[q.id] || new Set();
+  const rev = state.mode === "study" && state.checkedStudy.has(q.id);
+  const letters = ["A", "B", "C", "D", "E", "F"];
+
+  q.options.forEach((opt, idx) => {
+    const row = document.createElement("div");
+    row.className = "opt-row";
+    const label = document.createElement("label");
+    label.className = "opt-label";
+    if (struck.has(idx)) label.classList.add("struck");
+    if (rev) {
+      if (q.answer.includes(idx)) label.classList.add("correct");
+      else if (sel.includes(idx)) label.classList.add("incorrect");
+    }
+
+    // Authentic Pearson VUE right-click strikethrough
+    label.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (!state.struck[q.id]) state.struck[q.id] = new Set();
+      state.struck[q.id].has(idx) ? state.struck[q.id].delete(idx) : state.struck[q.id].add(idx);
+      renderQuestion();
+    });
+
+    const inp = document.createElement("input");
+    inp.type = q.multi ? "checkbox" : "radio";
+    inp.name = `q_${q.id}`;
+    inp.value = String(idx);
+    inp.checked = sel.includes(idx);
+    inp.addEventListener("change", () => {
+      if (q.multi) {
+        const cur = new Set(state.answers[q.id] || []);
+        if (inp.checked) {
+          if (cur.size >= q.answer.length) {
+            inp.checked = false;
+            const w = $("multi-warn");
+            w.textContent = `⚠ この問題は ${q.answer.length} つまで選択できます。別の選択肢を選ぶには既存のチェックを外してください。`;
+            w.classList.remove("hidden");
+            return;
+          }
+          cur.add(idx);
+        } else {
+          cur.delete(idx);
+        }
+        $("multi-warn").classList.add("hidden");
+        state.answers[q.id] = Array.from(cur);
+      } else {
+        state.answers[q.id] = [idx];
+      }
+      updateTimerUI();
+    });
+
+    const k = document.createElement("span");
+    k.className = "opt-letter";
+    k.textContent = `${letters[idx]}.`;
+    const t = document.createElement("span");
+    t.textContent = opt;
+    label.append(inp, k, t);
+
+    const sb = document.createElement("button");
+    sb.type = "button";
+    sb.className = "strike-btn";
+    sb.textContent = "S";
+    sb.title = "消去線 (Strikethrough)";
+    sb.addEventListener("click", () => {
+      if (!state.struck[q.id]) state.struck[q.id] = new Set();
+      state.struck[q.id].has(idx) ? state.struck[q.id].delete(idx) : state.struck[q.id].add(idx);
+      renderQuestion();
+    });
+
+    row.append(label, sb);
+    list.append(row);
+  });
+
+  // Study mode feedback
+  const sc = $("study-controls"), fb = $("study-feedback");
+  if (state.mode === "study") {
+    sc.classList.remove("hidden");
+    if (rev) {
+      const ok = isCorrect(q);
+      const al = q.answer.map(i => letters[i]).join(", ");
+      fb.className = `study-fb ${ok ? "ok" : "ng"}`;
+      fb.innerHTML = `<strong>${ok ? "✓ 正解！" : "✕ 不正解"}（正解: ${al}）</strong><div style="margin-top:0.35rem;">${q.explanation}</div>${ok ? "" : buildRefDictHtml(q)}`;
+      fb.classList.remove("hidden");
+    } else fb.classList.add("hidden");
+  } else {
+    sc.classList.add("hidden");
+    fb.classList.add("hidden");
+  }
+
+  // Confidence bar sync
+  const curConf = state.confidence[q.id] || "mid";
+  document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("active", b.dataset.conf === curConf));
+
+  // Top & Bottom bars
+  const flagged = state.flags.has(q.id);
+  const fBtn = $("btn-flag-top");
+  fBtn.classList.toggle("active", flagged);
+  fBtn.textContent = flagged ? "⚑ Flagged" : "⚑ Flag for Review";
+
+  $("btn-prev").disabled = state.index === 0;
+  $("btn-next").textContent = state.index === total - 1 ? "Item Review へ →" : "Next →";
+}
+
+function openItemReview() {
+  state.inItemReview = true;
+  $("exam-workspace").classList.add("hidden");
+  $("exam-footer").classList.add("hidden");
+  $("item-review-screen").classList.remove("hidden");
+
+  const total = state.questions.length;
+  const ansCount = state.questions.filter(isAnswered).length;
+  const incCount = total - ansCount;
+  const flagCount = state.flags.size;
+  $("ir-summary").textContent = `全 ${total} 問中：回答済 ${ansCount} 問 / 未回答・不完全 ${incCount} 問 / ⚑ フラグ ${flagCount} 問（行をクリックするとその問題へジャンプできます）`;
+
+  const tbody = $("ir-tbody");
+  tbody.innerHTML = "";
+  state.questions.forEach((q, idx) => {
+    const tr = document.createElement("tr");
+    const ans = isAnswered(q);
+    const part = isPartiallyAnswered(q);
+    const seen = state.seen.has(q.id);
+    const stText = ans ? "Answered" : part ? "Incomplete (選択不足)" : seen ? "Incomplete" : "Unseen";
+    const stClass = ans ? "st-answered" : "st-incomplete";
+    const fl = state.flags.has(q.id) ? "⚑ Flagged" : "—";
+    const hardTag = q.difficulty === "hard" ? ' <span class="badge hard">🔥 高難度</span>' : "";
+    tr.innerHTML = `<td><strong>Question ${idx + 1}</strong></td><td style="color:var(--flag);font-weight:700;">${fl}</td><td class="${stClass}">${stText}</td><td>${state.exam.domains[q.domain]}${hardTag}</td>`;
+    tr.addEventListener("click", () => {
+      state.index = idx;
+      closeItemReview();
+    });
+    tbody.append(tr);
+  });
+}
+
+function closeItemReview() {
+  state.inItemReview = false;
+  $("item-review-screen").classList.add("hidden");
+  $("exam-workspace").classList.remove("hidden");
+  $("exam-footer").classList.remove("hidden");
+  renderQuestion();
+}
+
+function openFinishDialog() {
+  const total = state.questions.length;
+  const ans = state.questions.filter(isAnswered).length;
+  $("finish-dialog-summary").textContent =
+    `回答済: ${ans} / ${total} 問（未回答: ${total - ans} 問、フラグ: ${state.flags.size} 問）。試験を終了してスコアレポートを表示しますか？`;
+  $("finish-dialog").showModal();
+}
+
+function buildAiWeaknessPrompt(zoneTitle, pct, passPct, quadCounts) {
+  const ex = state.exam;
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  const domainLines = ex.domains.map((dn, di) => {
+    const qs = state.questions.filter(q => q.domain === di);
+    if (!qs.length) return null;
+    const c = qs.filter(isCorrect).length;
+    return `- ${dn}: ${c}/${qs.length} (${Math.round(c / qs.length * 100)}%)`;
+  }).filter(Boolean).join("\n");
+
+  const prioOrder = { high_ng: 0, mid_ng: 1, low_ng: 2, low_ok: 3, mid_ok: 4 };
+  const targets = state.questions
+    .filter(q => getQuadKey(q) !== "high_ok")
+    .sort((a, b) => (prioOrder[getQuadKey(a)] ?? 9) - (prioOrder[getQuadKey(b)] ?? 9))
+    .slice(0, 12);
+
+  const qDetails = targets.length ? targets.map((q, i) => {
+    const qk = getQuadKey(q);
+    const qm = QUAD_META[qk];
+    const us = (state.answers[q.id] || []).slice().sort((a,b)=>a-b);
+    const uStr = us.length ? us.map(k => `${letters[k]}. ${q.options[k]}`).join(" / ") : "未回答";
+    const aStr = q.answer.map(k => `${letters[k]}. ${q.options[k]}`).join(" / ");
+    return `### [${i + 1}] 象限: ${qm.code}（${qm.label}）｜ 分野: ${ex.domains[q.domain]}
+- 問題: ${q.text}
+- 私の解答: ${uStr}
+- 正解: ${aStr}
+- 解説: ${q.explanation}`;
+  }).join("\n\n") : "（全問 ↑○ 自信あり×正解 でした！本番デプロイ前の最終確認として発展的なひっかけ論点を1問出題してください）";
+
+  return `あなたは著書『テストファースト学習法』の Human-in-the-Loop 学習コーチです。
+以下の CBT スプリント受験結果をもとに、ムダ・ムラ・ムリを排除した弱点分析と壁打ちをお願いします。
+
+# 受験サマリー
+- 試験: ${ex.title}
+- モード: ${state.mode === "timeattack" ? state.sprintLabel : state.mode === "study" ? "学習モード" : "本試験モード"}
+- 正答率: ${pct}%（合格基準目安: ${passPct}%）
+- 良品条件判定: ${zoneTitle}
+- 6象限マトリクス: ↑○(除外)=${quadCounts.high_ok} / →○=${quadCounts.mid_ok} / ↓○=${quadCounts.low_ok} / 🚨↑×(危険な誤解)=${quadCounts.high_ng} / →×=${quadCounts.mid_ng} / ↓×=${quadCounts.low_ng}
+
+# 分野別正答率（ムラ確認）
+${domainLines}
+
+# 要補強・誤解問題（↑○ 除外済・↑× 最優先）
+${qDetails}
+
+# あなたへの依頼
+1. **🚨 ↑×（自信あり×誤答）の「なぜなぜ分析」**：私がなぜ誤った選択肢を自信満々に選んだのか、誤解の根本原因と正しい判断基準をズバリ指摘してください。
+2. **「ムラ」の特定**：分野別の偏りから、次にピンポイントで潰すべき1〜2論点を挙げてください。
+3. **次の15分アクションプラン**：合格ライン+20%（良品ゾーン）へ到達するための最小コストの打ち手を3つ提案してください。
+4. **壁打ちスタート**：最も優先度の高い弱点について、オリジナルの類題を1問だけ出題して私の回答を待ってください（答えは先に書かないでください）。`;
+}
+
+// === TF_SPRINT_LOG_START ===
+function saveSprintLogCookieAndStorage(entry) {
+  try {
+    const fullKey = "tf_sprint_log_full_v1";
+    const full = JSON.parse(localStorage.getItem(fullKey) || "[]");
+    full.unshift(entry);
+    if (full.length > 100) full.length = 100;
+    localStorage.setItem(fullKey, JSON.stringify(full));
+  } catch {}
+  try {
+    const ckName = "tf_sprint_log_v1";
+    let list = [];
+    const m = document.cookie.match(new RegExp("(?:^|; )" + ckName + "=([^;]*)"));
+    if (m) list = JSON.parse(decodeURIComponent(m[1]));
+    const compact = {
+      id: entry.id, at: entry.at, code: entry.code, mode: entry.mode.slice(0, 24),
+      ok: entry.ok, total: entry.total, pct: entry.pct, score: entry.score,
+      pass: entry.pass ? 1 : 0, zone: entry.zone, sec: entry.elapsedSec,
+      q: [entry.quads.high_ok, entry.quads.mid_ok, entry.quads.low_ok, entry.quads.high_ng, entry.quads.mid_ng, entry.quads.low_ng]
+    };
+    list.unshift(compact);
+    while (list.length > 1 && encodeURIComponent(JSON.stringify(list)).length > 3500) list.pop();
+    document.cookie = ckName + "=" + encodeURIComponent(JSON.stringify(list)) + "; path=/; max-age=31536000; SameSite=Lax";
+  } catch {}
+}
+// === TF_SPRINT_LOG_END ===
+function finishExam() {
+  clearInterval(timerHandle);
+  $("exam-workspace").classList.add("hidden");
+  $("item-review-screen").classList.add("hidden");
+  $("exam-footer").classList.add("hidden");
+  $("cbt-subbar").classList.add("hidden");
+  $("ta-banner").classList.add("hidden");
+  $("hdr-qcount").classList.add("hidden");
+  $("hdr-timer-btn").classList.add("hidden");
+  $("result-screen").classList.remove("hidden");
+
+  const total = state.questions.length;
+  const ok = state.questions.filter(isCorrect).length;
+  const pct = Math.round((ok / total) * 100);
+  const passPct = Math.round(state.exam.passingScore / 10);
+  const score = Math.round(100 + (ok / total) * 900);
+  const pass = score >= state.exam.passingScore;
+  const elapsed = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+  const avgSec = Math.round(elapsed / total);
+  const modeLabel = state.mode === "timeattack" ? state.sprintLabel : state.mode === "study" ? "学習モード" : "本試験モード";
+
+  $("score-hero").className = `score-hero ${pass ? "pass" : "fail"}`;
+  $("res-status").textContent = `${modeLabel} — ${pass ? "PASS（合格ライン達成）" : "FAIL（復習して再挑戦）"}`;
+  $("res-score").textContent = `${score} / 1,000`;
+  $("res-detail").textContent = `正答数: ${ok} / ${total} 問 (${pct}%) | 合格基準: ${state.exam.passingScore} (${passPct}%) | 所要時間: ${formatTime(elapsed)} (平均 ${avgSec} 秒/問)`;
+
+  // 1. Quantitative 3-Zone Verdict (テストファースト学習法 第2章 2.3)
+  let zoneCls, zoneTitle, zoneDesc;
+  if (pct >= Math.min(100, passPct + 20)) {
+    zoneCls = "good";
+    zoneTitle = `🟢 良品ゾーン（合格ライン +20% 以上：${pct}%）— 即受験（本番デプロイ）推奨！`;
+    zoneDesc = "これ以上の深追いは「ムダ」になりやすい水準です。記憶が熱い（ホットキャッシュ）うちに試験予約を入れて本番デプロイへ進みましょう。";
+  } else if (pct <= Math.max(0, passPct - 20)) {
+    zoneCls = "rebuild";
+    zoneTitle = `🔴 要リビルドゾーン（合格ライン −20% 以下：${pct}%）— 基礎からの学び直し`;
+    zoneDesc = "問題演習の丸暗記に走ると「ムリ」が生じます。まずは学習ガイドや公式シラバスで前提知識の土台を組み直してから再スプリントしましょう。";
+  } else {
+    zoneCls = "border";
+    zoneTitle = `🟡 ボーダーゾーン（合格ライン前後：${pct}%）— 弱点補強フェーズ`;
+    zoneDesc = "闇雲に問題数を増やすのではなく、下の6象限の「↑×（自信満々の誤答）」と特定1〜2分野の「ムラ」をピンポイントで潰しましょう。";
+  }
+  $("zone-banner").className = `zone-banner ${zoneCls}`;
+  $("zone-title").textContent = zoneTitle;
+  $("zone-desc").textContent = zoneDesc;
+
+  // 2. 6-Quadrant Matrix & localStorage persistence
+  const mastery = loadMastery(state.exam.code);
+  const quadCounts = { high_ok: 0, mid_ok: 0, low_ok: 0, high_ng: 0, mid_ng: 0, low_ng: 0 };
+  state.questions.forEach(q => {
+    const qk = getQuadKey(q);
+    quadCounts[qk]++;
+    mastery[q.id] = qk;
+  });
+  saveMastery(state.exam.code, mastery);
+  // Save sprint log to Cookie + localStorage
+  saveSprintLogCookieAndStorage({
+    id: Date.now(),
+    at: new Date().toISOString(),
+    code: state.exam.code,
+    title: state.exam.shortTitle || state.exam.title,
+    mode: modeLabel,
+    ok, total, pct, score,
+    passingScore: state.exam.passingScore,
+    pass, zone: zoneCls,
+    elapsedSec: elapsed, avgSec,
+    quads: quadCounts,
+    domains: state.exam.domains.map((dn, di) => {
+      const dqs = state.questions.filter(q => q.domain === di);
+      const dc = dqs.filter(isCorrect).length;
+      return dqs.length ? { name: dn, ok: dc, total: dqs.length, pct: Math.round((dc / dqs.length) * 100) } : null;
+    }).filter(Boolean)
+  });
+  // End sprint log save
+  refreshMasteryStrip(state.exam);
+
+  const mGrid = $("matrix-grid");
+  mGrid.innerHTML = "";
+  ["high_ok", "mid_ok", "low_ok", "high_ng", "mid_ng", "low_ng"].forEach(qk => {
+    const meta = QUAD_META[qk];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `mx-cell ${meta.cls}`;
+    btn.innerHTML = `<span class="mx-cnt">${quadCounts[qk]}</span><div class="mx-code">${meta.code} ${meta.label}</div><div class="mx-desc">${meta.desc}</div>`;
+    btn.addEventListener("click", () => renderReview(`quad:${qk}`));
+    mGrid.append(btn);
+  });
+
+  // 3. Feedback loop buttons (Revenge Sprint & AI Weakness Prompt Copy)
+  const nonMastered = state.questions.filter(q => getQuadKey(q) !== "high_ok");
+  const revBtn = $("btn-revenge-now");
+  revBtn.disabled = nonMastered.length === 0;
+  revBtn.textContent = nonMastered.length
+    ? `🔁 ↑○除外・リベンジスプリント開始（残り ${nonMastered.length} 問）`
+    : "🎉 全問 ↑○ クリア！（復習不要）";
+  revBtn.onclick = () => startExam({ mode: "timeattack", sprintType: "revenge", customQuestions: nonMastered });
+
+  const aiPrompt = buildAiWeaknessPrompt(zoneTitle, pct, passPct, quadCounts);
+  $("copy-ai-status").textContent = "";
+  $("btn-copy-ai-prompt").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(aiPrompt);
+      $("copy-ai-status").textContent = "✓ コピーしました！そのまま ChatGPT / Gemini / Claude に貼り付けてください";
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = aiPrompt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      $("copy-ai-status").textContent = "✓ コピーしました！そのままAIに貼り付けてください";
+    }
+  };
+
+  // Domain breakdown
+  const db = $("domain-breakdown"); db.innerHTML = "";
+  state.exam.domains.forEach((dn, di) => {
+    const qs = state.questions.filter(q => q.domain === di);
+    if (!qs.length) return;
+    const c = qs.filter(isCorrect).length;
+    const p = Math.round((c / qs.length) * 100);
+    const r = document.createElement("div"); r.className = "bar-row";
+    r.innerHTML = `<div class="bar-lbl"><span>${dn}</span><span>${c}/${qs.length} (${p}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>`;
+    db.append(r);
+  });
+
+  // Difficulty & Speed breakdown
+  const diffBox = $("difficulty-breakdown"); diffBox.innerHTML = "";
+  [
+    ["🔥 高難度タフ問題", state.questions.filter(q => q.difficulty === "hard")],
+    ["標準問題", state.questions.filter(q => q.difficulty !== "hard")],
+  ].forEach(([lbl, qs]) => {
+    if (!qs.length) return;
+    const c = qs.filter(isCorrect).length;
+    const p = Math.round((c / qs.length) * 100);
+    const r = document.createElement("div"); r.className = "bar-row";
+    r.innerHTML = `<div class="bar-lbl"><span>${lbl}</span><span>${c}/${qs.length} (${p}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${lbl.includes("高難度") ? "var(--ta-accent)" : "var(--primary)"}"></div></div>`;
+    diffBox.append(r);
+  });
+  const speedInfo = document.createElement("div");
+  speedInfo.style.cssText = "margin-top:0.8rem; font-size:0.86rem; color:var(--muted); background:var(--surface-alt); padding:0.65rem; border-radius:4px;";
+  speedInfo.innerHTML = `<strong>⏱ ペース分析:</strong> 1 問あたり平均 <strong>${avgSec} 秒</strong>（本番目安: 約 80〜120 秒/問）`;
+  diffBox.append(speedInfo);
+
+  renderReview("all");
+}
+
+function renderReview(filterType) {
+  const box = $("review-list"); box.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  state.questions.forEach((q, idx) => {
+    const ok = isCorrect(q);
+    const qk = getQuadKey(q);
+    if (filterType === "wrong" && ok) return;
+    if (filterType === "flagged" && !state.flags.has(q.id)) return;
+    if (filterType === "danger" && qk !== "high_ng") return;
+    if (filterType === "non_master" && qk === "high_ok") return;
+    if (filterType.startsWith("quad:") && qk !== filterType.slice(5)) return;
+    const qm = QUAD_META[qk];
+    const us = (state.answers[q.id] || []).slice().sort((a,b)=>a-b);
+    const uStr = us.length ? us.map(i => `${letters[i]}. ${q.options[i]}`).join(" / ") : "未回答";
+    const aStr = q.answer.map(i => `${letters[i]}. ${q.options[i]}`).join(" / ");
+    const hardTag = q.difficulty === "hard" ? ' <span class="badge hard">🔥 高難度</span>' : "";
+    const flTag = state.flags.has(q.id) ? ' <span class="badge" style="color:var(--flag);">⚑ Flagged</span>' : "";
+    const qTag = ` <span class="q-quad-badge">${qm.code} ${qm.label}</span>`;
+    const card = document.createElement("article");
+    card.className = `rev-card ${ok ? "ok" : "ng"}`;
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <strong>Question ${idx + 1} — ${ok ? "✓ 正解" : "✕ 不正解"}${qTag}${hardTag}${flTag}</strong>
+        <span class="badge">${state.exam.domains[q.domain]}</span>
+      </div>
+      <p style="margin:0.35rem 0 0.65rem;">${q.text}</p>
+      <div style="font-size:0.88rem; margin-bottom:0.25rem;"><strong>あなたの解答:</strong> ${uStr}</div>
+      <div style="font-size:0.88rem; color:var(--success); margin-bottom:0.5rem;"><strong>正解:</strong> ${aStr}</div>
+      <div style="font-size:0.88rem; background:var(--surface-alt); padding:0.7rem; border-radius:4px;"><strong>解説:</strong> ${q.explanation}</div>
+      ${ok ? "" : buildRefDictHtml(q)}
+    `;
+    box.append(card);
+  });
+  if (!box.children.length) {
+    box.innerHTML = '<p style="color:var(--muted); font-weight:700;">該当する問題はありません。</p>';
+  }
+}
+
+// Highlight selected text inside question stem
+$("btn-highlight").addEventListener("click", () => {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  const stem = $("q-text");
+  if (!stem.contains(sel.anchorNode) || !stem.contains(sel.focusNode)) return;
+  const range = sel.getRangeAt(0);
+  const mark = document.createElement("mark");
+  try {
+    range.surroundContents(mark);
+    state.highlights[state.questions[state.index].id] = stem.innerHTML;
+    sel.removeAllRanges();
+  } catch (_) {}
+});
+
+// Event wiring
+document.querySelectorAll('input[name="examMode"]').forEach(r => {
+  r.addEventListener("change", () => {
+    $("ta-config").classList.toggle("hidden", r.value !== "timeattack" || !r.checked);
+  });
+});
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    taSprintType = btn.dataset.sprint || "sprint5";
+    taMinutes = Number(btn.dataset.min);
+    taQuestions = Number(btn.dataset.qs);
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+document.querySelectorAll(".conf-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!state) return;
+    state.confidence[state.questions[state.index].id] = btn.dataset.conf;
+    document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+$("btn-reset-mastery").addEventListener("click", () => {
+  const ex = EXAMS[currentExamKey];
+  saveMastery(ex.code, {});
+  refreshMasteryStrip(ex);
+});
+
+$("btn-start").addEventListener("click", () => startExam());
+$("hdr-timer-btn").addEventListener("click", () => {
+  if (!state) return;
+  state.timerHidden = !state.timerHidden;
+  updateTimerUI();
+});
+$("btn-flag-top").addEventListener("click", () => {
+  const id = state.questions[state.index].id;
+  state.flags.has(id) ? state.flags.delete(id) : state.flags.add(id);
+  renderQuestion();
+});
+$("btn-font-inc").addEventListener("click", () => {
+  fontScale = Math.min(1.3, +(fontScale + 0.1).toFixed(1));
+  document.documentElement.style.setProperty("--font-scale", fontScale);
+});
+$("btn-font-dec").addEventListener("click", () => {
+  fontScale = Math.max(0.85, +(fontScale - 0.1).toFixed(1));
+  document.documentElement.style.setProperty("--font-scale", fontScale);
+});
+$("btn-contrast").addEventListener("click", () => document.body.classList.toggle("high-contrast"));
+$("btn-shortcuts").addEventListener("click", () => $("shortcuts-dialog").showModal());
+
+$("btn-prev").addEventListener("click", () => {
+  if (state.index > 0) { state.index--; renderQuestion(); }
+});
+$("btn-next").addEventListener("click", () => {
+  if (state.index < state.questions.length - 1) { state.index++; renderQuestion(); }
+  else openItemReview();
+});
+$("btn-open-review").addEventListener("click", openItemReview);
+$("btn-check-study").addEventListener("click", () => {
+  state.checkedStudy.add(state.questions[state.index].id);
+  renderQuestion();
+});
+
+$("ir-back-to-q").addEventListener("click", closeItemReview);
+$("ir-review-incomplete").addEventListener("click", () => {
+  const idx = state.questions.findIndex(q => !isAnswered(q));
+  if (idx >= 0) { state.index = idx; closeItemReview(); }
+});
+$("ir-review-flagged").addEventListener("click", () => {
+  const idx = state.questions.findIndex(q => state.flags.has(q.id));
+  if (idx >= 0) { state.index = idx; closeItemReview(); }
+});
+$("ir-end-exam").addEventListener("click", openFinishDialog);
+
+$("btn-finish-cancel").addEventListener("click", () => {
+  const d = $("finish-dialog");
+  if (d.open) d.close("cancel");
+});
+$("btn-finish-confirm").addEventListener("click", () => {
+  const d = $("finish-dialog");
+  if (d.open) d.close("submit");
+  try {
+    finishExam();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    console.error("finishExam error:", err);
+    alert("採点処理中にエラーが発生しました: " + (err && err.message ? err.message : err));
+  }
+});
+$("finish-dialog").addEventListener("close", (e) => {
+  e.target.returnValue = "";
+});
+$("btn-retry").addEventListener("click", () => {
+  $("result-screen").classList.add("hidden");
+  $("start-screen").classList.remove("hidden");
+  refreshMasteryStrip(EXAMS[currentExamKey]);
+});
+$("rev-all").addEventListener("click", () => renderReview("all"));
+$("rev-danger").addEventListener("click", () => renderReview("danger"));
+$("rev-non-master").addEventListener("click", () => renderReview("non_master"));
+$("rev-wrong").addEventListener("click", () => renderReview("wrong"));
+$("rev-flagged").addEventListener("click", () => renderReview("flagged"));
+
+document.querySelectorAll(".exam-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    clearInterval(timerHandle);
+    ["exam-workspace","item-review-screen","exam-footer","cbt-subbar","ta-banner","hdr-qcount","hdr-timer-btn","result-screen"].forEach(id => $(id).classList.add("hidden"));
+    $("start-screen").classList.remove("hidden");
+    loadExamMeta(btn.dataset.exam);
+  });
+});
+
+// Authentic CBT Keyboard Shortcuts
+document.addEventListener("keydown", (e) => {
+  if (!state || state.inItemReview || $("result-screen").classList.contains("hidden") === false) return;
+  if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+  if ((e.altKey && e.key.toLowerCase() === "n") || e.key === "ArrowRight") {
+    e.preventDefault(); $("btn-next").click();
+  } else if ((e.altKey && e.key.toLowerCase() === "p") || e.key === "ArrowLeft") {
+    e.preventDefault(); $("btn-prev").click();
+  } else if (e.altKey && e.key.toLowerCase() === "f") {
+    e.preventDefault(); $("btn-flag-top").click();
+  } else if (!e.altKey && !e.ctrlKey && !e.metaKey && ["q","w","e"].includes(e.key.toLowerCase())) {
+    const map = { q: "high", w: "mid", e: "low" };
+    const btn = document.querySelector(`.conf-btn[data-conf="${map[e.key.toLowerCase()]}"]`);
+    if (btn) btn.click();
+  } else if (/^[1-5]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    const idx = Number(e.key) - 1;
+    const inputs = $("options-list").querySelectorAll("input");
+    if (inputs[idx]) inputs[idx].click();
+  }
+});
+
+// === VENDOR_CBT_JS_START ===
+(function initIpaCbtsSplitUI() {
+  const KANA = ["ア", "イ", "ウ", "エ", "オ", "カ"];
+  const ws = $("exam-workspace");
+  const qBox = ws.querySelector(".question-box");
+
+  // Add Examinee ID & top-right red 試験終了 button in header
+  const topRight = document.querySelector("header.cbt-top .top-right");
+  const endBtn = document.createElement("button");
+  endBtn.type = "button";
+  endBtn.className = "ipa-end-btn hidden";
+  endBtn.id = "ipa-btn-end-top";
+  endBtn.textContent = "試験終了";
+  endBtn.addEventListener("click", openFinishDialog);
+  topRight.appendChild(endBtn);
+
+  // Add 後で見直す checkbox to bottom bar
+  const navLeft = document.querySelector("#exam-footer .nav-btn-group");
+  const flagLbl = document.createElement("label");
+  flagLbl.className = "ipa-flag-footer";
+  flagLbl.id = "ipa-flag-footer";
+  flagLbl.innerHTML = `<input type="checkbox" id="ipa-flag-cb"> <span>後で見直す</span>`;
+  navLeft.prepend(flagLbl);
+  $("ipa-flag-cb").addEventListener("change", () => $("btn-flag-top").click());
+
+  // Build Official IPA 2-Pane Split Layout inside #exam-workspace
+  const splitWrap = document.createElement("div");
+  splitWrap.className = "ipa-split-wrap";
+  splitWrap.innerHTML = `
+    <div class="ipa-pane-left" id="ipa-pane-left">
+      <div class="ipa-pane-hdr"><span>📄 問題文の表示欄</span><span style="font-weight:600; font-size:0.74rem;">独立スクロール可</span></div>
+      <div class="ipa-pane-body" id="ipa-left-body"></div>
+    </div>
+    <div class="ipa-splitter" id="ipa-splitter" title="左右にドラッグして表示幅を変更できます（IPA 本番 CBT 仕様）" role="separator" aria-orientation="vertical"></div>
+    <div class="ipa-pane-right" id="ipa-pane-right">
+      <div class="ipa-pane-hdr"><span>✍ 解答選択欄（ア〜エ）</span><span style="font-weight:600; font-size:0.74rem;">再クリックで選択解除可</span></div>
+      <div class="ipa-pane-body" id="ipa-right-body">
+        <div class="ipa-unselect-hint">💡 本番 IPA CBT 仕様：選択済みの記号（ア〜エ）をもう一度クリックすると<strong>未解答に解除</strong>できます。境界バーをドラッグして問題文と解答欄の幅を調整できます。</div>
+      </div>
+    </div>
+  `;
+  const leftBody = splitWrap.querySelector("#ipa-left-body");
+  const rightBody = splitWrap.querySelector("#ipa-right-body");
+
+  // Move elements into left/right panes
+  leftBody.appendChild(qBox.querySelector(".q-meta-row"));
+  leftBody.appendChild($("q-text"));
+  leftBody.appendChild($("study-controls"));
+  leftBody.appendChild($("study-feedback"));
+
+  rightBody.appendChild($("options-list"));
+  rightBody.appendChild($("multi-warn"));
+  rightBody.appendChild(qBox.querySelector(".conf-bar"));
+
+  qBox.replaceWith(splitWrap);
+
+  // Draggable vertical splitter
+  const splitter = $("ipa-splitter");
+  const leftPane = $("ipa-pane-left");
+  let dragging = false;
+  splitter.addEventListener("pointerdown", (e) => {
+    dragging = true; splitter.classList.add("dragging"); splitter.setPointerCapture(e.pointerId);
+  });
+  splitter.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const rect = splitWrap.getBoundingClientRect();
+    const pct = Math.min(74, Math.max(26, ((e.clientX - rect.left) / rect.width) * 100));
+    leftPane.style.width = pct + "%";
+  });
+  splitter.addEventListener("pointerup", () => { dragging = false; splitter.classList.remove("dragging"); });
+  splitter.addEventListener("pointercancel", () => { dragging = false; splitter.classList.remove("dragging"); });
+
+  // Rename buttons to authentic Japanese CBTS labels
+  $("btn-prev").textContent = "◀ 前の問題";
+  $("btn-open-review").textContent = "📋 問題一覧";
+
+  const origStart = startExam;
+  startExam = function(...args) {
+    origStart.apply(this, args);
+    document.body.classList.add("ipa-exam-active");
+    endBtn.classList.remove("hidden");
+  };
+
+  const origRender = renderQuestion;
+  renderQuestion = function(...args) {
+    origRender.apply(this, args);
+    if (!state) return;
+    const q = state.questions[state.index];
+    $("hdr-qcount").textContent = `問 ${state.index + 1} / ${state.questions.length}`;
+    $("btn-next").textContent = state.index === state.questions.length - 1 ? "問題一覧へ ▶" : "次の問題 ▶";
+    const flg = state.flags.has(q.id);
+    $("ipa-flag-cb").checked = flg;
+    $("ipa-flag-footer").classList.toggle("marked", flg);
+    $("btn-flag-top").textContent = flg ? "⚑ 後で見直す（設定中）" : "⚑ 後で見直す";
+
+    // Convert option letters A/B/C/D -> ア/イ/ウ/エ AND enable click-again-to-unselect for single-choice!
+    const rows = $("options-list").querySelectorAll(".opt-row");
+    rows.forEach((row, idx) => {
+      const letterEl = row.querySelector(".opt-letter");
+      if (letterEl && KANA[idx]) letterEl.textContent = KANA[idx];
+      const inp = row.querySelector("input[type='radio']");
+      if (inp) {
+        inp.addEventListener("click", () => {
+          const cur = state.answers[q.id] || [];
+          if (inp.dataset.wasChecked === "1") {
+            inp.checked = false;
+            inp.dataset.wasChecked = "0";
+            state.answers[q.id] = [];
+            updateTimerUI();
+          } else {
+            rows.forEach(r => {
+              const ri = r.querySelector("input[type='radio']");
+              if (ri) ri.dataset.wasChecked = "0";
+            });
+            inp.dataset.wasChecked = "1";
+          }
+        });
+        if (inp.checked) inp.dataset.wasChecked = "1";
+      }
+    });
+    leftBody.scrollTop = 0;
+    rightBody.scrollTop = 0;
+  };
+
+  const origFinish = finishExam;
+  finishExam = function(...args) {
+    document.body.classList.remove("ipa-exam-active");
+    endBtn.classList.add("hidden");
+    origFinish.apply(this, args);
+  };
+})();
+// === VENDOR_CBT_JS_END ===
+// === SME_QA_JS_START ===
+(function initSmeAuthorAndQualityLayer() {
+  function escHtml(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function fmtCode(s) {
+    return escHtml(s).replace(/`([^`]+)`/g, '<code class="tf-inline-code">$1</code>');
+  }
+  function buildIssueUrl(q, ex, displayOpts, displayAns) {
+    const ref = (typeof TF_DOMAIN_REFS !== "undefined" && (TF_DOMAIN_REFS[q.domain] || TF_DOMAIN_REFS[0])) || ["", "", "公式ドキュメント"];
+    const letters = ["A","B","C","D","E","F"];
+    const optLines = displayOpts.map((o, i) => `- ${letters[i]}${displayAns.includes(i) ? " [正解]" : ""} (${o.length}文字): ${o}`).join("\n");
+    const title = `[QA][${q.qid}] 問題内容・一次情報・Look&Feel 確認指摘`;
+    const body = [
+      `## 対象問題 ID`,
+      `- **問題 ID**: \`${q.qid}\``,
+      `- **試験**: ${ex.title}`,
+      `- **分野**: ${ex.domains[q.domain] || ""}`,
+      `- **一次情報（公式リンク）**: ${ref[1] || "未設定"} (${ref[2] || ""})`,
+      ``,
+      `## 問題スナップショット`,
+      `**問題文**:`,
+      `${q.text}`,
+      ``,
+      `**選択肢**:`,
+      optLines,
+      ``,
+      `**解説**:`,
+      `${q.explanation}`,
+      ``,
+      `## 指摘内容・修正案`,
+      `（ここに具体的な修正指示を記入してください）`
+    ].join("\n");
+    return `https://github.com/jTakasuRyuji/test-first-study-hub/issues/new?labels=question-qa&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+
+  // Prepare per-question display option permutation (Author Mode: correct first; Normal Mode: shuffled)
+  function prepareQuestionOrder(q, isAuthor) {
+    const idxArr = q.options.map((_, i) => i);
+    if (isAuthor) {
+      const corr = idxArr.filter(i => q.answer.includes(i));
+      const rest = idxArr.filter(i => !q.answer.includes(i));
+      return corr.concat(rest);
+    }
+    // Deterministic Fisher-Yates per run
+    for (let i = idxArr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [idxArr[i], idxArr[j]] = [idxArr[j], idxArr[i]];
+    }
+    return idxArr;
+  }
+
+  // Insert Author Mode banner above #exam-workspace
+  const authBanner = document.createElement("div");
+  authBanner.id = "author-mode-banner";
+  authBanner.className = "author-banner hidden";
+  authBanner.innerHTML = `<span>🛠 出題者・QA検証モード（全問順番表示・正解を先頭固定＆自動選択中 — クリック不要で Next/→ で連続検証できます）</span><span id="author-banner-qid" class="qid-pill"></span>`;
+  const ws = $("exam-workspace");
+  ws.parentNode.insertBefore(authBanner, ws);
+
+  // Add QID badge into .q-meta-row
+  const metaGroup = ws.querySelector(".q-meta-row > div");
+  const qidBadge = document.createElement("span");
+  qidBadge.id = "q-qid-badge";
+  qidBadge.className = "qid-pill";
+  if (metaGroup) metaGroup.prepend(qidBadge);
+
+  // Add Author QA Inspector panel right after #study-feedback
+  const qaBox = document.createElement("div");
+  qaBox.id = "author-qa-box";
+  qaBox.className = "author-qa-box hidden";
+  const sf = $("study-feedback");
+  if (sf && sf.parentNode) sf.parentNode.insertBefore(qaBox, sf.nextSibling);
+
+  // Wrap startExam to clone & reorder options cleanly (never mutating EXAMS source!)
+  const prevStart = startExam;
+  startExam = function(customOpts) {
+    const selectedMode = (customOpts && customOpts.mode) || document.querySelector('input[name="examMode"]:checked').value;
+    const isAuthor = selectedMode === "author";
+    const shufEl = $("opt-shuffle");
+    const savedShuf = shufEl.checked;
+    if (isAuthor) shufEl.checked = false;
+
+    prevStart.apply(this, arguments);
+
+    if (isAuthor) shufEl.checked = savedShuf;
+    if (!state) return;
+
+    // Clone questions with reordered options so answer indices stay 100% consistent everywhere
+    state.questions = state.questions.map(origQ => {
+      const perm = prepareQuestionOrder(origQ, isAuthor);
+      const newOpts = perm.map(oldIdx => origQ.options[oldIdx]);
+      const newAns = origQ.answer.map(oldIdx => perm.indexOf(oldIdx)).sort((a, b) => a - b);
+      return { ...origQ, options: newOpts, answer: newAns };
+    });
+
+    if (isAuthor) {
+      // Pre-select all correct answers so author never needs to click
+      state.questions.forEach(q => { state.answers[q.id] = q.answer.slice(); });
+      authBanner.classList.remove("hidden");
+    } else {
+      authBanner.classList.add("hidden");
+    }
+    renderQuestion();
+  };
+
+  const prevRender = renderQuestion;
+  renderQuestion = function(...args) {
+    prevRender.apply(this, args);
+    if (!state) return;
+    const q = state.questions[state.index];
+    const isAuthor = state.mode === "author";
+    qidBadge.textContent = q.qid || `Q${q.id}`;
+    if (isAuthor) $("author-banner-qid").textContent = q.qid || `Q${q.id}`;
+
+    // Safe inline <code> rendering for backticks in stem & options (preserving user highlights)
+    if (!state.highlights[q.id]) {
+      $("q-text").innerHTML = fmtCode(q.text);
+    }
+    const optRows = $("options-list").querySelectorAll(".opt-row");
+    const maxLen = Math.max(...q.options.map(o => o.length));
+    optRows.forEach((row, idx) => {
+      const lbl = row.querySelector(".opt-label");
+      const spans = lbl ? lbl.querySelectorAll("span") : [];
+      const textSpan = spans[spans.length - 1];
+      if (textSpan && q.options[idx] !== undefined) {
+        textSpan.innerHTML = fmtCode(q.options[idx]);
+      }
+      if (isAuthor && lbl) {
+        if (q.answer.includes(idx)) lbl.classList.add("correct");
+        const meta = document.createElement("span");
+        meta.className = "author-opt-meta";
+        const len = (q.options[idx] || "").length;
+        const isMax = len === maxLen && q.options.filter(o => o.length === maxLen).length === 1;
+        meta.innerHTML = `[${len}文字]${isMax ? '<span class="len-warn">最長</span>' : ''}`;
+        lbl.appendChild(meta);
+      }
+    });
+
+    if (isAuthor) {
+      const ref = (typeof TF_DOMAIN_REFS !== "undefined" && (TF_DOMAIN_REFS[q.domain] || TF_DOMAIN_REFS[0])) || ["", "#", "公式ドキュメント"];
+      const issueUrl = buildIssueUrl(q, state.exam, q.options, q.answer);
+      const ansLen = q.options[q.answer[0]] ? q.options[q.answer[0]].length : 0;
+      const isAnsLongest = ansLen === maxLen && q.options.filter(o => o.length === maxLen).length === 1;
+      qaBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+          <strong>🛠 QA検証パネル（<code>${escHtml(q.qid)}</code>）— 正解は先頭に固定＆選択済</strong>
+          <span style="font-size:0.76rem; font-weight:800; color:${isAnsLongest ? '#b45309' : '#15803d'};">${isAnsLongest ? '⚠ 正解が最長選択肢（長さ要確認）' : '✓ Length Bias 健全'}</span>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:0.65rem 0.75rem; line-height:1.6;">
+          <strong>解説:</strong> ${fmtCode(q.explanation)}
+        </div>
+        <div class="author-qa-actions">
+          <a class="btn-src-qa" href="${ref[1]}" target="_blank" rel="noopener noreferrer">🌐 一次情報で裏付け確認（${escHtml(ref[2])}） ↗</a>
+          <a class="btn" href="${TF_GUIDE_BASE}${ref[0]}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; text-decoration:none;">📖 学習ガイド ↗</a>
+          <a class="btn-issue-qa" href="${issueUrl}" target="_blank" rel="noopener noreferrer">🐛 この問題（${escHtml(q.qid)}）の指摘を Issue 起票 ↗</a>
+        </div>
+      `;
+      qaBox.classList.remove("hidden");
+    } else {
+      qaBox.classList.add("hidden");
+    }
+  };
+
+  const prevFinish = finishExam;
+  finishExam = function(...args) {
+    authBanner.classList.add("hidden");
+    qaBox.classList.add("hidden");
+    prevFinish.apply(this, args);
+  };
+
+  // Append unique QID & Issue link inside review cards
+  const prevReview = renderReview;
+  renderReview = function(...args) {
+    prevReview.apply(this, args);
+    const cards = $("review-list").querySelectorAll(".rev-card");
+    const visibleQs = [];
+    const filterType = args[0];
+    state.questions.forEach(q => {
+      const ok = isCorrect(q);
+      const qk = getQuadKey(q);
+      if (filterType === "wrong" && ok) return;
+      if (filterType === "flagged" && !state.flags.has(q.id)) return;
+      if (filterType === "danger" && qk !== "high_ng") return;
+      if (filterType === "non_master" && qk === "high_ok") return;
+      if (filterType && filterType.startsWith("quad:") && qk !== filterType.slice(5)) return;
+      visibleQs.push(q);
+    });
+    cards.forEach((card, i) => {
+      const q = visibleQs[i];
+      if (!q) return;
+      const hdr = card.querySelector("strong");
+      if (hdr && q.qid) {
+        const tag = document.createElement("span");
+        tag.className = "qid-pill";
+        tag.style.marginRight = "0.4rem";
+        tag.textContent = q.qid;
+        hdr.prepend(tag);
+      }
+      const issueUrl = buildIssueUrl(q, state.exam, q.options, q.answer);
+      const linkWrap = document.createElement("div");
+      linkWrap.style.cssText = "margin-top:0.5rem; text-align:right;";
+      linkWrap.innerHTML = `<a href="${issueUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem; color:var(--muted); text-decoration:underline;">🐛 問題ID ${escHtml(q.qid)} の誤記・改善を GitHub Issue で報告 ↗</a>`;
+      card.appendChild(linkWrap);
+    });
+  };
+
+  // Auto-select Author Mode if ?author=1
+  if (new URLSearchParams(location.search).get("author") === "1") {
+    const r = document.querySelector('input[name="examMode"][value="author"]');
+    if (r) { r.checked = true; startExam({ mode: "author" }); }
+  }
+})();
+// === SME_QA_JS_END ===
+loadExamMeta(currentExamKey);
+</script>
+</body>
+</html>
