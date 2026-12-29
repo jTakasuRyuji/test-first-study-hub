@@ -5,10 +5,10 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **『テストファースト学習法』公式コンパニオン・全34資格・1,157問CBTハブ（GitHub Pages）**  
+> **『テストファースト学習法』公式コンパニオン・全34資格・1,079問CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,157問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,079問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全34資格・合計1,157問）
+## 収録資格一覧（全34資格・合計1,079問）
 
 | カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -58,10 +58,10 @@
 | **AWS** | AIF-C01 | 🌶️ Essential | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
 | **Azure** | AZ-900 | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-900/) | [README](./exams/azure/az-900/README.md) |
 | **Azure** | AZ-104 | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-104/) | [README](./exams/azure/az-104/README.md) |
-| **Azure** | AZ-305 | 🌶️🌶️🌶️🌶️ Expert | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
+| **Azure** | AZ-305（10問チェック専用） | 🌶️🌶️🌶️🌶️ Expert | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
 | **Google Cloud** | CDL | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/cdl/) | [README](./exams/google-cloud/cdl/README.md) |
 | **Google Cloud** | ACE | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/ace/) | [README](./exams/google-cloud/ace/README.md) |
-| **Google Cloud** | PCA | 🌶️🌶️🌶️ Pro | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
+| **Google Cloud** | PCA（10問チェック専用） | 🌶️🌶️🌶️ Pro | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
 | **FP技能検定** | FP3級（画面電卓付） | 🌶️ Essential | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade3/) | [README](./exams/fp/grade3/README.md) |
 | **FP技能検定** | FP2級（画面電卓付） | 🌶️🌶️ Associate | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
 | **IPA 情報処理** | ITパスポート（2027新制度対応） | 🌶️ Essential | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
@@ -92,7 +92,7 @@
 
 ## 💖 パトロン・スポンサー募集（GitHub Sponsors）
 
-全 34 資格・1,157 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+全 34 資格・1,079 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
 
 👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
 
