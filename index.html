@@ -396,6 +396,9 @@
     box-shadow: 0 0 6px rgba(220, 38, 38, 0.35);
   }
 </style>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -674,7 +677,7 @@ const EXAMS = [
   { cat: "gc", lineName: "Google Cloud線", st: "GC-04", code: "GC-GAI", ai: true, level: 1, storageKey: "tf_cbt_mastery_v1_GC-GAI", title: "GC GenAI Leader", fullTitle: "Google Cloud Generative AI Leader", sub: "2026年準拠・Vertex AI/Gemini・90分・合格目安70%", count: 15, path: "./exams/google-cloud/genai-leader/", syllabus: "https://cloud.google.com/learn/certification/generative-ai-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/genai-leader/README.md" },
   { cat: "ghai", lineName: "GitHub・AI線", st: "GH-01", code: "GH-900", level: 1, storageKey: "tf_cbt_mastery_v1_GH-900", title: "GitHub Foundations", fullTitle: "GitHub Foundations (GH-900)", sub: "Git/PR/Actions基礎・100分・合格700/1000", count: 15, path: "./exams/github/gh-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/github/gh-900/README.md" },
   { cat: "ghai", lineName: "GitHub・AI線", st: "GH-02", code: "GH-300", ai: true, level: 2, storageKey: "tf_cbt_mastery_v1_GH-300", title: "GitHub Copilot", fullTitle: "GitHub Copilot (GH-300)", sub: "2026年8月改定・AI開発ワークフロー・合格700", count: 15, path: "./exams/github/gh-300/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-300", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/github/gh-300/README.md" },
-  { cat: "ghai", lineName: "GitHub・AI線", st: "AI-01", code: "CLAUDE-CCAO", ai: true, level: 1, storageKey: "tf_cbt_mastery_v1_CLAUDE-CCAO", title: "Claude Associate", fullTitle: "Claude Certified Associate - Foundations (CCAO-F)", sub: "2026年12月改定・Pearson VUE・120分・合格720", count: 15, path: "./exams/ai/claude-ccao/", syllabus: "https://www.pearsonvue.com/us/en/anthropic.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ai/claude-ccao/README.md" },
+  { cat: "ghai", lineName: "GitHub・AI線", st: "AI-01", code: "CLAUDE-CCAO", ai: true, level: 1, storageKey: "tf_cbt_mastery_v1_CLAUDE-CCAO", title: "Claude Associate", fullTitle: "Claude Certified Associate - Foundations (CCAO-F)", sub: "2026年12月改定・Pearson VUE・120分・合格720", count: 70, path: "./exams/ai/claude-ccao/", syllabus: "https://www.pearsonvue.com/us/en/anthropic.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ai/claude-ccao/README.md" },
   { cat: "ghai", lineName: "GitHub・AI線", st: "AI-02", code: "CLAUDE-CCA", ai: true, level: 2, storageKey: "tf_cbt_mastery_v1_CLAUDE-CCA", title: "Claude Architect", fullTitle: "Claude Certified Architect - Foundations (CCA-F)", sub: "2026年12月改定・MCP/Agent設計・120分・合格720", count: 15, path: "./exams/ai/claude-cca/", syllabus: "https://www.pearsonvue.com/us/en/anthropic.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ai/claude-cca/README.md" },
   { cat: "ghai", lineName: "GitHub・AI線", st: "AI-03", code: "GENAI-PASS", ai: true, level: 1, storageKey: "tf_cbt_mastery_v1_GENAI-PASS", title: "生成AIパスポート", fullTitle: "生成AIパスポート（GUGA 2027新シラバス対応）", sub: "AIエージェント・法規制・シャドーAI対策・60分", count: 15, path: "./exams/ai/genai-passport/", syllabus: "https://guga.or.jp/generativeaiexam/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ai/genai-passport/README.md" },
   { cat: "azure", lineName: "Microsoft Learn線", st: "MS-05", code: "DP-900", level: 1, storageKey: "tf_cbt_mastery_v1_DP-900", title: "Azure DP-900", fullTitle: "Microsoft Certified: Azure Data Fundamentals (DP-900)", sub: "データ・DB・Fabric基礎・45分・合格700/1000", count: 15, path: "./exams/azure/dp-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-data-fundamentals/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/dp-900/README.md" },
@@ -922,6 +925,13 @@ document.getElementById("btn-copy-url").addEventListener("click", () => {
 });
 
 renderMachine();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

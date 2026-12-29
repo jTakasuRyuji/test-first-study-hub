@@ -5,10 +5,10 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **書籍『[テストファースト学習法](https://amzn.asia/d/00OJ2O9d)』（Amazon）公式コンパニオン・全34資格・1,079問CBTハブ（GitHub Pages）**  
+> **書籍『[テストファースト学習法](https://amzn.asia/d/00OJ2O9d)』（Amazon）公式コンパニオン・全34資格・1,134問CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,079問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,134問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全34資格・合計1,079問）
+## 収録資格一覧（全34資格・合計1,134問）
 
 | カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -75,7 +75,7 @@
 | **Google Cloud** | Generative AI Leader | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/genai-leader/) | [README](./exams/google-cloud/genai-leader/README.md) |
 | **GitHub** | GitHub Foundations (GH-900) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-900/) | [README](./exams/github/gh-900/README.md) |
 | **GitHub** | GitHub Copilot (GH-300) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-300/) | [README](./exams/github/gh-300/README.md) |
-| **Anthropic Claude** | Claude Associate (CCAO-F) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-ccao/) | [README](./exams/ai/claude-ccao/README.md) |
+| **Anthropic Claude** | Claude Associate (CCAO-F) | 🌶️ Essential | 70問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-ccao/) | [README](./exams/ai/claude-ccao/README.md) |
 | **Anthropic Claude** | Claude Architect (CCA-F) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-cca/) | [README](./exams/ai/claude-cca/README.md) |
 | **国内AI** | 生成AIパスポート（2027新シラバス） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/genai-passport/) | [README](./exams/ai/genai-passport/README.md) |
 | **Microsoft Learn** | DP-900 (Azure Data Fundamentals) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/dp-900/) | [README](./exams/azure/dp-900/README.md) |
