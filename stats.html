@@ -179,12 +179,13 @@
     @page { size: A4 landscape; margin: 12mm; }
   }
 </style>
-<!-- Google Tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D4P9DYDJYS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-D4P9DYDJYS');
 </script>
 </head>
 <body>
@@ -609,6 +610,14 @@ ${lines}
 });
 
 renderAll();
+</script>
+<script>
+  window.addEventListener("appinstalled", () => {
+    if (typeof gtag === "function") gtag("event", "pwa_installed");
+  });
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+    if (typeof gtag === "function") gtag("event", "pwa_standalone_launch");
+  }
 </script>
 </body>
 </html>
