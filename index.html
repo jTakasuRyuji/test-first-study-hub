@@ -372,6 +372,26 @@
     background: #132238; border-bottom: 1px solid #243b5a;
     display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
   }
+  .tbtn.sold-out {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-top-color: #94a3b8;
+    opacity: 0.72;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .tbtn.sold-out:hover { transform: none; box-shadow: none; }
+  .sold-out-lamp {
+    display: inline-block;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 900;
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 6px rgba(220, 38, 38, 0.35);
+  }
 </style>
 </head>
 <body>
@@ -664,6 +684,47 @@ const EXAMS = [
   { cat: "dx", lineName: "DX・IT基礎線 (ITSS Lv1)", st: "DX-05", code: "ITIL4-F", level: 1, storageKey: "tf_cbt_mastery_v1_ITIL4-F", title: "ITIL 4 Foundation", fullTitle: "ITIL 4 Foundation", sub: "ITサービス管理入門・SVS/7原則・60分・合格65%", count: 15, path: "./exams/dx/itil4-foundation/", syllabus: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/dx/itil4-foundation/README.md" },
 ];
 
+
+const SOLD_OUT_EXAMS = [
+  // AWS 上位
+  { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-P1", code: "SAP-C02", level: 3, title: "AWS SAP-C02", sub: "Solutions Architect - Professional（専門教材へ）" },
+  { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-P2", code: "DOP-C02", level: 3, title: "AWS DOP-C02", sub: "DevOps Engineer - Professional（専門教材へ）" },
+  { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-S1", code: "SCS-C02", level: 3, title: "AWS SCS-C02", sub: "Security - Specialty（専門教材へ）" },
+  { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-A2", code: "MLA-C02", ai: true, level: 2, title: "AWS MLA-C02", sub: "Machine Learning Engineer - Associate（専門教材へ）" },
+  // Microsoft Learn 上位
+  { soldOut: true, cat: "azure", lineName: "Microsoft Learn線", st: "MS-E1", code: "AZ-400", level: 4, title: "Azure AZ-400", sub: "DevOps Engineer Expert（専門教材へ）" },
+  { soldOut: true, cat: "azure", lineName: "Microsoft Learn線", st: "MS-A2", code: "AZ-500", level: 2, title: "Azure AZ-500", sub: "Azure Security Engineer Associate（専門教材へ）" },
+  { soldOut: true, cat: "azure", lineName: "Microsoft Learn線", st: "MS-A3", code: "AI-103", ai: true, level: 2, title: "Azure AI-103", sub: "Azure AI Engineer Associate（専門教材へ）" },
+  { soldOut: true, cat: "azure", lineName: "Microsoft Learn線", st: "MS-E2", code: "SC-100", level: 4, title: "Microsoft SC-100", sub: "Cybersecurity Architect Expert（専門教材へ）" },
+  // Google Cloud 上位
+  { soldOut: true, cat: "gc", lineName: "Google Cloud線", st: "GC-P2", code: "PDE", level: 3, title: "Google Cloud PDE", sub: "Professional Data Engineer（専門教材へ）" },
+  { soldOut: true, cat: "gc", lineName: "Google Cloud線", st: "GC-P3", code: "PMLE", ai: true, level: 3, title: "Google Cloud PMLE", sub: "Professional ML Engineer（専門教材へ）" },
+  { soldOut: true, cat: "gc", lineName: "Google Cloud線", st: "GC-P4", code: "PCSE", level: 3, title: "Google Cloud PCSE", sub: "Professional Cloud Security Engineer（専門教材へ）" },
+  { soldOut: true, cat: "gc", lineName: "Google Cloud線", st: "GC-P5", code: "PCNE", level: 3, title: "Google Cloud PCNE", sub: "Professional Cloud Network Engineer（専門教材へ）" },
+  // GitHub・AI 上位
+  { soldOut: true, cat: "ghai", lineName: "GitHub・AI線", st: "GH-03", code: "GH-200", level: 2, title: "GitHub Actions", sub: "GH-200 CI/CD ワークフロー（専門教材へ）" },
+  { soldOut: true, cat: "ghai", lineName: "GitHub・AI線", st: "GH-04", code: "GH-500", level: 2, title: "GitHub Adv Security", sub: "GH-500 セキュリティ運用（専門教材へ）" },
+  { soldOut: true, cat: "ghai", lineName: "GitHub・AI線", st: "GH-05", code: "GH-600", ai: true, level: 3, title: "GH Agentic AI Dev", sub: "GH-600 エージェント開発・英語（専門教材へ）" },
+  { soldOut: true, cat: "ghai", lineName: "GitHub・AI線", st: "AI-P1", code: "CCAR-P", ai: true, level: 3, title: "Claude Architect Pro", sub: "CCAR-P 上級アーキテクト（専門教材へ）" },
+  { soldOut: true, cat: "ghai", lineName: "GitHub・AI線", st: "AI-P2", code: "CCDV-P", ai: true, level: 3, title: "Claude Dev Pro", sub: "CCDV-P 上級開発者（専門教材へ）" },
+  // CompTIA 上位
+  { soldOut: true, cat: "comptia", lineName: "CompTIA線", st: "CT-05", code: "SY0-701", level: 2, title: "CompTIA Security+", sub: "SY0-701 セキュリティ標準（専門教材へ）" },
+  { soldOut: true, cat: "comptia", lineName: "CompTIA線", st: "CT-06", code: "CV0-004", level: 2, title: "CompTIA Cloud+", sub: "CV0-004 マルチクラウド運用（専門教材へ）" },
+  { soldOut: true, cat: "comptia", lineName: "CompTIA線", st: "CT-07", code: "CS0-003", level: 3, title: "CompTIA CySA+", sub: "CS0-003 サイバー分析（専門教材へ）" },
+  { soldOut: true, cat: "comptia", lineName: "CompTIA線", st: "CT-08", code: "CAS-005", level: 4, title: "CompTIA SecurityX", sub: "CAS-005 最上位セキュリティ（専門教材へ）" },
+  // DX・IT基礎 上位
+  { soldOut: true, cat: "dx", lineName: "DX・IT基礎線", st: "DX-P1", code: "E-KENTEI", ai: true, level: 3, title: "JDLA E資格", sub: "ディープラーニング実装エンジニア（専門教材へ）" },
+  { soldOut: true, cat: "dx", lineName: "DX・IT基礎線", st: "DX-P2", code: "LINUC-2", level: 3, title: "LinuC レベル 2 / 3", sub: "Linux サーバ設計・構築上位（専門教材へ）" },
+  { soldOut: true, cat: "dx", lineName: "DX・IT基礎線", st: "DX-P3", code: "CKA", level: 3, title: "Kubernetes CKA", sub: "実技型クラスタ管理者（専門教材へ）" },
+  // IPA 上位
+  { soldOut: true, cat: "ipa", lineName: "IPA 情報処理線", st: "IP-04", code: "IPA-AP", level: 3, title: "応用情報技術者 (AP)", sub: "ITSS Lv3 記述式含む上位試験（専門教材へ）" },
+  { soldOut: true, cat: "ipa", lineName: "IPA 情報処理線", st: "IP-05", code: "IPA-SC", level: 4, title: "情報処理安全確保支援士", sub: "ITSS Lv4 国家資格・登録セキスペ（専門教材へ）" },
+  { soldOut: true, cat: "ipa", lineName: "IPA 情報処理線", st: "IP-06", code: "IPA-SA", level: 4, title: "高度区分（SA/PM/NW等）", sub: "ITSS Lv4 論文・記述試験（専門教材へ）" },
+  // FP 上位
+  { soldOut: true, cat: "fp", lineName: "FP線", st: "FP-01", code: "FP-Grade1", level: 4, title: "FP 1級 学科・実技", sub: "国家検定最上位・面接実技（専門教材へ）" },
+  { soldOut: true, cat: "fp", lineName: "FP線", st: "FP-C1", code: "CFP", level: 3, title: "CFP® 資格審査試験", sub: "国際ライセンス 6課目（専門教材へ）" },
+];
+
 let activeCat = "all";
 let searchQuery = "";
 let selectedCode = EXAMS[0].code;
@@ -746,6 +807,38 @@ function renderMachine() {
     btn.addEventListener("click", () => selectExam(ex.code, true));
     grid.appendChild(btn);
   });
+
+  if (activeCat !== "all") {
+    const soldFiltered = SOLD_OUT_EXAMS.filter(ex => {
+      if (activeCat === "tag:ai") { if (!ex.ai) return false; }
+      else if (ex.cat !== activeCat) return false;
+      const lvLabel = (LEVEL_META[ex.level || 3] || LEVEL_META[3]).label;
+      if (q && !(ex.title + " " + ex.code + " " + ex.st + " " + ex.sub + " " + ex.lineName + " " + lvLabel + " 売り切れ").toLowerCase().includes(q)) return false;
+      return true;
+    });
+    soldFiltered.forEach(ex => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tbtn sold-out";
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      btn.innerHTML = `
+        <div>
+          <div class="tbtn-row1">
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;flex-wrap:wrap;"><span class="st-code" style="background:#64748b;">${ex.st}</span><span class="lvl-badge lv${ex.level||3}">${(LEVEL_META[ex.level||3]).icon} ${(LEVEL_META[ex.level||3]).label}</span></span>
+            <span class="sold-out-lamp">売り切れ</span>
+          </div>
+          <div class="tbtn-name" style="color:#475569;">${ex.title}</div>
+          <div class="tbtn-sub">${ex.sub}</div>
+        </div>
+        <div class="tbtn-foot">
+          <span style="color:#64748b;">上位・未収録</span>
+          <span style="color:#dc2626; font-weight:800;">SOLD OUT</span>
+        </div>
+      `;
+      grid.appendChild(btn);
+    });
+  }
 
   if (filtered.length && !filtered.some(e => e.code === selectedCode)) {
     selectExam(filtered[0].code, false);
