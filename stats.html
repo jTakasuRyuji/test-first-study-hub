@@ -270,24 +270,24 @@
 
 <script>
 const EXAMS_CATALOG = [
-  { code: "SAA-C03", vendor: "aws", label: "AWS SAA-C03", total: 65, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
-  { code: "CLF-C02", vendor: "aws", label: "AWS CLF-C02", total: 68, key: "tf_cbt_mastery_v1_CLF-C02", url: "./exams/aws/clf-c02/practice-exam.html" },
-  { code: "AIF-C01", vendor: "aws", label: "AWS AIF-C01", total: 65, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
-  { code: "AZ-900", vendor: "azure", label: "Azure AZ-900", total: 64, key: "tf_cbt_mastery_v1_AZ-900", url: "./exams/azure/az-900/practice-exam.html" },
-  { code: "AZ-104", vendor: "azure", label: "Azure AZ-104", total: 54, key: "tf_cbt_mastery_v1_AZ-104", url: "./exams/azure/az-104/practice-exam.html" },
-  { code: "AZ-305", vendor: "azure", label: "Azure AZ-305", total: 54, key: "tf_cbt_mastery_v1_AZ-305", url: "./exams/azure/az-305/practice-exam.html" },
-  { code: "CDL", vendor: "gc", label: "Google Cloud CDL", total: 64, key: "tf_cbt_mastery_v1_CDL", url: "./exams/google-cloud/cdl/practice-exam.html" },
-  { code: "ACE", vendor: "gc", label: "Google Cloud ACE", total: 54, key: "tf_cbt_mastery_v1_ACE", url: "./exams/google-cloud/ace/practice-exam.html" },
-  { code: "PCA", vendor: "gc", label: "Google Cloud PCA", total: 54, key: "tf_cbt_mastery_v1_PCA", url: "./exams/google-cloud/pca/practice-exam.html" },
-  { code: "FP-Grade3", vendor: "fp", label: "FP技能検定 3級", total: 60, key: "tf_fp_mastery_v1_FP-Grade3", url: "./exams/fp/grade3/practice-exam.html" },
-  { code: "FP-Grade2", vendor: "fp", label: "FP技能検定 2級", total: 60, key: "tf_fp_mastery_v1_FP-Grade2", url: "./exams/fp/grade2/practice-exam.html" },
-  { code: "IPA-IP", vendor: "ipa", label: "ITパスポート (IP)", total: 100, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
-  { code: "IPA-FE", vendor: "ipa", label: "基本情報技術者 (FE)", total: 80, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
-  { code: "COMPTIA-TECH", vendor: "comptia", label: "CompTIA Tech+ (FC0-U71)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-TECH", url: "./exams/comptia/tech-plus/practice-exam.html" },
-  { code: "COMPTIA-APLUS", vendor: "comptia", label: "CompTIA A+ (Core 1+2)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-APLUS", url: "./exams/comptia/a-plus/practice-exam.html" },
-  { code: "COMPTIA-NET", vendor: "comptia", label: "CompTIA Network+ (N10-009)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-NET", url: "./exams/comptia/network-plus/practice-exam.html" },
-  { code: "COMPTIA-PROJ", vendor: "comptia", label: "CompTIA Project+ (PK0-005)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-PROJ", url: "./exams/comptia/project-plus/practice-exam.html" },
-  { code: "IPA-SG", vendor: "ipa", label: "情報セキュリティ (SG)", total: 15, key: "tf_cbt_mastery_v1_IPA-SG", url: "./exams/ipa/sg/practice-exam.html" },
+  { code: "SAA-C03", level: 2, vendor: "aws", label: "AWS SAA-C03", total: 65, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
+  { code: "CLF-C02", level: 1, vendor: "aws", label: "AWS CLF-C02", total: 68, key: "tf_cbt_mastery_v1_CLF-C02", url: "./exams/aws/clf-c02/practice-exam.html" },
+  { code: "AIF-C01", level: 1, vendor: "aws", label: "AWS AIF-C01", total: 65, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
+  { code: "AZ-900", level: 1, vendor: "azure", label: "Azure AZ-900", total: 64, key: "tf_cbt_mastery_v1_AZ-900", url: "./exams/azure/az-900/practice-exam.html" },
+  { code: "AZ-104", level: 2, vendor: "azure", label: "Azure AZ-104", total: 54, key: "tf_cbt_mastery_v1_AZ-104", url: "./exams/azure/az-104/practice-exam.html" },
+  { code: "AZ-305", level: 4, vendor: "azure", label: "Azure AZ-305", total: 54, key: "tf_cbt_mastery_v1_AZ-305", url: "./exams/azure/az-305/practice-exam.html" },
+  { code: "CDL", level: 1, vendor: "gc", label: "Google Cloud CDL", total: 64, key: "tf_cbt_mastery_v1_CDL", url: "./exams/google-cloud/cdl/practice-exam.html" },
+  { code: "ACE", level: 2, vendor: "gc", label: "Google Cloud ACE", total: 54, key: "tf_cbt_mastery_v1_ACE", url: "./exams/google-cloud/ace/practice-exam.html" },
+  { code: "PCA", level: 3, vendor: "gc", label: "Google Cloud PCA", total: 54, key: "tf_cbt_mastery_v1_PCA", url: "./exams/google-cloud/pca/practice-exam.html" },
+  { code: "FP-Grade3", level: 1, vendor: "fp", label: "FP技能検定 3級", total: 60, key: "tf_fp_mastery_v1_FP-Grade3", url: "./exams/fp/grade3/practice-exam.html" },
+  { code: "FP-Grade2", level: 2, vendor: "fp", label: "FP技能検定 2級", total: 60, key: "tf_fp_mastery_v1_FP-Grade2", url: "./exams/fp/grade2/practice-exam.html" },
+  { code: "IPA-IP", level: 1, vendor: "ipa", label: "ITパスポート (IP)", total: 100, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
+  { code: "IPA-FE", level: 2, vendor: "ipa", label: "基本情報技術者 (FE)", total: 80, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
+  { code: "COMPTIA-TECH", level: 1, vendor: "comptia", label: "CompTIA Tech+ (FC0-U71)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-TECH", url: "./exams/comptia/tech-plus/practice-exam.html" },
+  { code: "COMPTIA-APLUS", level: 1, vendor: "comptia", label: "CompTIA A+ (Core 1+2)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-APLUS", url: "./exams/comptia/a-plus/practice-exam.html" },
+  { code: "COMPTIA-NET", level: 2, vendor: "comptia", label: "CompTIA Network+ (N10-009)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-NET", url: "./exams/comptia/network-plus/practice-exam.html" },
+  { code: "COMPTIA-PROJ", level: 1, vendor: "comptia", label: "CompTIA Project+ (PK0-005)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-PROJ", url: "./exams/comptia/project-plus/practice-exam.html" },
+  { code: "IPA-SG", level: 2, vendor: "ipa", label: "情報セキュリティ (SG)", total: 15, key: "tf_cbt_mastery_v1_IPA-SG", url: "./exams/ipa/sg/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));
@@ -431,7 +431,7 @@ function renderAll() {
     return `
       <div class="exam-tile">
         <div class="exam-tile-top">
-          <span class="exam-code">${esc(ex.label)}</span>
+          <span class="exam-code">${esc(ex.label)} <span style="font-size:0.72rem;font-weight:700;color:#9a3412;">${"🌶️".repeat(ex.level||1)}</span></span>
           <a class="no-print" href="${ex.url}" style="font-size:0.74rem; font-weight:800; color:var(--primary); text-decoration:none;">▶ 受験</a>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted);">

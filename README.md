@@ -51,26 +51,26 @@
 
 ## 収録資格一覧（全18資格・合計917問）
 
-| カテゴリ | 資格 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
-| :--- | :--- | :---: | :--- | :--- |
-| **AWS** | SAA-C03 | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/saa-c03/) | [README](./exams/aws/saa-c03/README.md) |
-| **AWS** | CLF-C02 | 68問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/clf-c02/) | [README](./exams/aws/clf-c02/README.md) |
-| **AWS** | AIF-C01 | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
-| **Azure** | AZ-900 | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-900/) | [README](./exams/azure/az-900/README.md) |
-| **Azure** | AZ-104 | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-104/) | [README](./exams/azure/az-104/README.md) |
-| **Azure** | AZ-305 | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
-| **Google Cloud** | CDL | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/cdl/) | [README](./exams/google-cloud/cdl/README.md) |
-| **Google Cloud** | ACE | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/ace/) | [README](./exams/google-cloud/ace/README.md) |
-| **Google Cloud** | PCA | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
-| **FP技能検定** | FP3級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade3/) | [README](./exams/fp/grade3/README.md) |
-| **FP技能検定** | FP2級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
-| **IPA 情報処理** | ITパスポート（2027新制度対応） | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
-| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 80問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
-| **CompTIA** | Tech+ (FC0-U71) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/tech-plus/) | [README](./exams/comptia/tech-plus/README.md) |
-| **CompTIA** | A+ (Core 1+2 統合) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/a-plus/) | [README](./exams/comptia/a-plus/README.md) |
-| **CompTIA** | Network+ (N10-009) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
-| **CompTIA** | Project+ (PK0-005) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
-| **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
+| カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **AWS** | SAA-C03 | 🌶️🌶️ Associate | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/saa-c03/) | [README](./exams/aws/saa-c03/README.md) |
+| **AWS** | CLF-C02 | 🌶️ Essential | 68問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/clf-c02/) | [README](./exams/aws/clf-c02/README.md) |
+| **AWS** | AIF-C01 | 🌶️ Essential | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
+| **Azure** | AZ-900 | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-900/) | [README](./exams/azure/az-900/README.md) |
+| **Azure** | AZ-104 | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-104/) | [README](./exams/azure/az-104/README.md) |
+| **Azure** | AZ-305 | 🌶️🌶️🌶️🌶️ Expert | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
+| **Google Cloud** | CDL | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/cdl/) | [README](./exams/google-cloud/cdl/README.md) |
+| **Google Cloud** | ACE | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/ace/) | [README](./exams/google-cloud/ace/README.md) |
+| **Google Cloud** | PCA | 🌶️🌶️🌶️ Pro | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
+| **FP技能検定** | FP3級（画面電卓付） | 🌶️ Essential | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade3/) | [README](./exams/fp/grade3/README.md) |
+| **FP技能検定** | FP2級（画面電卓付） | 🌶️🌶️ Associate | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
+| **IPA 情報処理** | ITパスポート（2027新制度対応） | 🌶️ Essential | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
+| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 🌶️🌶️ Associate | 80問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+| **CompTIA** | Tech+ (FC0-U71) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/tech-plus/) | [README](./exams/comptia/tech-plus/README.md) |
+| **CompTIA** | A+ (Core 1+2 統合) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/a-plus/) | [README](./exams/comptia/a-plus/README.md) |
+| **CompTIA** | Network+ (N10-009) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
+| **CompTIA** | Project+ (PK0-005) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
+| **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
 
 ---
 

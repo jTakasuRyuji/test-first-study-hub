@@ -358,6 +358,18 @@
   footer {
     text-align: center; padding: 1.5rem 1rem; font-size: 0.82rem; color: var(--muted);
   }
+  .lvl-badge {
+    display: inline-flex; align-items: center; gap: 0.2rem;
+    font-size: 0.7rem; font-weight: 800; padding: 0.1rem 0.42rem;
+    border-radius: 4px; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa;
+    white-space: nowrap;
+  }
+  .lvl-badge.lv3, .lvl-badge.lv4 { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  .lvl-legend {
+    font-size: 0.75rem; color: #cbd5e1; padding: 0.3rem 1rem 0.5rem;
+    background: #132238; border-bottom: 1px solid #243b5a;
+    display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
+  }
 </style>
 </head>
 <body>
@@ -403,6 +415,13 @@
       <input type="search" class="machine-search" id="search-box" placeholder="駅名・資格コードで検索（例: SAA, FP2, IP）">
     </div>
 
+    <div class="lvl-legend">
+      <strong style="color:#fde68a;">難易度めやす:</strong>
+      <span>🌶️ Essential（入門）</span>
+      <span>🌶️🌶️ Associate（標準）</span>
+      <span>🌶️🌶️🌶️ Pro（上級設計）</span>
+      <span>🌶️🌶️🌶️🌶️ Expert（最上位）</span>
+    </div>
     <div class="screen-grid">
       <!-- Left Vertical Line Buttons -->
       <nav class="line-panel" aria-label="路線選択">
@@ -585,25 +604,32 @@ const LINE_COLORS = {
   ipa: "#0d9488",
 };
 
+const LEVEL_META = {
+  1: { icon: "🌶️", label: "Essential" },
+  2: { icon: "🌶️🌶️", label: "Associate" },
+  3: { icon: "🌶️🌶️🌶️", label: "Pro" },
+  4: { icon: "🌶️🌶️🌶️🌶️", label: "Expert" },
+};
+
 const EXAMS = [
-  { cat: "aws", lineName: "AWS線", st: "AW-01", code: "SAA-C03", storageKey: "tf_cbt_mastery_v1_SAA-C03", title: "AWS SAA-C03", fullTitle: "AWS Solutions Architect - Associate (SAA-C03)", sub: "2026年10月 v1.1・130分・合格720/1000", count: 65, path: "./exams/aws/saa-c03/", syllabus: "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/saa-c03/README.md" },
-  { cat: "aws", lineName: "AWS線", st: "AW-02", code: "CLF-C02", storageKey: "tf_cbt_mastery_v1_CLF-C02", title: "AWS CLF-C02", fullTitle: "AWS Cloud Practitioner (CLF-C02)", sub: "2026年10月 v1.3・90分・合格700/1000", count: 68, path: "./exams/aws/clf-c02/", syllabus: "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/clf-c02/README.md" },
-  { cat: "aws", lineName: "AWS線", st: "AW-03", code: "AIF-C01", storageKey: "tf_cbt_mastery_v1_AIF-C01", title: "AWS AIF-C01", fullTitle: "AWS AI Practitioner (AIF-C01)", sub: "2026年10月 v1.2（Agentic AI/MCP対応）", count: 65, path: "./exams/aws/aif-c01/", syllabus: "https://aws.amazon.com/jp/certification/certified-ai-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/aif-c01/README.md" },
-  { cat: "azure", lineName: "Azure線", st: "AZ-01", code: "AZ-900", storageKey: "tf_cbt_mastery_v1_AZ-900", title: "Azure AZ-900", fullTitle: "Azure Fundamentals (AZ-900)", sub: "2026年7月改定・45分・合格700/1000", count: 64, path: "./exams/azure/az-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-900/README.md" },
-  { cat: "azure", lineName: "Azure線", st: "AZ-02", code: "AZ-104", storageKey: "tf_cbt_mastery_v1_AZ-104", title: "Azure AZ-104", fullTitle: "Azure Administrator Associate (AZ-104)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-104/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-104/README.md" },
-  { cat: "azure", lineName: "Azure線", st: "AZ-03", code: "AZ-305", storageKey: "tf_cbt_mastery_v1_AZ-305", title: "Azure AZ-305", fullTitle: "Azure Solutions Architect Expert (AZ-305)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-305/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-305/README.md" },
-  { cat: "gc", lineName: "Google Cloud線", st: "GC-01", code: "CDL", storageKey: "tf_cbt_mastery_v1_CDL", title: "Google Cloud CDL", fullTitle: "Cloud Digital Leader (CDL)", sub: "2026年8月6分野改定・90分・合格目安70%", count: 64, path: "./exams/google-cloud/cdl/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-digital-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/cdl/README.md" },
-  { cat: "gc", lineName: "Google Cloud線", st: "GC-02", code: "ACE", storageKey: "tf_cbt_mastery_v1_ACE", title: "Google Cloud ACE", fullTitle: "Associate Cloud Engineer (ACE)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/ace/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-engineer", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/ace/README.md" },
-  { cat: "gc", lineName: "Google Cloud線", st: "GC-03", code: "PCA", storageKey: "tf_cbt_mastery_v1_PCA", title: "Google Cloud PCA", fullTitle: "Professional Cloud Architect (PCA)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/pca/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-architect", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/pca/README.md" },
-  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-03", code: "FP-Grade3", storageKey: "tf_fp_mastery_v1_FP-Grade3", title: "FP3級 学科", fullTitle: "FP3級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・90分60問・合格60%", count: 60, path: "./exams/fp/grade3/", syllabus: "https://www.jafp.or.jp/exam/subjects_03/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade3/README.md" },
-  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-02", code: "FP-Grade2", storageKey: "tf_fp_mastery_v1_FP-Grade2", title: "FP2級 学科", fullTitle: "FP2級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・120分60問・合格60%", count: 60, path: "./exams/fp/grade2/", syllabus: "https://www.jafp.or.jp/exam/subjects_02/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade2/README.md" },
-  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-01", code: "IPA-IP", storageKey: "tf_cbt_mastery_v1_IPA-IP", title: "ITパスポート (IP)", fullTitle: "IPA ITパスポート（2027新制度対応）", sub: "2027年4月新3分野・120分・合格600点", count: 100, path: "./exams/ipa/ip/", syllabus: "https://www.ipa.go.jp/shiken/minaoshi/index.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/ip/README.md" },
-  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-03", code: "IPA-FE", storageKey: "tf_cbt_mastery_v1_IPA-FE", title: "基本情報技術者 (FE)", fullTitle: "IPA 基本情報技術者（科目A＋科目B実践）", sub: "2027年新制度対応・科目A60＋科目B20", count: 80, path: "./exams/ipa/fe/", syllabus: "https://www.ipa.go.jp/shiken/kubun/fe.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/fe/README.md" },
-  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-01", code: "COMPTIA-TECH", storageKey: "tf_cbt_mastery_v1_COMPTIA-TECH", title: "CompTIA Tech+", fullTitle: "CompTIA Tech+ (FC0-U71)", sub: "ITF+後継・IT基礎入門・60分・合格650/900", count: 15, path: "./exams/comptia/tech-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/tech/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/tech-plus/README.md" },
-  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-02", code: "COMPTIA-APLUS", storageKey: "tf_cbt_mastery_v1_COMPTIA-APLUS", title: "CompTIA A+", fullTitle: "CompTIA A+ (220-1201 / 220-1202 Core 1+2)", sub: "ITサポート入門・Core 1+2 統合・合格675/900", count: 15, path: "./exams/comptia/a-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/a/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/a-plus/README.md" },
-  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-03", code: "COMPTIA-NET", storageKey: "tf_cbt_mastery_v1_COMPTIA-NET", title: "CompTIA Network+", fullTitle: "CompTIA Network+ (N10-009)", sub: "NW基礎〜運用・90分・合格720/900", count: 15, path: "./exams/comptia/network-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/network/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/network-plus/README.md" },
-  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-04", code: "COMPTIA-PROJ", storageKey: "tf_cbt_mastery_v1_COMPTIA-PROJ", title: "CompTIA Project+", fullTitle: "CompTIA Project+ (PK0-005)", sub: "ITプロジェクト管理入門・90分・合格710/900", count: 15, path: "./exams/comptia/project-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/project/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/project-plus/README.md" },
-  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-02", code: "IPA-SG", storageKey: "tf_cbt_mastery_v1_IPA-SG", title: "情報セキュリティ (SG)", fullTitle: "IPA 情報セキュリティマネジメント試験 (SG)", sub: "科目A＋科目B実践・120分・合格600点", count: 15, path: "./exams/ipa/sg/", syllabus: "https://www.ipa.go.jp/shiken/kubun/sg.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/sg/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-01", code: "SAA-C03", level: 2, storageKey: "tf_cbt_mastery_v1_SAA-C03", title: "AWS SAA-C03", fullTitle: "AWS Solutions Architect - Associate (SAA-C03)", sub: "2026年10月 v1.1・130分・合格720/1000", count: 65, path: "./exams/aws/saa-c03/", syllabus: "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/saa-c03/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-02", code: "CLF-C02", level: 1, storageKey: "tf_cbt_mastery_v1_CLF-C02", title: "AWS CLF-C02", fullTitle: "AWS Cloud Practitioner (CLF-C02)", sub: "2026年10月 v1.3・90分・合格700/1000", count: 68, path: "./exams/aws/clf-c02/", syllabus: "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/clf-c02/README.md" },
+  { cat: "aws", lineName: "AWS線", st: "AW-03", code: "AIF-C01", level: 1, storageKey: "tf_cbt_mastery_v1_AIF-C01", title: "AWS AIF-C01", fullTitle: "AWS AI Practitioner (AIF-C01)", sub: "2026年10月 v1.2（Agentic AI/MCP対応）", count: 65, path: "./exams/aws/aif-c01/", syllabus: "https://aws.amazon.com/jp/certification/certified-ai-practitioner/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/aws/aif-c01/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-01", code: "AZ-900", level: 1, storageKey: "tf_cbt_mastery_v1_AZ-900", title: "Azure AZ-900", fullTitle: "Azure Fundamentals (AZ-900)", sub: "2026年7月改定・45分・合格700/1000", count: 64, path: "./exams/azure/az-900/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-900/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-02", code: "AZ-104", level: 2, storageKey: "tf_cbt_mastery_v1_AZ-104", title: "Azure AZ-104", fullTitle: "Azure Administrator Associate (AZ-104)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-104/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-104/README.md" },
+  { cat: "azure", lineName: "Azure線", st: "AZ-03", code: "AZ-305", level: 4, storageKey: "tf_cbt_mastery_v1_AZ-305", title: "Azure AZ-305", fullTitle: "Azure Solutions Architect Expert (AZ-305)", sub: "2026年準拠・100分・合格700/1000", count: 54, path: "./exams/azure/az-305/", syllabus: "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/az-305/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-01", code: "CDL", level: 1, storageKey: "tf_cbt_mastery_v1_CDL", title: "Google Cloud CDL", fullTitle: "Cloud Digital Leader (CDL)", sub: "2026年8月6分野改定・90分・合格目安70%", count: 64, path: "./exams/google-cloud/cdl/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-digital-leader", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/cdl/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-02", code: "ACE", level: 2, storageKey: "tf_cbt_mastery_v1_ACE", title: "Google Cloud ACE", fullTitle: "Associate Cloud Engineer (ACE)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/ace/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-engineer", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/ace/README.md" },
+  { cat: "gc", lineName: "Google Cloud線", st: "GC-03", code: "PCA", level: 3, storageKey: "tf_cbt_mastery_v1_PCA", title: "Google Cloud PCA", fullTitle: "Professional Cloud Architect (PCA)", sub: "2026年準拠・120分・合格目安70%", count: 54, path: "./exams/google-cloud/pca/", syllabus: "https://cloud.google.com/learn/certification/guides/cloud-architect", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/google-cloud/pca/README.md" },
+  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-03", code: "FP-Grade3", level: 1, storageKey: "tf_fp_mastery_v1_FP-Grade3", title: "FP3級 学科", fullTitle: "FP3級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・90分60問・合格60%", count: 60, path: "./exams/fp/grade3/", syllabus: "https://www.jafp.or.jp/exam/subjects_03/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade3/README.md" },
+  { cat: "fp", lineName: "FP線（画面電卓付）", st: "FP-02", code: "FP-Grade2", level: 2, storageKey: "tf_fp_mastery_v1_FP-Grade2", title: "FP2級 学科", fullTitle: "FP2級 学科（画面電卓付き本番CBT）", sub: "法令基準日 2026/4/1・120分60問・合格60%", count: 60, path: "./exams/fp/grade2/", syllabus: "https://www.jafp.or.jp/exam/subjects_02/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/fp/grade2/README.md" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-01", code: "IPA-IP", level: 1, storageKey: "tf_cbt_mastery_v1_IPA-IP", title: "ITパスポート (IP)", fullTitle: "IPA ITパスポート（2027新制度対応）", sub: "2027年4月新3分野・120分・合格600点", count: 100, path: "./exams/ipa/ip/", syllabus: "https://www.ipa.go.jp/shiken/minaoshi/index.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/ip/README.md" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-03", code: "IPA-FE", level: 2, storageKey: "tf_cbt_mastery_v1_IPA-FE", title: "基本情報技術者 (FE)", fullTitle: "IPA 基本情報技術者（科目A＋科目B実践）", sub: "2027年新制度対応・科目A60＋科目B20", count: 80, path: "./exams/ipa/fe/", syllabus: "https://www.ipa.go.jp/shiken/kubun/fe.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/fe/README.md" },
+  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-01", code: "COMPTIA-TECH", level: 1, storageKey: "tf_cbt_mastery_v1_COMPTIA-TECH", title: "CompTIA Tech+", fullTitle: "CompTIA Tech+ (FC0-U71)", sub: "ITF+後継・IT基礎入門・60分・合格650/900", count: 15, path: "./exams/comptia/tech-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/tech/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/tech-plus/README.md" },
+  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-02", code: "COMPTIA-APLUS", level: 1, storageKey: "tf_cbt_mastery_v1_COMPTIA-APLUS", title: "CompTIA A+", fullTitle: "CompTIA A+ (220-1201 / 220-1202 Core 1+2)", sub: "ITサポート入門・Core 1+2 統合・合格675/900", count: 15, path: "./exams/comptia/a-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/a/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/a-plus/README.md" },
+  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-03", code: "COMPTIA-NET", level: 2, storageKey: "tf_cbt_mastery_v1_COMPTIA-NET", title: "CompTIA Network+", fullTitle: "CompTIA Network+ (N10-009)", sub: "NW基礎〜運用・90分・合格720/900", count: 15, path: "./exams/comptia/network-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/network/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/network-plus/README.md" },
+  { cat: "comptia", lineName: "CompTIA線（Essential）", st: "CT-04", code: "COMPTIA-PROJ", level: 1, storageKey: "tf_cbt_mastery_v1_COMPTIA-PROJ", title: "CompTIA Project+", fullTitle: "CompTIA Project+ (PK0-005)", sub: "ITプロジェクト管理入門・90分・合格710/900", count: 15, path: "./exams/comptia/project-plus/", syllabus: "https://www.comptia.org/ja-jp/certifications/project/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/comptia/project-plus/README.md" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-02", code: "IPA-SG", level: 2, storageKey: "tf_cbt_mastery_v1_IPA-SG", title: "情報セキュリティ (SG)", fullTitle: "IPA 情報セキュリティマネジメント試験 (SG)", sub: "科目A＋科目B実践・120分・合格600点", count: 15, path: "./exams/ipa/sg/", syllabus: "https://www.ipa.go.jp/shiken/kubun/sg.html", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/ipa/sg/README.md" },
 ];
 
 let activeCat = "all";
@@ -624,7 +650,8 @@ function selectExam(code, scrollOnMobile) {
   const pct = Math.round((mastered / ex.count) * 100);
 
   document.getElementById("tk-line-label").textContent = `普通乗車券｜${ex.lineName}`;
-  document.getElementById("tk-code-label").textContent = `駅番号 ${ex.st}｜全 ${ex.count} 問`;
+  const lv = LEVEL_META[ex.level || 1];
+  document.getElementById("tk-code-label").textContent = `駅番号 ${ex.st}｜${lv.icon} ${lv.label}｜全 ${ex.count} 問`;
   document.getElementById("tk-dest").textContent = `${ex.fullTitle}（合格+20% 良品ゾーン）`;
   document.getElementById("tk-meta").textContent = `${ex.sub}｜まず10問初期診断・6象限・AI弱点分析コピー対応`;
   document.getElementById("tk-mastery-txt").textContent = `↑○ 除外済: ${mastered} / ${ex.count}問 (${pct}%)`;
@@ -653,7 +680,8 @@ function renderMachine() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = EXAMS.filter(ex => {
     if (activeCat !== "all" && ex.cat !== activeCat) return false;
-    if (q && !(ex.title + " " + ex.fullTitle + " " + ex.code + " " + ex.st + " " + ex.sub + " " + ex.lineName).toLowerCase().includes(q)) return false;
+    const lvLabel = (LEVEL_META[ex.level || 1] || LEVEL_META[1]).label;
+    if (q && !(ex.title + " " + ex.fullTitle + " " + ex.code + " " + ex.st + " " + ex.sub + " " + ex.lineName + " " + lvLabel).toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -672,7 +700,7 @@ function renderMachine() {
     btn.innerHTML = `
       <div>
         <div class="tbtn-row1">
-          <span class="st-code">${ex.st}</span>
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;flex-wrap:wrap;"><span class="st-code">${ex.st}</span><span class="lvl-badge lv${ex.level||1}">${(LEVEL_META[ex.level||1]).icon} ${(LEVEL_META[ex.level||1]).label}</span></span>
           <span class="fare-qs">${ex.count}問</span>
         </div>
         <div class="tbtn-name">${ex.title}</div>
