@@ -849,6 +849,7 @@
       <button type="button" class="btn btn-primary" id="btn-copy-ai-prompt">🤖 これをAIに貼り付けて弱点分析（プロンプトをコピー）</button>
       <button type="button" class="btn" id="btn-revenge-now">🔁 ↑○除外・リベンジスプリント開始</button>
       <a class="btn" href="../../../stats.html" style="text-decoration:none;">📊 スタッツ／振り返り・印字 ↗</a>
+      <a class="btn" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:#0f1419; color:#ffffff; border-color:#0f1419;">𝕏 結果をツイート ↗</a>
       <span id="copy-ai-status" style="font-size:0.82rem; font-weight:700; color:var(--success);"></span>
     </div>
 
@@ -1453,6 +1454,13 @@ function finishExam() {
   $("zone-banner").className = `zone-banner ${zoneCls}`;
   $("zone-title").textContent = zoneTitle;
   $("zone-desc").textContent = zoneDesc;
+  const shareBtn = $("btn-share-x");
+  if (shareBtn) {
+    const zoneShort = zoneCls === "good" ? "🟢良品ゾーン（+20%達成）" : zoneCls === "rebuild" ? "🔴要リビルドゾーン" : "🟡ボーダーゾーン";
+    const exName = state.exam.shortTitle || state.exam.title || state.exam.code;
+    const tweetText = `【テストファースト学習法】\n${exName}（${modeLabel}）に挑戦！\n結果: ${ok}/${total}問正解（${pct}% / ${pass ? "PASS🎉" : "再挑戦🔥"}）\n判定: ${zoneShort}\n\n無料CBT模擬試験ハブでスプリント中👇\n#テストファースト学習法`;
+    shareBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
+  }
 
   // 2. 6-Quadrant Matrix & localStorage persistence
   const mastery = loadMastery(state.exam.code);
