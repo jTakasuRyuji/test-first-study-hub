@@ -399,6 +399,13 @@
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
@@ -930,6 +937,13 @@ renderMachine();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
+  window.addEventListener("appinstalled", () => {
+    if (typeof gtag === "function") gtag("event", "pwa_installed");
+  });
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+    if (typeof gtag === "function") gtag("event", "pwa_standalone_launch");
+  }
+
   });
 }
 </script>
