@@ -225,6 +225,7 @@
       <label for="filter-exam" style="font-size:0.82rem; font-weight:800; color:var(--muted);">絞り込み:</label>
       <select id="filter-exam" class="filter-select">
         <option value="ALL">すべての資格（全25資格）</option>
+        <option value="TAG:ai">🤖 AI関連資格すべて（横断・7資格）</option>
         <option value="VENDOR:aws">AWS（SAA / CLF / AIF）</option>
         <option value="VENDOR:azure">Azure（AZ-900 / 104 / 305）</option>
         <option value="VENDOR:gc">Google Cloud（CDL / ACE / PCA）</option>
@@ -273,7 +274,7 @@
 const EXAMS_CATALOG = [
   { code: "SAA-C03", level: 2, vendor: "aws", label: "AWS SAA-C03", total: 65, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
   { code: "CLF-C02", level: 1, vendor: "aws", label: "AWS CLF-C02", total: 68, key: "tf_cbt_mastery_v1_CLF-C02", url: "./exams/aws/clf-c02/practice-exam.html" },
-  { code: "AIF-C01", level: 1, vendor: "aws", label: "AWS AIF-C01", total: 65, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
+  { code: "AIF-C01", ai: true, level: 1, vendor: "aws", label: "AWS AIF-C01", total: 65, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
   { code: "AZ-900", level: 1, vendor: "azure", label: "Azure AZ-900", total: 64, key: "tf_cbt_mastery_v1_AZ-900", url: "./exams/azure/az-900/practice-exam.html" },
   { code: "AZ-104", level: 2, vendor: "azure", label: "Azure AZ-104", total: 54, key: "tf_cbt_mastery_v1_AZ-104", url: "./exams/azure/az-104/practice-exam.html" },
   { code: "AZ-305", level: 4, vendor: "azure", label: "Azure AZ-305", total: 54, key: "tf_cbt_mastery_v1_AZ-305", url: "./exams/azure/az-305/practice-exam.html" },
@@ -289,16 +290,17 @@ const EXAMS_CATALOG = [
   { code: "COMPTIA-NET", level: 2, vendor: "comptia", label: "CompTIA Network+ (N10-009)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-NET", url: "./exams/comptia/network-plus/practice-exam.html" },
   { code: "COMPTIA-PROJ", level: 1, vendor: "comptia", label: "CompTIA Project+ (PK0-005)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-PROJ", url: "./exams/comptia/project-plus/practice-exam.html" },
   { code: "IPA-SG", level: 2, vendor: "ipa", label: "情報セキュリティ (SG)", total: 15, key: "tf_cbt_mastery_v1_IPA-SG", url: "./exams/ipa/sg/practice-exam.html" },
-  { code: "AI-901", level: 1, vendor: "azure", label: "Azure AI-901", total: 15, key: "tf_cbt_mastery_v1_AI-901", url: "./exams/azure/ai-901/practice-exam.html" },
-  { code: "GC-GAI", level: 1, vendor: "gc", label: "GC GenAI Leader", total: 15, key: "tf_cbt_mastery_v1_GC-GAI", url: "./exams/google-cloud/genai-leader/practice-exam.html" },
+  { code: "AI-901", ai: true, level: 1, vendor: "azure", label: "Azure AI-901", total: 15, key: "tf_cbt_mastery_v1_AI-901", url: "./exams/azure/ai-901/practice-exam.html" },
+  { code: "GC-GAI", ai: true, level: 1, vendor: "gc", label: "GC GenAI Leader", total: 15, key: "tf_cbt_mastery_v1_GC-GAI", url: "./exams/google-cloud/genai-leader/practice-exam.html" },
   { code: "GH-900", level: 1, vendor: "ghai", label: "GitHub GH-900", total: 15, key: "tf_cbt_mastery_v1_GH-900", url: "./exams/github/gh-900/practice-exam.html" },
-  { code: "GH-300", level: 2, vendor: "ghai", label: "GitHub GH-300", total: 15, key: "tf_cbt_mastery_v1_GH-300", url: "./exams/github/gh-300/practice-exam.html" },
-  { code: "CLAUDE-CCAO", level: 1, vendor: "ghai", label: "Claude CCAO-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCAO", url: "./exams/ai/claude-ccao/practice-exam.html" },
-  { code: "CLAUDE-CCA", level: 2, vendor: "ghai", label: "Claude CCA-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCA", url: "./exams/ai/claude-cca/practice-exam.html" },
-  { code: "GENAI-PASS", level: 1, vendor: "ghai", label: "生成AIパスポート", total: 15, key: "tf_cbt_mastery_v1_GENAI-PASS", url: "./exams/ai/genai-passport/practice-exam.html" },
+  { code: "GH-300", ai: true, level: 2, vendor: "ghai", label: "GitHub GH-300", total: 15, key: "tf_cbt_mastery_v1_GH-300", url: "./exams/github/gh-300/practice-exam.html" },
+  { code: "CLAUDE-CCAO", ai: true, level: 1, vendor: "ghai", label: "Claude CCAO-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCAO", url: "./exams/ai/claude-ccao/practice-exam.html" },
+  { code: "CLAUDE-CCA", ai: true, level: 2, vendor: "ghai", label: "Claude CCA-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCA", url: "./exams/ai/claude-cca/practice-exam.html" },
+  { code: "GENAI-PASS", ai: true, level: 1, vendor: "ghai", label: "生成AIパスポート", total: 15, key: "tf_cbt_mastery_v1_GENAI-PASS", url: "./exams/ai/genai-passport/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));
+const AI_SET = new Set(EXAMS_CATALOG.filter(e => e.ai).map(e => e.code));
 const LABEL_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.label]));
 const URL_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.url]));
 
@@ -402,6 +404,7 @@ EXAMS_CATALOG.forEach(ex => {
 
 function filterLogs(logs, val) {
   if (val === "ALL") return logs;
+  if (val === "TAG:ai") return logs.filter(l => AI_SET.has(l.code));
   if (val.startsWith("VENDOR:")) {
     const v = val.slice(7);
     return logs.filter(l => VENDOR_MAP[l.code] === v);
