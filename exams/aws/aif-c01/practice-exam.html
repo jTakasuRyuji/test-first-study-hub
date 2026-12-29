@@ -1455,7 +1455,7 @@ function finishExam() {
   if (shareBtn) {
     const zoneShort = zoneCls === "good" ? "🟢良品ゾーン（+20%達成）" : zoneCls === "rebuild" ? "🔴要リビルドゾーン" : "🟡ボーダーゾーン";
     const exName = state.exam.shortTitle || state.exam.title || state.exam.code;
-    const tweetText = `【テストファースト学習法】\n${exName}（${modeLabel}）に挑戦！\n結果: ${ok}/${total}問正解（${pct}% / ${pass ? "PASS🎉" : "再挑戦🔥"}）\n判定: ${zoneShort}\n\n無料CBT模擬試験ハブでスプリント中👇\n#テストファースト学習法`;
+    const tweetText = `【テストファースト学習法】\n${exName}（${modeLabel}）に挑戦！\n結果: ${ok}/${total}問正解（${pct}% / ${pass ? "PASS🎉" : "再挑戦🔥"}）\n判定: ${zoneShort}\n\n無料CBT模擬試験ハブでスプリント中👇\n#テストファースト学習法 @takasubooks`;
     shareBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
   }
 
