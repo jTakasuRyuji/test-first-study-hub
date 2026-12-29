@@ -5,10 +5,10 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **『テストファースト学習法』公式コンパニオン・全18資格CBTハブ（GitHub Pages）**  
+> **『テストファースト学習法』公式コンパニオン・全25資格・1,000問超CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全18資格・917問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全25資格・1,022問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全18資格・合計917問）
+## 収録資格一覧（全25資格・合計1,022問（1,000問突破！））
 
 | カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -71,12 +71,19 @@
 | **CompTIA** | Network+ (N10-009) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
 | **CompTIA** | Project+ (PK0-005) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
 | **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
+| **Azure** | AI-901 (AI-900後継) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ai-901/) | [README](./exams/azure/ai-901/README.md) |
+| **Google Cloud** | Generative AI Leader | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/genai-leader/) | [README](./exams/google-cloud/genai-leader/README.md) |
+| **GitHub** | GitHub Foundations (GH-900) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-900/) | [README](./exams/github/gh-900/README.md) |
+| **GitHub** | GitHub Copilot (GH-300) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-300/) | [README](./exams/github/gh-300/README.md) |
+| **Anthropic Claude** | Claude Associate (CCAO-F) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-ccao/) | [README](./exams/ai/claude-ccao/README.md) |
+| **Anthropic Claude** | Claude Architect (CCA-F) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-cca/) | [README](./exams/ai/claude-cca/README.md) |
+| **国内AI** | 生成AIパスポート（2027新シラバス） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/genai-passport/) | [README](./exams/ai/genai-passport/README.md) |
 
 ---
 
 ## 💖 パトロン・スポンサー募集（GitHub Sponsors）
 
-全 18 資格・917 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+全 25 資格・1,022 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
 
 👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
 

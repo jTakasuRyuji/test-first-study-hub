@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>スタッツ／振り返り・スプリントログ印字 | Test-First Study Hub</title>
-<meta name="description" content="全18資格・917問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
+<meta name="description" content="全25資格・1,022問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
 <style>
   :root {
     --navy: #0f2342;
@@ -199,7 +199,7 @@
     <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
       <div>
         <strong style="font-size:1.08rem;">『テストファースト学習法』スプリントログ＆振り返りシート</strong>
-        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全18資格・Cookie＋ローカル自動記録）</span>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全25資格・Cookie＋ローカル自動記録）</span>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);" id="print-timestamp"></span>
     </div>
@@ -224,11 +224,12 @@
     <div class="action-group">
       <label for="filter-exam" style="font-size:0.82rem; font-weight:800; color:var(--muted);">絞り込み:</label>
       <select id="filter-exam" class="filter-select">
-        <option value="ALL">すべての資格（全18資格）</option>
+        <option value="ALL">すべての資格（全25資格）</option>
         <option value="VENDOR:aws">AWS（SAA / CLF / AIF）</option>
         <option value="VENDOR:azure">Azure（AZ-900 / 104 / 305）</option>
         <option value="VENDOR:gc">Google Cloud（CDL / ACE / PCA）</option>
         <option value="VENDOR:fp">FP技能検定（3級 / 2級）</option>
+        <option value="VENDOR:ghai">GitHub・Claude・AI認定（5資格）</option>
         <option value="VENDOR:comptia">CompTIA（Tech+ / A+ / Network+ / Project+）</option>
         <option value="VENDOR:ipa">IPA情報処理（IP / SG / FE）</option>
       </select>
@@ -257,7 +258,7 @@
   <!-- Per-Exam Mastery Board -->
   <section class="card">
     <h2>
-      <span>🎫 全18資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
+      <span>🎫 全25資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
       <span style="font-size:0.76rem; font-weight:600; color:var(--muted);">ハブ「きっぷうりば」と完全連動</span>
     </h2>
     <div class="exam-board" id="exam-board"></div>
@@ -288,6 +289,13 @@ const EXAMS_CATALOG = [
   { code: "COMPTIA-NET", level: 2, vendor: "comptia", label: "CompTIA Network+ (N10-009)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-NET", url: "./exams/comptia/network-plus/practice-exam.html" },
   { code: "COMPTIA-PROJ", level: 1, vendor: "comptia", label: "CompTIA Project+ (PK0-005)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-PROJ", url: "./exams/comptia/project-plus/practice-exam.html" },
   { code: "IPA-SG", level: 2, vendor: "ipa", label: "情報セキュリティ (SG)", total: 15, key: "tf_cbt_mastery_v1_IPA-SG", url: "./exams/ipa/sg/practice-exam.html" },
+  { code: "AI-901", level: 1, vendor: "azure", label: "Azure AI-901", total: 15, key: "tf_cbt_mastery_v1_AI-901", url: "./exams/azure/ai-901/practice-exam.html" },
+  { code: "GC-GAI", level: 1, vendor: "gc", label: "GC GenAI Leader", total: 15, key: "tf_cbt_mastery_v1_GC-GAI", url: "./exams/google-cloud/genai-leader/practice-exam.html" },
+  { code: "GH-900", level: 1, vendor: "ghai", label: "GitHub GH-900", total: 15, key: "tf_cbt_mastery_v1_GH-900", url: "./exams/github/gh-900/practice-exam.html" },
+  { code: "GH-300", level: 2, vendor: "ghai", label: "GitHub GH-300", total: 15, key: "tf_cbt_mastery_v1_GH-300", url: "./exams/github/gh-300/practice-exam.html" },
+  { code: "CLAUDE-CCAO", level: 1, vendor: "ghai", label: "Claude CCAO-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCAO", url: "./exams/ai/claude-ccao/practice-exam.html" },
+  { code: "CLAUDE-CCA", level: 2, vendor: "ghai", label: "Claude CCA-F", total: 15, key: "tf_cbt_mastery_v1_CLAUDE-CCA", url: "./exams/ai/claude-cca/practice-exam.html" },
+  { code: "GENAI-PASS", level: 1, vendor: "ghai", label: "生成AIパスポート", total: 15, key: "tf_cbt_mastery_v1_GENAI-PASS", url: "./exams/ai/genai-passport/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));
