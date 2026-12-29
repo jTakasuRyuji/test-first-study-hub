@@ -789,7 +789,7 @@ function renderMachine() {
     btn.type = "button";
     btn.className = "tbtn" + (ex.code === selectedCode ? " selected" : "");
     btn.dataset.code = ex.code;
-    const lineColor = ex.code.startsWith("GH-") ? "#000000" : ex.code.startsWith("CLAUDE-") ? "#ff7a00" : "#94a3b8";
+    const lineColor = ex.code.startsWith("GH-") ? "#000000" : ex.code.startsWith("CLAUDE-") ? "#ff7a00" : ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a"}[ex.cat] || "#94a3b8");
     btn.style.setProperty("--btn-line", lineColor);
     btn.innerHTML = `
       <div>
