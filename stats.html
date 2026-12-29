@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>スタッツ／振り返り・スプリントログ印字 | Test-First Study Hub</title>
-<meta name="description" content="全13資格・842問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
+<meta name="description" content="全18資格・917問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
 <style>
   :root {
     --navy: #0f2342;
@@ -199,7 +199,7 @@
     <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
       <div>
         <strong style="font-size:1.08rem;">『テストファースト学習法』スプリントログ＆振り返りシート</strong>
-        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全13資格・Cookie＋ローカル自動記録）</span>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全18資格・Cookie＋ローカル自動記録）</span>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);" id="print-timestamp"></span>
     </div>
@@ -224,12 +224,13 @@
     <div class="action-group">
       <label for="filter-exam" style="font-size:0.82rem; font-weight:800; color:var(--muted);">絞り込み:</label>
       <select id="filter-exam" class="filter-select">
-        <option value="ALL">すべての資格（全13資格）</option>
+        <option value="ALL">すべての資格（全18資格）</option>
         <option value="VENDOR:aws">AWS（SAA / CLF / AIF）</option>
         <option value="VENDOR:azure">Azure（AZ-900 / 104 / 305）</option>
         <option value="VENDOR:gc">Google Cloud（CDL / ACE / PCA）</option>
         <option value="VENDOR:fp">FP技能検定（3級 / 2級）</option>
-        <option value="VENDOR:ipa">IPA情報処理（IP / FE）</option>
+        <option value="VENDOR:comptia">CompTIA（Tech+ / A+ / Network+ / Project+）</option>
+        <option value="VENDOR:ipa">IPA情報処理（IP / SG / FE）</option>
       </select>
       <button type="button" class="btn btn-primary" id="btn-copy-ai-retro">🤖 累積ログをAIコーチに貼り付けて振り返り</button>
       <span id="copy-retro-status" style="font-size:0.8rem; font-weight:700; color:#15803d;"></span>
@@ -256,7 +257,7 @@
   <!-- Per-Exam Mastery Board -->
   <section class="card">
     <h2>
-      <span>🎫 全13資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
+      <span>🎫 全18資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
       <span style="font-size:0.76rem; font-weight:600; color:var(--muted);">ハブ「きっぷうりば」と完全連動</span>
     </h2>
     <div class="exam-board" id="exam-board"></div>
@@ -282,6 +283,11 @@ const EXAMS_CATALOG = [
   { code: "FP-Grade2", vendor: "fp", label: "FP技能検定 2級", total: 60, key: "tf_fp_mastery_v1_FP-Grade2", url: "./exams/fp/grade2/practice-exam.html" },
   { code: "IPA-IP", vendor: "ipa", label: "ITパスポート (IP)", total: 100, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
   { code: "IPA-FE", vendor: "ipa", label: "基本情報技術者 (FE)", total: 80, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
+  { code: "COMPTIA-TECH", vendor: "comptia", label: "CompTIA Tech+ (FC0-U71)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-TECH", url: "./exams/comptia/tech-plus/practice-exam.html" },
+  { code: "COMPTIA-APLUS", vendor: "comptia", label: "CompTIA A+ (Core 1+2)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-APLUS", url: "./exams/comptia/a-plus/practice-exam.html" },
+  { code: "COMPTIA-NET", vendor: "comptia", label: "CompTIA Network+ (N10-009)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-NET", url: "./exams/comptia/network-plus/practice-exam.html" },
+  { code: "COMPTIA-PROJ", vendor: "comptia", label: "CompTIA Project+ (PK0-005)", total: 15, key: "tf_cbt_mastery_v1_COMPTIA-PROJ", url: "./exams/comptia/project-plus/practice-exam.html" },
+  { code: "IPA-SG", vendor: "ipa", label: "情報セキュリティ (SG)", total: 15, key: "tf_cbt_mastery_v1_IPA-SG", url: "./exams/ipa/sg/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));

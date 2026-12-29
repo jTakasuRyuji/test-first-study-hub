@@ -5,10 +5,16 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **『テストファースト学習法』公式コンパニオン・全13資格CBTハブ（GitHub Pages）**  
+> **『テストファースト学習法』公式コンパニオン・全18資格CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全13資格・842問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全18資格・917問** の統合学習ガイド＆本番CBTスプリントハブです。
+
+---
+
+## 🗺 資格学習 路線図（東京駅＝無資格スタート → 全 6 路線 18 資格）
+
+![資格学習 路線図](./docs/images/route-map.jpg)
 
 ---
 
@@ -43,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全13資格・合計842問）
+## 収録資格一覧（全18資格・合計917問）
 
 | カテゴリ | 資格 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :---: | :--- | :--- |
@@ -60,12 +66,17 @@
 | **FP技能検定** | FP2級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
 | **IPA 情報処理** | ITパスポート（2027新制度対応） | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
 | **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 80問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+| **CompTIA** | Tech+ (FC0-U71) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/tech-plus/) | [README](./exams/comptia/tech-plus/README.md) |
+| **CompTIA** | A+ (Core 1+2 統合) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/a-plus/) | [README](./exams/comptia/a-plus/README.md) |
+| **CompTIA** | Network+ (N10-009) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
+| **CompTIA** | Project+ (PK0-005) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
+| **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
 
 ---
 
 ## 💖 パトロン・スポンサー募集（GitHub Sponsors）
 
-全 13 資格・842 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+全 18 資格・917 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
 
 👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
 
