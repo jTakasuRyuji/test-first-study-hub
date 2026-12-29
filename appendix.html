@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本誌付録（読者向けワークシート・章対比） | 『テストファースト学習法』公式コンパニオン</title>
+<meta name="description" content="著書『テストファースト学習法』本誌付録ページ。付録A（学習版SWOT分析・勝ち筋3行ワークシート）、付録B（不合格時リカバリー計画シート）、本誌各章×ハブ機能対比表をブラウザ記入＆A4印字できます。">
+<style>
+  :root {
+    --navy: #0f2342;
+    --navy-2: #1a3560;
+    --accent: #009944;
+    --primary: #0b5ed7;
+    --bg: #f1f4f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #cbd5e1;
+    --ink: #0f172a;
+    --muted: #475569;
+    accent-color: var(--primary);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #fff;
+    padding: 0.8rem 1.25rem;
+    border-bottom: 3px solid #f59e0b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .back-btn {
+    color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 800;
+    padding: 0.32rem 0.72rem; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px; background: rgba(255,255,255,0.12); white-space: nowrap;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.22); }
+  .topbar h1 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+
+  .wrap { max-width: 980px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.2rem 1.35rem; margin-bottom: 1.15rem;
+  }
+  .card h2 {
+    margin: 0 0 0.55rem; font-size: 1.06rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .kicker {
+    display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 0.14rem 0.55rem;
+    border-radius: 999px; background: #e0f2fe; color: #075985; margin-bottom: 0.35rem;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.45rem 0.88rem; border-radius: 6px; font-size: 0.82rem; font-weight: 800;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(0.96); }
+  .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .btn-print { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.75rem; }
+  .field { margin-bottom: 0.65rem; }
+  .field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 0.22rem; }
+  .field input, .field textarea {
+    width: 100%; padding: 0.48rem 0.65rem; border: 1px solid var(--border); border-radius: 6px;
+    font-family: inherit; font-size: 0.86rem; background: var(--surface-2); color: var(--ink);
+  }
+  .field textarea { min-height: 74px; resize: vertical; }
+
+  table.map-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table.map-table th, table.map-table td {
+    border: 1px solid var(--border); padding: 0.52rem 0.65rem; text-align: left; vertical-align: top;
+  }
+  table.map-table th { background: #f1f5f9; font-weight: 800; white-space: nowrap; }
+
+  .winning-box {
+    background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid #16a34a;
+    border-radius: 6px; padding: 0.85rem 1rem; margin-top: 0.6rem;
+  }
+  .action-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+  .copy-msg { font-size: 0.8rem; font-weight: 700; color: #15803d; }
+
+  @media print {
+    body { background: #fff; font-size: 10pt; color: #000; }
+    .no-print { display: none !important; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; border-color: #94a3b8; padding: 0.8rem 1rem; }
+    .field input, .field textarea { border: none; border-bottom: 1px solid #cbd5e1; background: #fff; padding: 0.18rem 0; }
+    @page { size: A4 portrait; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-left">
+    <a class="back-btn" href="./index.html">🏠 きっぷうりば（ハブ）へ戻る</a>
+    <h1>📘 本誌付録：読者向けワークシート＆章対比</h1>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+    <a class="back-btn" href="./stats.html">📊 スタッツ／スプリントログ印字</a>
+    <button type="button" class="btn btn-print" id="btn-print">🖨 この付録シートを印字 / PDF保存</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" style="border-top:4px solid var(--navy);">
+    <span class="kicker">『テストファースト学習法』本誌付録コンパニオン</span>
+    <h2>本誌メソッド × Test-First Study Hub 対比リファレンス</h2>
+    <p style="margin:0 0 0.8rem; font-size:0.86rem; color:var(--muted);">
+      書籍でお伝えしている各ステップは、このハブの画面機能と 1 対 1 で対応しています。入力したワークシートの内容はお使いのブラウザに自動保存され、そのまま A4 印字できます。
+    </p>
+    <div style="overflow-x:auto;">
+      <table class="map-table">
+        <thead>
+          <tr>
+            <th>本誌の章・付録</th>
+            <th>メソッドの要点</th>
+            <th>ハブでの実践場所</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第1章・付録A</strong></td>
+            <td>学習版 SWOT 分析と「勝ち筋 3 行」でやらないこと（ムダ）を決める</td>
+            <td>下の「付録 A ワークシート」で記入・印字／AI コーチ相談</td>
+          </tr>
+          <tr>
+            <td><strong>第2章（2.3）</strong></td>
+            <td>定量的な「良品条件」3 ゾーン判定（合格ライン +20% で即本番デプロイ）</td>
+            <td>全 18 試験のスコアレポート画面で自動判定</td>
+          </tr>
+          <tr>
+            <td><strong>第3章</strong></td>
+            <td>参考書フルスキャンをやめ、「まず 10 問・初期診断」＋時間制限スプリント</td>
+            <td><a href="./index.html">きっぷうりば</a>から任意の資格を選択 → スプリントモード</td>
+          </tr>
+          <tr>
+            <td><strong>第4章</strong></td>
+            <td>6 象限マトリクス（<code>↑/→/↓</code> × <code>○/×</code>）で <code>↑○</code> を除外し、<code>🚨 ↑×</code> を最優先攻略</td>
+            <td>全 18 試験の自信度ボタン → <code>↑○</code> 除外リベンジスプリント</td>
+          </tr>
+          <tr>
+            <td><strong>AI コーチング</strong></td>
+            <td>Human-in-the-Loop で弱点問題だけを AI へ渡して「なぜなぜ分析」</td>
+            <td>結果画面の「🤖 これを AI に貼り付けて弱点分析」ボタン</td>
+          </tr>
+          <tr>
+            <td><strong>付録 B</strong></td>
+            <td>不合格時の冷静なデータ分解と 2〜4 週間以内の再デプロイ計画</td>
+            <td>下の「付録 B ワークシート」＋ <a href="./stats.html">スタッツ／振り返り</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Appendix A -->
+  <section class="card" id="appendix-a">
+    <span class="kicker">本誌付録 A</span>
+    <h2>📋 学習版 SWOT 分析＆「勝ち筋 3 行」ワークシート</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="ap-exam">目指す資格名・目標受験日</label>
+        <input type="text" id="ap-exam" placeholder="例：AWS SAA-C03 / 2027年3月末">
+      </div>
+      <div class="field">
+        <label for="ap-diag">「まず10問・初期診断」の結果（正答率・苦手分野）</label>
+        <input type="text" id="ap-diag" placeholder="例：50% / ネットワーク設計とセキュリティが弱い">
+      </div>
+      <div class="field">
+        <label for="ap-s">S（強み：実務経験・得意領域）</label>
+        <textarea id="ap-s" placeholder="例：インフラ運用経験あり、Linuxと基礎ネットワークは理解している"></textarea>
+      </div>
+      <div class="field">
+        <label for="ap-w">W（弱み：未経験領域・↑×が出やすい論点）</label>
+        <textarea id="ap-w" placeholder="例：サーバーレス・IAMポリシー評価順の細かい違い"></textarea>
+      </div>
+      <div class="field">
+        <label for="ap-o">O（機会：使える時間・AI/ハブ環境）</label>
+        <textarea id="ap-o" placeholder="例：通勤往復30分でスプリント、週末にAI壁打ち"></textarea>
+      </div>
+      <div class="field">
+        <label for="ap-t">T（脅威：繁忙期・挫折要因）</label>
+        <textarea id="ap-t" placeholder="例：月末のリリース繁忙期、分厚い参考書で手が止まる"></textarea>
+      </div>
+    </div>
+
+    <div class="winning-box">
+      <strong style="display:block; font-size:0.9rem; margin-bottom:0.45rem;">🎯 私の「勝ち筋」3 行テンプレート</strong>
+      <div class="field"><label for="ap-win1">1行目（ムダ排除・やらないこと）</label><input type="text" id="ap-win1" placeholder="例：参考書の1ページ目からの通読と、↑○問題の復習はやらない。"></div>
+      <div class="field"><label for="ap-win2">2行目（一点突破・スプリント習慣）</label><input type="text" id="ap-win2" placeholder="例：毎朝10分スプリントを1回回し、↑×だけをAI壁打ちで潰す。"></div>
+      <div class="field" style="margin-bottom:0;"><label for="ap-win3">3行目（良品条件・本番デプロイ基準）</label><input type="text" id="ap-win3" placeholder="例：正答率90%（合格+20%）を2回連続で出したら即日で試験予約する。"></div>
+    </div>
+
+    <div class="action-row no-print">
+      <button type="button" class="btn btn-primary" id="btn-copy-swot-filled">🤖 記入内容入り SWOT プロンプトをコピー</button>
+      <span class="copy-msg" id="msg-swot"></span>
+    </div>
+  </section>
+
+  <!-- Appendix B -->
+  <section class="card" id="appendix-b">
+    <span class="kicker">本誌付録 B</span>
+    <h2>🔁 不合格時リカバリー（再デプロイ）計画シート</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="ap-fail-score">受験資格・スコア / 合格ライン</label>
+        <input type="text" id="ap-fail-score" placeholder="例：AZ-104 / 660点（合格ライン 700点）">
+      </div>
+      <div class="field">
+        <label for="ap-fail-next">再受験の目標日（記憶が熱い 2〜4 週間以内推奨）</label>
+        <input type="text" id="ap-fail-next" placeholder="例：3週間後の土曜日">
+      </div>
+      <div class="field">
+        <label for="ap-fail-cause">失点要因の切り分け（知識不足 / ↑×誤解 / 時間配分）</label>
+        <textarea id="ap-fail-cause" placeholder="例：ストレージ冗長化とNSG評価順で↑×が重なった。残り15分で焦った。"></textarea>
+      </div>
+      <div class="field">
+        <label for="ap-fail-plan">次回までの最小コスト修正アクション（3点以内）</label>
+        <textarea id="ap-fail-plan" placeholder="例：①弱点2分野のみ10分スプリント反復 ②誤答の一次情報を確認 ③本試験モードで時間配分テスト"></textarea>
+      </div>
+    </div>
+    <div class="action-row no-print">
+      <button type="button" class="btn btn-primary" id="btn-copy-rec-filled">🤖 記入内容入り リカバリー分析プロンプトをコピー</button>
+      <span class="copy-msg" id="msg-rec"></span>
+    </div>
+  </section>
+
+  <footer style="text-align:center; font-size:0.78rem; color:var(--muted);">
+    『テストファースト学習法』本誌付録ページ — 入力内容はブラウザ内にのみ保存され、外部へ送信されません。
+  </footer>
+</main>
+
+<script>
+const FIELDS = ["ap-exam","ap-diag","ap-s","ap-w","ap-o","ap-t","ap-win1","ap-win2","ap-win3","ap-fail-score","ap-fail-next","ap-fail-cause","ap-fail-plan"];
+const $ = (id) => document.getElementById(id);
+
+FIELDS.forEach(id => {
+  try { $(id).value = localStorage.getItem("tf_appendix_" + id) || ""; } catch {}
+  $(id).addEventListener("input", (e) => {
+    try { localStorage.setItem("tf_appendix_" + id, e.target.value); } catch {}
+  });
+});
+
+async function copyPrompt(text, msgEl) {
+  try {
+    await navigator.clipboard.writeText(text);
+    msgEl.textContent = "✓ コピーしました！そのまま ChatGPT / Gemini / Claude に貼り付けてください";
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    msgEl.textContent = "✓ コピーしました！";
+  }
+}
+
+$("btn-print").addEventListener("click", () => window.print());
+
+$("btn-copy-swot-filled").addEventListener("click", () => {
+  const prompt = `あなたは著書『テストファースト学習法』の学習コーチです。
+以下の記入済み「学習版SWOT分析＆勝ち筋3行」をレビューし、ムダ・ムラ・ムリをさらに削ぎ落とすフィードバックをお願いします。
+
+- 目指す資格・目標日: ${$("ap-exam").value || "（未記入）"}
+- まず10問・初期診断結果: ${$("ap-diag").value || "（未記入）"}
+- S（強み）: ${$("ap-s").value || "（未記入）"}
+- W（弱み）: ${$("ap-w").value || "（未記入）"}
+- O（機会）: ${$("ap-o").value || "（未記入）"}
+- T（脅威）: ${$("ap-t").value || "（未記入）"}
+
+# 私の勝ち筋 3 行（案）
+1. ${$("ap-win1").value || "（未記入）"}
+2. ${$("ap-win2").value || "（未記入）"}
+3. ${$("ap-win3").value || "（未記入）"}
+
+# 依頼
+1. 「やらないこと（ムダ排除）」が十分に絞れているか厳しくチェックしてください。
+2. 合格ライン+20%（良品ゾーン）へ最短到達するための最初の1週間のスプリント計画を提案してください。`;
+  copyPrompt(prompt, $("msg-swot"));
+});
+
+$("btn-copy-rec-filled").addEventListener("click", () => {
+  const prompt = `あなたは著書『テストファースト学習法』の冷静な分析コーチです。
+以下の受験結果をもとに、感情論を排して最短の再デプロイ（合格）計画をブラッシュアップしてください。
+
+- 資格・スコア / 合格ライン: ${$("ap-fail-score").value || "（未記入）"}
+- 再受験の目標日: ${$("ap-fail-next").value || "（未記入）"}
+- 失点要因の切り分け: ${$("ap-fail-cause").value || "（未記入）"}
+- 考えた修正アクション: ${$("ap-fail-plan").value || "（未記入）"}
+
+# 依頼
+1. 失点要因の優先順位付けと、次回の合格ライン+20%達成に向けたピンポイント補強策を3つに絞ってください。`;
+  copyPrompt(prompt, $("msg-rec"));
+});
+</script>
+</body>
+</html>
