@@ -621,14 +621,28 @@
   .btn-src-qa:hover { filter: brightness(0.92); }
 /* === SME_QA_CSS_END === */
 
-  /* スマホ縦画面：文字を一段大きく（老眼対応）。rem基準を上げ、全テキスト・余白を比例拡大 */
+  /* スマホ縦画面：文字・行間・ボタンを大きく（老眼・片手操作対応）。スクロール増は許容 */
   @media (max-width: 640px) {
     html { font-size: 112.5%; }
-    body { font-size: calc(18px * var(--font-scale, 1)); line-height: 1.75; }
-    .q-stem { font-size: 1.08em; line-height: 1.75; }
-    .opt-label { line-height: 1.7; }
+    body { font-size: calc(18px * var(--font-scale, 1)); line-height: 1.9; }
+    p, li { line-height: 1.9; }
+    .q-stem { font-size: 1.08em; line-height: 1.9; margin-bottom: 1.6rem; }
+    .options-wrap { gap: 0.9rem; }
+    .opt-label { line-height: 1.85; padding: 1.1rem 1.1rem; min-height: 56px; }
+    .opt-label input { width: 1.35rem; height: 1.35rem; }
     input, select, textarea { font-size: 1rem; }
-    .btn { min-height: 44px; }
+    .btn { min-height: 52px; padding: 0.8rem 1.3rem; font-size: 1rem; }
+    .start-actions { gap: 0.9rem; }
+    .start-actions .btn { min-height: 56px; font-size: 1.05rem; }
+    .conf-btn, .preset-btn, .tool-btn, .exam-tab, .timer-btn, .strike-btn {
+      min-height: 44px; padding: 0.55rem 1rem; font-size: 0.95rem;
+    }
+    .conf-bar, .tf-strip { gap: 0.7rem; padding: 0.9rem 1rem; }
+    footer.cbt-bottom { padding: 0.8rem 1rem; gap: 0.8rem; }
+    footer.cbt-bottom .btn { min-height: 56px; }
+    .nav-btn-group { gap: 0.8rem; }
+    .mode-card { padding: 1.1rem 1.15rem; line-height: 1.85; }
+    .study-fb { line-height: 1.9; padding: 1.15rem; }
   }
 </style>
 <!-- Google tag (gtag.js) -->
