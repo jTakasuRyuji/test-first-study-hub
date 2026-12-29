@@ -99,6 +99,16 @@
     .field input, .field textarea { border: none; border-bottom: 1px solid #cbd5e1; background: #fff; padding: 0.18rem 0; }
     @page { size: A4 portrait; margin: 12mm; }
   }
+
+  /* スマホ縦画面：文字を一段大きく（老眼対応）。rem基準を上げ、全テキスト・余白を比例拡大 */
+  @media (max-width: 640px) {
+    html { font-size: 112.5%; }
+    body { font-size: calc(18px * var(--font-scale, 1)); line-height: 1.75; }
+    .q-stem { font-size: 1.08em; line-height: 1.75; }
+    .opt-label { line-height: 1.7; }
+    input, select, textarea { font-size: 1rem; }
+    .btn { min-height: 44px; }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4P9DYDJYS"></script>
