@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>スタッツ／振り返り・スプリントログ印字 | Test-First Study Hub</title>
-<meta name="description" content="全13資格・771問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
+<meta name="description" content="全13資格・842問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
 <style>
   :root {
     --navy: #0f2342;
@@ -269,9 +269,9 @@
 
 <script>
 const EXAMS_CATALOG = [
-  { code: "SAA-C03", vendor: "aws", label: "AWS SAA-C03", total: 55, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
+  { code: "SAA-C03", vendor: "aws", label: "AWS SAA-C03", total: 65, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
   { code: "CLF-C02", vendor: "aws", label: "AWS CLF-C02", total: 68, key: "tf_cbt_mastery_v1_CLF-C02", url: "./exams/aws/clf-c02/practice-exam.html" },
-  { code: "AIF-C01", vendor: "aws", label: "AWS AIF-C01", total: 54, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
+  { code: "AIF-C01", vendor: "aws", label: "AWS AIF-C01", total: 65, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
   { code: "AZ-900", vendor: "azure", label: "Azure AZ-900", total: 64, key: "tf_cbt_mastery_v1_AZ-900", url: "./exams/azure/az-900/practice-exam.html" },
   { code: "AZ-104", vendor: "azure", label: "Azure AZ-104", total: 54, key: "tf_cbt_mastery_v1_AZ-104", url: "./exams/azure/az-104/practice-exam.html" },
   { code: "AZ-305", vendor: "azure", label: "Azure AZ-305", total: 54, key: "tf_cbt_mastery_v1_AZ-305", url: "./exams/azure/az-305/practice-exam.html" },
@@ -280,8 +280,8 @@ const EXAMS_CATALOG = [
   { code: "PCA", vendor: "gc", label: "Google Cloud PCA", total: 54, key: "tf_cbt_mastery_v1_PCA", url: "./exams/google-cloud/pca/practice-exam.html" },
   { code: "FP-Grade3", vendor: "fp", label: "FP技能検定 3級", total: 60, key: "tf_fp_mastery_v1_FP-Grade3", url: "./exams/fp/grade3/practice-exam.html" },
   { code: "FP-Grade2", vendor: "fp", label: "FP技能検定 2級", total: 60, key: "tf_fp_mastery_v1_FP-Grade2", url: "./exams/fp/grade2/practice-exam.html" },
-  { code: "IPA-IP", vendor: "ipa", label: "ITパスポート (IP)", total: 65, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
-  { code: "IPA-FE", vendor: "ipa", label: "基本情報技術者 (FE)", total: 65, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
+  { code: "IPA-IP", vendor: "ipa", label: "ITパスポート (IP)", total: 100, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
+  { code: "IPA-FE", vendor: "ipa", label: "基本情報技術者 (FE)", total: 80, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
 ];
 
 const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));

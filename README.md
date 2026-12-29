@@ -8,7 +8,7 @@
 > **『テストファースト学習法』公式コンパニオン・全13資格CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全13資格・771問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全13資格・842問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -43,13 +43,13 @@
 
 ---
 
-## 収録資格一覧（全13資格・合計771問）
+## 収録資格一覧（全13資格・合計842問）
 
 | カテゴリ | 資格 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :---: | :--- | :--- |
-| **AWS** | SAA-C03 | 55問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/saa-c03/) | [README](./exams/aws/saa-c03/README.md) |
+| **AWS** | SAA-C03 | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/saa-c03/) | [README](./exams/aws/saa-c03/README.md) |
 | **AWS** | CLF-C02 | 68問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/clf-c02/) | [README](./exams/aws/clf-c02/README.md) |
-| **AWS** | AIF-C01 | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
+| **AWS** | AIF-C01 | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
 | **Azure** | AZ-900 | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-900/) | [README](./exams/azure/az-900/README.md) |
 | **Azure** | AZ-104 | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-104/) | [README](./exams/azure/az-104/README.md) |
 | **Azure** | AZ-305 | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
@@ -58,14 +58,14 @@
 | **Google Cloud** | PCA | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
 | **FP技能検定** | FP3級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade3/) | [README](./exams/fp/grade3/README.md) |
 | **FP技能検定** | FP2級（画面電卓付） | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
-| **IPA 情報処理** | ITパスポート（2027新制度対応） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
-| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+| **IPA 情報処理** | ITパスポート（2027新制度対応） | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
+| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 80問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
 
 ---
 
 ## 💖 パトロン・スポンサー募集（GitHub Sponsors）
 
-全 13 資格・771 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
+全 13 資格・842 問の無料公開と、最新シラバス追従・法改正対応・新規資格 CBT 追加を継続していくため、**GitHub Sponsors** にて応援いただけるパトロン様を募集しています。
 
 👉 **[GitHub Sponsors で応援する](https://github.com/sponsors/jTakasuRyuji)**
 
