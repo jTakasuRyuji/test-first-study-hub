@@ -655,6 +655,7 @@
     <div class="tf-loop-bar">
       <button type="button" class="btn btn-primary" id="btn-copy-ai-prompt">🤖 これをAIに貼り付けて弱点分析（プロンプトをコピー）</button>
       <button type="button" class="btn" id="btn-revenge-now">🔁 ↑○除外・リベンジスプリント開始</button>
+      <a class="btn" href="../../../stats.html" style="text-decoration:none;">📊 スタッツ／振り返り・印字 ↗</a>
       <span id="copy-ai-status" style="font-size:0.82rem; font-weight:700; color:var(--success);"></span>
     </div>
 
@@ -1321,6 +1322,32 @@ ${qDetails}
 4. **壁打ちスタート**：最も優先度の高い弱点について、オリジナルの類題を1問だけ出題して私の回答を待ってください（答えは先に書かないでください）。`;
 }
 
+// === TF_SPRINT_LOG_START ===
+function saveSprintLogCookieAndStorage(entry) {
+  try {
+    const fullKey = "tf_sprint_log_full_v1";
+    const full = JSON.parse(localStorage.getItem(fullKey) || "[]");
+    full.unshift(entry);
+    if (full.length > 100) full.length = 100;
+    localStorage.setItem(fullKey, JSON.stringify(full));
+  } catch {}
+  try {
+    const ckName = "tf_sprint_log_v1";
+    let list = [];
+    const m = document.cookie.match(new RegExp("(?:^|; )" + ckName + "=([^;]*)"));
+    if (m) list = JSON.parse(decodeURIComponent(m[1]));
+    const compact = {
+      id: entry.id, at: entry.at, code: entry.code, mode: entry.mode.slice(0, 24),
+      ok: entry.ok, total: entry.total, pct: entry.pct, score: entry.score,
+      pass: entry.pass ? 1 : 0, zone: entry.zone, sec: entry.elapsedSec,
+      q: [entry.quads.high_ok, entry.quads.mid_ok, entry.quads.low_ok, entry.quads.high_ng, entry.quads.mid_ng, entry.quads.low_ng]
+    };
+    list.unshift(compact);
+    while (list.length > 1 && encodeURIComponent(JSON.stringify(list)).length > 3500) list.pop();
+    document.cookie = ckName + "=" + encodeURIComponent(JSON.stringify(list)) + "; path=/; max-age=31536000; SameSite=Lax";
+  } catch {}
+}
+// === TF_SPRINT_LOG_END ===
 function finishExam() {
   if (timerHandle) clearInterval(timerHandle);
   try { $("calc-dialog").hidePopover(); } catch {}
@@ -1373,6 +1400,26 @@ function finishExam() {
     mastery[q.id] = qk;
   });
   saveMastery(mastery);
+  // Save sprint log to Cookie + localStorage
+  saveSprintLogCookieAndStorage({
+    id: Date.now(),
+    at: new Date().toISOString(),
+    code: EXAM.code,
+    title: EXAM.title,
+    mode: state.sprintLabel || (state.mode === "study" ? "学習モード" : "本試験モード"),
+    ok: correct, total, pct,
+    score: Math.round(pct * 10),
+    passingScore: EXAM.passingPercent * 10,
+    pass, zone: zoneCls,
+    elapsedSec, avgSec: Math.max(1, Math.round(elapsedSec / total)),
+    quads: quadCounts,
+    domains: EXAM.domains.map((dn, di) => {
+      const dqs = state.questions.filter(q => q.domain === di);
+      const dc = dqs.filter(q => state.answers[q.id] === q.answer[0]).length;
+      return dqs.length ? { name: dn, ok: dc, total: dqs.length, pct: Math.round((dc / dqs.length) * 100) } : null;
+    }).filter(Boolean)
+  });
+  // End sprint log save
   refreshMasteryStrip();
 
   const mGrid = $("matrix-grid");

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタッツ／振り返り・スプリントログ印字 | Test-First Study Hub</title>
+<meta name="description" content="全13資格・771問の試験結果（Cookie＋ローカル保存）とスプリントログを一覧・振り返り・A4印字（PDF保存）できる学習ダッシュボード。">
+<style>
+  :root {
+    --navy: #0f2342;
+    --navy-2: #17335e;
+    --accent: #009944;
+    --primary: #0b5ed7;
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #cbd5e1;
+    --ink: #0f172a;
+    --muted: #475569;
+    --good-bg: #dcfce7;
+    --good-ink: #166534;
+    --border-bg: #fef9c3;
+    --border-ink: #854d0e;
+    --rebuild-bg: #fee2e2;
+    --rebuild-ink: #991b1b;
+    accent-color: var(--primary);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #fff;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 4px solid #f59e0b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .back-btn {
+    color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 800;
+    padding: 0.35rem 0.75rem; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px; background: rgba(255,255,255,0.12); white-space: nowrap;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.22); }
+  .topbar h1 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+  .cookie-pill {
+    font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.2); border: 1px solid #34d399; color: #d1fae5;
+  }
+
+  .wrap { max-width: 1120px; margin: 1.25rem auto 3rem; padding: 0 1rem; }
+
+  /* Action toolbar */
+  .action-bar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.85rem 1rem; margin-bottom: 1rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+  }
+  .action-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.48rem 0.9rem; border-radius: 6px; font-size: 0.84rem; font-weight: 800;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(0.96); }
+  .btn-print { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-danger { background: #fff; border-color: #fca5a5; color: #b91c1c; }
+  select.filter-select {
+    padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border);
+    font-size: 0.84rem; font-weight: 700; background: var(--surface-2); color: var(--ink);
+  }
+
+  /* Printable Report Header */
+  .print-header-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy);
+    border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+  }
+  .print-meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem; margin-top: 0.65rem;
+  }
+  .meta-field label { display: block; font-size: 0.74rem; font-weight: 800; color: var(--muted); margin-bottom: 0.2rem; }
+  .meta-field input, .meta-field textarea {
+    width: 100%; padding: 0.42rem 0.6rem; border: 1px solid var(--border); border-radius: 5px;
+    font-family: inherit; font-size: 0.86rem; background: var(--surface-2); color: var(--ink);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 0.95rem;
+  }
+  .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: block; }
+  .kpi-val { font-size: 1.45rem; font-weight: 900; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+
+  /* Card Sections */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.05rem 1.2rem; margin-bottom: 1rem;
+  }
+  .card h2 { margin: 0 0 0.7rem; font-size: 1.02rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* Exam Mastery Board */
+  .exam-board {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.65rem;
+  }
+  .exam-tile {
+    border: 1px solid var(--border); border-radius: 7px; padding: 0.65rem 0.8rem; background: var(--surface-2);
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .exam-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .exam-code { font-weight: 900; font-size: 0.88rem; }
+  .bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+  /* Sprint Log Table */
+  .table-wrap { overflow-x: auto; }
+  table.log-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem;
+  }
+  table.log-table th, table.log-table td {
+    border: 1px solid var(--border); padding: 0.5rem 0.55rem; text-align: left; vertical-align: top;
+  }
+  table.log-table th { background: #f1f5f9; font-weight: 800; white-space: nowrap; }
+  .zone-pill {
+    display: inline-block; padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+  }
+  .zone-good { background: var(--good-bg); color: var(--good-ink); }
+  .zone-border { background: var(--border-bg); color: var(--border-ink); }
+  .zone-rebuild { background: var(--rebuild-bg); color: var(--rebuild-ink); }
+  .quad-mini { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; white-space: nowrap; }
+  .quad-danger { color: #b91c1c; font-weight: 900; }
+  .memo-input {
+    width: 100%; min-width: 140px; border: 1px solid transparent; background: transparent;
+    font-family: inherit; font-size: 0.78rem; padding: 0.2rem 0.3rem; border-radius: 4px; color: var(--ink);
+  }
+  .memo-input:hover, .memo-input:focus { border-color: var(--border); background: #fff; outline: none; }
+
+  .empty-state {
+    text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.9rem;
+    border: 1px dashed var(--border); border-radius: 8px; background: var(--surface-2);
+  }
+
+  /* Print Stylesheet (A4 Clean Sprint Log Sheet) */
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; color: #000; }
+    .no-print { display: none !important; }
+    .print-only { display: block !important; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .card, .print-header-card, .kpi-card, .exam-tile {
+      box-shadow: none; break-inside: avoid; border-color: #94a3b8;
+    }
+    .print-header-card { border-top: 3px solid #000; padding: 0.6rem 0.8rem; margin-bottom: 0.6rem; }
+    .meta-field input, .meta-field textarea, .memo-input {
+      border: none; border-bottom: 1px solid #cbd5e1; background: #fff; padding: 0.15rem 0;
+    }
+    .kpi-grid { grid-template-columns: repeat(6, 1fr); gap: 0.4rem; margin-bottom: 0.6rem; }
+    .kpi-card { padding: 0.45rem 0.55rem; }
+    .kpi-val { font-size: 1.15rem; }
+    table.log-table { font-size: 8.8pt; }
+    table.log-table th, table.log-table td { padding: 0.32rem 0.4rem; }
+    a { color: #000; text-decoration: none; }
+    @page { size: A4 landscape; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-left">
+    <a class="back-btn" href="./index.html">🏠 きっぷうりば（ハブ）へ戻る</a>
+    <h1>📊 スタッツ／振り返り・スプリントログ</h1>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+    <span class="cookie-pill" id="cookie-status-pill">🍪 Cookie確認中...</span>
+    <button type="button" class="btn btn-print" id="btn-print-top">🖨 スプリントログを印字 / PDF保存</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Print Header & Reflection Metadata -->
+  <section class="print-header-card">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
+      <div>
+        <strong style="font-size:1.08rem;">『テストファースト学習法』スプリントログ＆振り返りシート</strong>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:0.5rem;">Test-First Study Hub（全13資格・Cookie＋ローカル自動記録）</span>
+      </div>
+      <span style="font-size:0.78rem; color:var(--muted);" id="print-timestamp"></span>
+    </div>
+    <div class="print-meta-grid">
+      <div class="meta-field">
+        <label for="meta-learner">受験者名 / メモ見出し（印字に反映）</label>
+        <input type="text" id="meta-learner" placeholder="例：高須 龍治 / 2027年春 合格目標">
+      </div>
+      <div class="meta-field">
+        <label for="meta-target-date">目標受験日・ターゲット資格</label>
+        <input type="text" id="meta-target-date" placeholder="例：2027/02/15 AZ-104 合格ライン+20%">
+      </div>
+      <div class="meta-field">
+        <label for="meta-reflection">今回の振り返り・次スプリントの勝ち筋</label>
+        <input type="text" id="meta-reflection" placeholder="例：↑×のNSG評価順とストレージ冗長化を重点補強する">
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Toolbar -->
+  <section class="action-bar no-print">
+    <div class="action-group">
+      <label for="filter-exam" style="font-size:0.82rem; font-weight:800; color:var(--muted);">絞り込み:</label>
+      <select id="filter-exam" class="filter-select">
+        <option value="ALL">すべての資格（全13資格）</option>
+        <option value="VENDOR:aws">AWS（SAA / CLF / AIF）</option>
+        <option value="VENDOR:azure">Azure（AZ-900 / 104 / 305）</option>
+        <option value="VENDOR:gc">Google Cloud（CDL / ACE / PCA）</option>
+        <option value="VENDOR:fp">FP技能検定（3級 / 2級）</option>
+        <option value="VENDOR:ipa">IPA情報処理（IP / FE）</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="btn-copy-ai-retro">🤖 累積ログをAIコーチに貼り付けて振り返り</button>
+      <span id="copy-retro-status" style="font-size:0.8rem; font-weight:700; color:#15803d;"></span>
+    </div>
+    <div class="action-group">
+      <button type="button" class="btn btn-print" id="btn-print-main">🖨 印字 / PDF保存</button>
+      <button type="button" class="btn" id="btn-export-json">💾 JSON保存</button>
+      <button type="button" class="btn btn-danger" id="btn-clear-logs">🗑 スプリントログ削除</button>
+    </div>
+  </section>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid" id="kpi-grid"></section>
+
+  <!-- Sprint Log Table (Primary Printable Log) -->
+  <section class="card">
+    <h2>
+      <span>🧾 スプリントログ一覧（Cookie＋ローカル保存）</span>
+      <span style="font-size:0.78rem; font-weight:600; color:var(--muted);" id="log-count-label"></span>
+    </h2>
+    <div id="sprint-log-container"></div>
+  </section>
+
+  <!-- Per-Exam Mastery Board -->
+  <section class="card">
+    <h2>
+      <span>🎫 全13資格 習熟度ボード（↑○ 除外進捗・🚨 ↑× 残件）</span>
+      <span style="font-size:0.76rem; font-weight:600; color:var(--muted);">ハブ「きっぷうりば」と完全連動</span>
+    </h2>
+    <div class="exam-board" id="exam-board"></div>
+  </section>
+
+  <footer style="text-align:center; font-size:0.78rem; color:var(--muted); margin-top:1rem;">
+    Test-First Study Hub — 試験結果はブラウザの Cookie（<code>tf_sprint_log_v1</code>・最大3.5KB自動圧縮）と <code>localStorage</code>（完全履歴）に保存され、外部サーバーへは送信されません。
+  </footer>
+</main>
+
+<script>
+const EXAMS_CATALOG = [
+  { code: "SAA-C03", vendor: "aws", label: "AWS SAA-C03", total: 55, key: "tf_cbt_mastery_v1_SAA-C03", url: "./exams/aws/saa-c03/practice-exam.html" },
+  { code: "CLF-C02", vendor: "aws", label: "AWS CLF-C02", total: 68, key: "tf_cbt_mastery_v1_CLF-C02", url: "./exams/aws/clf-c02/practice-exam.html" },
+  { code: "AIF-C01", vendor: "aws", label: "AWS AIF-C01", total: 54, key: "tf_cbt_mastery_v1_AIF-C01", url: "./exams/aws/aif-c01/practice-exam.html" },
+  { code: "AZ-900", vendor: "azure", label: "Azure AZ-900", total: 64, key: "tf_cbt_mastery_v1_AZ-900", url: "./exams/azure/az-900/practice-exam.html" },
+  { code: "AZ-104", vendor: "azure", label: "Azure AZ-104", total: 54, key: "tf_cbt_mastery_v1_AZ-104", url: "./exams/azure/az-104/practice-exam.html" },
+  { code: "AZ-305", vendor: "azure", label: "Azure AZ-305", total: 54, key: "tf_cbt_mastery_v1_AZ-305", url: "./exams/azure/az-305/practice-exam.html" },
+  { code: "CDL", vendor: "gc", label: "Google Cloud CDL", total: 64, key: "tf_cbt_mastery_v1_CDL", url: "./exams/google-cloud/cdl/practice-exam.html" },
+  { code: "ACE", vendor: "gc", label: "Google Cloud ACE", total: 54, key: "tf_cbt_mastery_v1_ACE", url: "./exams/google-cloud/ace/practice-exam.html" },
+  { code: "PCA", vendor: "gc", label: "Google Cloud PCA", total: 54, key: "tf_cbt_mastery_v1_PCA", url: "./exams/google-cloud/pca/practice-exam.html" },
+  { code: "FP-Grade3", vendor: "fp", label: "FP技能検定 3級", total: 60, key: "tf_fp_mastery_v1_FP-Grade3", url: "./exams/fp/grade3/practice-exam.html" },
+  { code: "FP-Grade2", vendor: "fp", label: "FP技能検定 2級", total: 60, key: "tf_fp_mastery_v1_FP-Grade2", url: "./exams/fp/grade2/practice-exam.html" },
+  { code: "IPA-IP", vendor: "ipa", label: "ITパスポート (IP)", total: 65, key: "tf_cbt_mastery_v1_IPA-IP", url: "./exams/ipa/ip/practice-exam.html" },
+  { code: "IPA-FE", vendor: "ipa", label: "基本情報技術者 (FE)", total: 65, key: "tf_cbt_mastery_v1_IPA-FE", url: "./exams/ipa/fe/practice-exam.html" },
+];
+
+const VENDOR_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.vendor]));
+const LABEL_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.label]));
+const URL_MAP = Object.fromEntries(EXAMS_CATALOG.map(e => [e.code, e.url]));
+
+const $ = (id) => document.getElementById(id);
+
+function readCookieLogs() {
+  try {
+    const m = document.cookie.match(/(?:^|; )tf_sprint_log_v1=([^;]*)/);
+    if (!m) return { logs: [], bytes: 0 };
+    const raw = m[1];
+    const arr = JSON.parse(decodeURIComponent(raw));
+    const logs = arr.map(c => ({
+      id: c.id,
+      at: c.at,
+      code: c.code,
+      title: LABEL_MAP[c.code] || c.code,
+      mode: c.mode || "スプリント",
+      ok: c.ok,
+      total: c.total,
+      pct: c.pct,
+      score: c.score,
+      pass: Boolean(c.pass),
+      zone: c.zone || "border",
+      elapsedSec: c.sec || 0,
+      avgSec: c.total ? Math.max(1, Math.round((c.sec || 0) / c.total)) : 0,
+      quads: Array.isArray(c.q)
+        ? { high_ok: c.q[0]||0, mid_ok: c.q[1]||0, low_ok: c.q[2]||0, high_ng: c.q[3]||0, mid_ng: c.q[4]||0, low_ng: c.q[5]||0 }
+        : { high_ok:0, mid_ok:0, low_ok:0, high_ng:0, mid_ng:0, low_ng:0 },
+      source: "cookie"
+    }));
+    return { logs, bytes: raw.length };
+  } catch {
+    return { logs: [], bytes: 0 };
+  }
+}
+
+function readFullLogs() {
+  try {
+    return JSON.parse(localStorage.getItem("tf_sprint_log_full_v1") || "[]");
+  } catch { return []; }
+}
+
+function loadMemos() {
+  try { return JSON.parse(localStorage.getItem("tf_sprint_memos_v1") || "{}"); } catch { return {}; }
+}
+function saveMemo(id, text) {
+  try {
+    const m = loadMemos();
+    m[id] = text;
+    localStorage.setItem("tf_sprint_memos_v1", JSON.stringify(m));
+  } catch {}
+}
+
+function loadMergedLogs() {
+  const ck = readCookieLogs();
+  const full = readFullLogs();
+  const byId = new Map();
+  ck.logs.forEach(item => byId.set(String(item.id), item));
+  full.forEach(item => byId.set(String(item.id), { ...item, source: byId.has(String(item.id)) ? "cookie+local" : "local" }));
+  const merged = Array.from(byId.values()).sort((a, b) => new Date(b.at) - new Date(a.at));
+  return { merged, cookieCount: ck.logs.length, cookieBytes: ck.bytes };
+}
+
+function fmtDate(iso) {
+  try {
+    const d = new Date(iso);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch { return iso; }
+}
+function fmtDur(sec) {
+  const m = Math.floor((sec || 0) / 60);
+  const s = (sec || 0) % 60;
+  return `${m}分${String(s).padStart(2, "0")}秒`;
+}
+function zoneBadge(z) {
+  if (z === "good") return `<span class="zone-pill zone-good">🟢 良品 (+20%〜)</span>`;
+  if (z === "rebuild") return `<span class="zone-pill zone-rebuild">🔴 要リビルド</span>`;
+  return `<span class="zone-pill zone-border">🟡 ボーダー</span>`;
+}
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// Populate individual exam options in filter
+const filterSel = $("filter-exam");
+EXAMS_CATALOG.forEach(ex => {
+  const opt = document.createElement("option");
+  opt.value = ex.code;
+  opt.textContent = `　└ ${ex.label}`;
+  filterSel.appendChild(opt);
+});
+
+// Persist report header fields (learner / target / reflection) in localStorage
+["meta-learner", "meta-target-date", "meta-reflection"].forEach(id => {
+  try { $(id).value = localStorage.getItem("tf_stats_" + id) || ""; } catch {}
+  $(id).addEventListener("input", (e) => {
+    try { localStorage.setItem("tf_stats_" + id, e.target.value); } catch {}
+  });
+});
+
+function filterLogs(logs, val) {
+  if (val === "ALL") return logs;
+  if (val.startsWith("VENDOR:")) {
+    const v = val.slice(7);
+    return logs.filter(l => VENDOR_MAP[l.code] === v);
+  }
+  return logs.filter(l => l.code === val);
+}
+
+function renderAll() {
+  const now = new Date();
+  $("print-timestamp").textContent = `出力日時: ${fmtDate(now.toISOString())}`;
+
+  const { merged, cookieCount, cookieBytes } = loadMergedLogs();
+  const kb = (cookieBytes / 1024).toFixed(2);
+  $("cookie-status-pill").textContent = cookieCount > 0
+    ? `🍪 Cookie保存済: ${cookieCount}件 (${kb} KB) ／ 累計 ${merged.length}件`
+    : `🍪 Cookie未記録（試験を1回完了すると自動保存）`;
+
+  const fVal = filterSel.value;
+  const shown = filterLogs(merged, fVal);
+
+  // Mastery totals across catalog
+  let totalMastered = 0, totalDanger = 0, totalCatalogQs = 0;
+  const boardHtml = EXAMS_CATALOG.map(ex => {
+    let m = {};
+    try { m = JSON.parse(localStorage.getItem(ex.key) || "{}"); } catch {}
+    const vals = Object.values(m);
+    const okH = vals.filter(v => v === "high_ok").length;
+    const ngH = vals.filter(v => v === "high_ng").length;
+    totalMastered += okH;
+    totalDanger += ngH;
+    totalCatalogQs += ex.total;
+    const pct = Math.round((okH / ex.total) * 100);
+    const latest = merged.find(l => l.code === ex.code);
+    const latestTxt = latest ? `最新: ${latest.pct}% (${fmtDate(latest.at).slice(5,10)})` : "未受験";
+    return `
+      <div class="exam-tile">
+        <div class="exam-tile-top">
+          <span class="exam-code">${esc(ex.label)}</span>
+          <a class="no-print" href="${ex.url}" style="font-size:0.74rem; font-weight:800; color:var(--primary); text-decoration:none;">▶ 受験</a>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted);">
+          <span>↑○除外: <strong>${okH}/${ex.total}</strong> (${pct}%)</span>
+          <span style="${ngH ? 'color:#b91c1c;font-weight:800;' : ''}">🚨 ↑× ${ngH}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:0.74rem; color:var(--muted); display:flex; justify-content:space-between;">
+          <span>${latestTxt}</span>
+          <span>${latest ? zoneBadge(latest.zone) : ""}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  $("exam-board").innerHTML = boardHtml;
+
+  // KPI cards
+  const runs = shown.length;
+  const totalSolved = shown.reduce((s, l) => s + (l.total || 0), 0);
+  const avgPct = runs ? Math.round(shown.reduce((s, l) => s + (l.pct || 0), 0) / runs) : 0;
+  const goodRuns = shown.filter(l => l.zone === "good").length;
+  $("kpi-grid").innerHTML = `
+    <div class="kpi-card"><span class="kpi-label">スプリント回数</span><div class="kpi-val">${runs} 回</div><div class="kpi-sub">Cookie保存: ${cookieCount} 件</div></div>
+    <div class="kpi-card"><span class="kpi-label">累計解答問数</span><div class="kpi-val">${totalSolved} 問</div><div class="kpi-sub">表示中フィルタ合算</div></div>
+    <div class="kpi-card"><span class="kpi-label">平均正答率</span><div class="kpi-val">${runs ? avgPct + "%" : "—"}</div><div class="kpi-sub">良品目標: 合格+20%</div></div>
+    <div class="kpi-card"><span class="kpi-label">🟢 良品ゾーン達成</span><div class="kpi-val" style="color:var(--good-ink);">${goodRuns} 回</div><div class="kpi-sub">即受験（デプロイ）水準</div></div>
+    <div class="kpi-card"><span class="kpi-label">累計 ↑○ 除外済</span><div class="kpi-val" style="color:var(--primary);">${totalMastered} 問</div><div class="kpi-sub">全${totalCatalogQs}問中 (${Math.round(totalMastered/totalCatalogQs*100)}%)</div></div>
+    <div class="kpi-card"><span class="kpi-label">🚨 要対策 ↑×</span><div class="kpi-val" style="color:#b91c1c;">${totalDanger} 問</div><div class="kpi-sub">自信あり×誤答（最優先）</div></div>
+  `;
+
+  $("log-count-label").textContent = `${shown.length} 件表示中`;
+
+  const container = $("sprint-log-container");
+  if (!shown.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p style="margin:0 0 0.65rem;"><strong>まだスプリントログが記録されていません。</strong></p>
+        <p style="margin:0 0 0.9rem;">いずれかの試験で「試験を終了して採点」を実行すると、結果が自動的に <strong>Cookie</strong> とブラウザへ保存され、ここに一覧表示・印字できるようになります。</p>
+        <a class="btn btn-primary no-print" href="./index.html">🎫 きっぷうりばで「まず10問」を始める</a>
+      </div>
+    `;
+    return;
+  }
+
+  const memos = loadMemos();
+  const rows = shown.map(l => {
+    const q = l.quads || {};
+    const url = URL_MAP[l.code] || "./index.html";
+    return `
+      <tr>
+        <td style="white-space:nowrap;">${fmtDate(l.at)}</td>
+        <td style="white-space:nowrap;"><strong><a href="${url}">${esc(LABEL_MAP[l.code] || l.code)}</a></strong></td>
+        <td>${esc(l.mode)}</td>
+        <td style="white-space:nowrap;"><strong>${l.ok}/${l.total}問 (${l.pct}%)</strong><div style="font-size:0.72rem;color:var(--muted);">換算 ${l.score}</div></td>
+        <td>${zoneBadge(l.zone)}</td>
+        <td style="white-space:nowrap;">${fmtDur(l.elapsedSec)}<div style="font-size:0.72rem;color:var(--muted);">${l.avgSec}秒/問</div></td>
+        <td class="quad-mini">
+          ↑○:${q.high_ok||0} →○:${q.mid_ok||0} ↓○:${q.low_ok||0}<br>
+          <span class="${(q.high_ng||0) > 0 ? 'quad-danger' : ''}">↑×:${q.high_ng||0}</span> →×:${q.mid_ng||0} ↓×:${q.low_ng||0}
+        </td>
+        <td><input type="text" class="memo-input" data-memo-id="${esc(l.id)}" value="${esc(memos[l.id] || "")}" placeholder="振り返りメモを記入（印字可）"></td>
+      </tr>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>日時</th>
+            <th>資格</th>
+            <th>受験モード</th>
+            <th>正答率 / スコア</th>
+            <th>良品判定</th>
+            <th>所要時間</th>
+            <th>6象限マトリクス</th>
+            <th>振り返りメモ</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+
+  container.querySelectorAll(".memo-input").forEach(inp => {
+    inp.addEventListener("input", (e) => saveMemo(e.target.dataset.memoId, e.target.value));
+  });
+}
+
+// Events
+filterSel.addEventListener("change", renderAll);
+$("btn-print-top").addEventListener("click", () => window.print());
+$("btn-print-main").addEventListener("click", () => window.print());
+
+$("btn-export-json").addEventListener("click", () => {
+  const { merged } = loadMergedLogs();
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), logs: merged, memos: loadMemos() }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `test-first-sprint-log-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$("btn-clear-logs").addEventListener("click", () => {
+  if (!confirm("保存されているスプリントログ（Cookie・ローカル履歴）を削除しますか？\n※各試験の6象限マスター履歴は保持されます。")) return;
+  document.cookie = "tf_sprint_log_v1=; path=/; max-age=0; SameSite=Lax";
+  try { localStorage.removeItem("tf_sprint_log_full_v1"); } catch {}
+  renderAll();
+});
+
+$("btn-copy-ai-retro").addEventListener("click", async () => {
+  const { merged } = loadMergedLogs();
+  const shown = filterLogs(merged, filterSel.value).slice(0, 15);
+  const memos = loadMemos();
+  const lines = shown.length ? shown.map((l, i) => {
+    const q = l.quads || {};
+    const m = memos[l.id] ? ` ／ メモ: ${memos[l.id]}` : "";
+    return `${i+1}. [${fmtDate(l.at)}] ${LABEL_MAP[l.code]||l.code}｜${l.mode}｜${l.ok}/${l.total}問 (${l.pct}%)｜判定:${l.zone}｜${fmtDur(l.elapsedSec)}｜↑○:${q.high_ok||0} 🚨↑×:${q.high_ng||0}${m}`;
+  }).join("\n") : "（まだスプリントログがありません）";
+
+  const prompt = `あなたは著書『テストファースト学習法』の学習コーチです。
+以下は私の累積スプリントログ（直近最大15件）です。推移とムラ・ムダ・ムリを分析し、次の学習戦略を提案してください。
+
+# 目標・振り返りメモ
+- 受験者/見出し: ${$("meta-learner").value || "未記入"}
+- 目標受験日・ターゲット: ${$("meta-target-date").value || "未記入"}
+- 自己振り返り: ${$("meta-reflection").value || "未記入"}
+
+# スプリントログ履歴
+${lines}
+
+# 依頼
+1. **成長トレンド評価**：正答率・解答スピード（秒/問）・🚨↑× の増減から、現在のフェーズ（要リビルド／ボーダー／良品）を診断してください。
+2. **次の1週間のスプリント計画**：合格ライン+20%（良品ゾーン）へ最短で乗せるための優先アクションを3つ提案してください。
+3. **本番デプロイ判断**：今すぐ試験予約を入れるべきか、あと何スプリント積むべきか明確に助言してください。`;
+
+  try {
+    await navigator.clipboard.writeText(prompt);
+    $("copy-retro-status").textContent = "✓ コピーしました！そのままAIに貼り付けてください";
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = prompt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    $("copy-retro-status").textContent = "✓ コピーしました！";
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
