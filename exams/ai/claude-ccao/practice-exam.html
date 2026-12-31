@@ -1001,7 +1001,7 @@ function saveMastery(code, map) {
   try { localStorage.setItem(masteryKey(code), JSON.stringify(map)); } catch {}
 }
 function getQuadKey(q) {
-  const c = state.confidence[q.id] || "mid";
+  const c = state.confidence[q.id] || (state.mode === "exam" ? "high" : "mid");
   return `${c}_${isCorrect(q) ? "ok" : "ng"}`;
 }
 
@@ -1301,7 +1301,7 @@ function renderQuestion() {
   }
 
   // Confidence bar sync
-  const curConf = state.confidence[q.id] || "mid";
+  const curConf = state.confidence[q.id] || (state.mode === "exam" ? "high" : "mid");
   document.querySelectorAll(".conf-btn").forEach(b => b.classList.toggle("active", b.dataset.conf === curConf));
 
   // Top & Bottom bars
