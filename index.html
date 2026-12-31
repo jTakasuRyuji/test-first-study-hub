@@ -581,6 +581,10 @@
       </nav>
 
       <!-- Main Destination Ticket Button Grid -->
+      <div id="recent-pins" class="hidden" style="margin-bottom:0.85rem;">
+        <div style="font-size:0.82rem; font-weight:900; color:#475569; margin-bottom:0.4rem;">⭐ 最近の受験・記録あり（ワンタップで再開）</div>
+        <div id="recent-pins-grid" class="ticket-btn-grid"></div>
+      </div>
       <div id="cat-home" class="cat-home-grid"></div>
       <div id="cat-back-bar" class="cat-back-bar hidden">
         <button type="button" class="btn-cat-back" id="btn-cat-back">← 路線選択へ戻る</button>
@@ -897,6 +901,29 @@ function renderMachine() {
 
   if (!activeCat && !q) {
     catHome.classList.remove("hidden");
+    const pinsWrap = document.getElementById("recent-pins");
+    const pinsGrid = document.getElementById("recent-pins-grid");
+    const played = EXAMS.filter(ex => {
+      try {
+        const v = localStorage.getItem(ex.storageKey);
+        return v && v !== "{}" && v !== "0";
+      } catch { return false; }
+    }).slice(0, 4);
+    if (played.length > 0) {
+      pinsWrap.classList.remove("hidden");
+      pinsGrid.innerHTML = "";
+      played.forEach(ex => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tbtn";
+        b.style.setProperty("--btn-line", ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a"}[ex.cat] || "#0f172a"));
+        b.innerHTML = `<div class="tbtn-top"><span class="tbtn-code">${ex.st}</span><span class="tbtn-lv">再開 ↗</span></div><div class="tbtn-title">${ex.title}</div>`;
+        b.addEventListener("click", () => { window.location.href = ex.path; });
+        pinsGrid.appendChild(b);
+      });
+    } else {
+      pinsWrap.classList.add("hidden");
+    }
     backBar.classList.add("hidden");
     gridEl.classList.add("hidden");
     catHome.innerHTML = "";
@@ -914,6 +941,7 @@ function renderMachine() {
   }
 
   catHome.classList.add("hidden");
+  document.getElementById("recent-pins").classList.add("hidden");
   backBar.classList.remove("hidden");
   gridEl.classList.remove("hidden");
   const curMeta = CAT_LIST.find(c => c.cat === activeCat);
