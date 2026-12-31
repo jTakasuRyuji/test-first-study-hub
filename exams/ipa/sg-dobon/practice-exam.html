@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>情報セキュリティマネジメント ○×ドボン｜テストファースト学習法</title>
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-light: #fef2f2;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .topbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .badge-dobon {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.9rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .streak-box {
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+  .streak-num {
+    color: var(--green);
+    font-size: 1.4rem;
+  }
+  .pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .pace-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .pace-good { color: var(--green-dark); }
+  .pace-warn { color: #d97706; }
+  .q-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.1rem;
+    flex: 1;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .q-card.flash-ok {
+    background: #dcfce7;
+    border-color: var(--green);
+  }
+  .badge-r8 {
+    display: inline-block;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+    margin-left: 0.35rem;
+  }
+  .q-meta {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .btn-section-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .ans-btn {
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    transition: transform 0.06s ease;
+    user-select: none;
+  }
+  .ans-btn:active { transform: scale(0.97); }
+  .ans-main { font-size: 1.1rem; }
+  .ans-sub { font-size: 0.74rem; opacity: 0.92; }
+
+  .btn-hi-o { background: var(--green); color: #fff; border: 2px solid var(--green-dark); }
+  .btn-hi-x { background: var(--red); color: #fff; border: 2px solid var(--red-dark); }
+  .btn-lo-o { background: var(--green-light); color: var(--green-dark); border: 2px solid var(--green); }
+  .btn-lo-x { background: var(--red-light); color: var(--red-dark); border: 2px solid var(--red); }
+
+  /* Result Screen */
+  .hidden { display: none !important; }
+  .res-hero {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .res-title { font-size: 1.8rem; font-weight: 900; margin: 0 0 0.25rem; color: var(--red); }
+  .res-title.win { color: var(--green); }
+  .res-streak { font-size: 1.35rem; font-weight: 900; margin: 0.2rem 0; }
+  .res-rank {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .res-pace {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .warn-big-dobon {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-weight: 900;
+    font-size: 0.92rem;
+  }
+  .expl-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .act-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .act-x { background: #0f1419; color: #fff; }
+  .act-retry { background: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../index.html">← きっぷうりばへ</a>
+    <span class="badge-dobon">💣 ドボンモード（SG）</span>
+  </header>
+
+  <!-- Play Screen -->
+  <main class="wrap" id="play-screen">
+    <div class="stats-row">
+      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span>問 🔥</div>
+      <div class="pill">BEST <span id="best-num">0</span>問</div>
+    </div>
+
+    <div class="pace-bar">
+      <span>⏱ 平均解答: <strong id="live-avg">--</strong> 秒/問</span>
+      <span id="live-pace-tag" class="pace-good">本試験目安 100秒/問</span>
+    </div>
+
+    <section class="q-card" id="q-card">
+      <div><span class="q-meta" id="q-meta">Q1 / 交通ルール</span><span class="badge-r8 hidden" id="q-r8">🌶️R8新問題🌶️</span></div>
+      <p class="q-text" id="q-text">読み込み中...</p>
+    </section>
+
+    <div>
+      <div class="btn-section-label">【 自信あり ↑ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-hi-o" onclick="answer(true, true)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+        <button type="button" class="ans-btn btn-hi-x" onclick="answer(false, true)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="btn-section-label">【 自信ナシ ↓ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-lo-o" onclick="answer(true, false)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+        <button type="button" class="ans-btn btn-lo-x" onclick="answer(false, false)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Result Screen -->
+  <main class="wrap hidden" id="result-screen">
+    <div class="res-hero">
+      <h1 class="res-title" id="res-title">💥 ドボン！</h1>
+      <div class="res-streak" id="res-streak">0問連続正解</div>
+      <div style="font-size:0.82rem; color:var(--muted);" id="res-best-msg"></div>
+    </div>
+
+    <div class="res-rank">
+      <span>獲得称号</span>
+      <span id="res-rank-label">🔰 仮免見習い</span>
+    </div>
+
+    <div class="res-pace" id="res-pace">
+      ⏱ 平均解答時間: -- 秒/問（本試験 30秒/問）
+    </div>
+
+    <div class="warn-big-dobon hidden" id="warn-big-dobon">
+      ⚠️ 自信あり×誤答（大ドボン）💥 — 思い込みに注意！
+    </div>
+
+    <div class="expl-card hidden" id="expl-card">
+      <div style="font-weight:900; margin-bottom:0.25rem;">【間違えた問題の解説】</div>
+      <div id="expl-q" style="font-weight:700; margin-bottom:0.35rem;"></div>
+      <div id="expl-a" style="color:var(--green-dark); font-weight:800; margin-bottom:0.25rem;"></div>
+      <div id="expl-body"></div>
+    </div>
+
+    <a class="act-btn act-x" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 記録をツイート ↗</a>
+    <button type="button" class="act-btn act-retry" onclick="startGame()">🔁 もう一回挑戦</button>
+  </main>
+
+<script>
+const QUESTIONS = [{"cat": "情報セキュリティ管理", "q": "情報セキュリティの3要素（CIA）は、「機密性（Confidentiality）」「完全性（Integrity）」「可用性（Availability）」である。", "a": true, "e": "CIAは情報セキュリティの基本3要素です。"}, {"cat": "情報セキュリティ管理", "q": "リスクアセスメントは、「リスク特定」「リスク分析」「リスク評価」の3つのプロセスで構成される。", "a": true, "e": "ISO/IEC 27001等におけるリスクアセスメントの標準プロセスです。"}, {"cat": "情報セキュリティ管理", "q": "リスク対応のうち「リスク回避」とは、リスクの発生する確率や影響度を低減させる対策（例：ファイアウォール導入）を講じることである。", "a": false, "e": "それは「リスク低減」です。「リスク回避」はリスクを伴う活動自体を中止・撤退することです。"}, {"cat": "情報セキュリティ管理", "q": "CSIRT（Computer Security Incident Response Team）は、セキュリティインシデント発生時の対応や原因調査、再発防止を担う組織である。", "a": true, "e": "インシデント対応の専門チーム（シーサート）です。"}, {"cat": "情報セキュリティ管理", "q": "ゼロトラストセキュリティは、「社内ネットワークは安全であり、外部ネットワークだけを監視すればよい」という考え方に基づく。", "a": false, "e": "「社内・社外を問わず何も信頼しない」前提で、すべてのアクセスを毎回検証する考え方です。"}, {"cat": "脅威と攻撃", "q": "SQLインジェクションは、Webアプリの入力欄に悪意あるSQL文を注入し、データベースを不正に操作する攻撃である。", "a": true, "e": "プレースホルダ（バインド機構）の使用が根本対策です。"}, {"cat": "脅威と攻撃", "q": "クロスサイトスクリプティング（XSS）の対策として、HTMLに出力する文字列のサニタイジング（エスケープ処理）が有効である。", "a": true, "e": "< や > などを無害化（エスケープ）することでスクリプト実行を防ぎます。"}, {"cat": "脅威と攻撃", "q": "CSRF（クロスサイトリクエストフォージェリ）は、認証済みの利用者に意図しないリクエストを送信させ、勝手な操作を行わせる攻撃である。", "a": true, "e": "対策としてワンタイムトークンの検証や再認証が有効です。"}, {"cat": "脅威と攻撃", "q": "標的型攻撃メールは、不特定多数の個人に対して無差別に同じ文面を送りつける詐欺メールのことである。", "a": false, "e": "特定の組織・個人を狙い、業務に関係ある文面を装って送りつける攻撃です。"}, {"cat": "脅威と攻撃", "q": "水飲み場攻撃は、標的とする組織の従業員がよく閲覧するWebサイトを改ざんし、アクセスしたPCをマルウェアに感染させる攻撃である。", "a": true, "e": "標的がよく立ち寄るWebサイト（水飲み場）に罠を仕掛ける攻撃です。"}, {"cat": "脅威と攻撃", "q": "パスワードリスト攻撃は、他サービスから流出したIDとパスワードの組を使い回して不正ログインを試みる攻撃である。", "a": true, "e": "パスワードの使い回しを避けることと多要素認証が有効な対策です。"}, {"cat": "脅威と攻撃", "q": "ゼロデイ攻撃とは、セキュリティパッチが公開されてから1日以上経過した既知の脆弱性を狙う攻撃である。", "a": false, "e": "修正プログラム（パッチ）が提供される「前（0日目）」の未知の脆弱性を突く攻撃です。"}, {"cat": "脅威と攻撃", "q": "BEC（ビジネスメール詐欺）は、取引先や自社役員になりすまして偽の振込先口座へ送金させる詐欺手口である。", "a": true, "e": "Business Email Compromise（ビジネスメール詐欺）です。"}, {"cat": "暗号・認証", "q": "ハッシュ関数は、元のデータに戻すことができる可逆変換である。", "a": false, "e": "ハッシュ関数は元のデータを復元できない「一方向性（不可逆）」の変換です。"}, {"cat": "暗号・認証", "q": "ディジタル署名では、送信者が自分の「秘密鍵」で署名を作成し、受信者が送信者の「公開鍵」で検証する。", "a": true, "e": "これにより「送信者のなりすまし防止」と「改ざん検知」ができます。"}, {"cat": "暗号・認証", "q": "無線LANのセキュリティ規格であるWPA2よりも、WPA3の方が安全性が高い。", "a": true, "e": "WPA3はSAE（Simultaneous Authentication of Equals）等により辞書攻撃への耐性が強化されています。"}, {"cat": "暗号・認証", "q": "SAMLやOAuthなどのフェデレーション（ID連携）を使うと、複数のWebサービスで1つのID・パスワードを使い回す必要がなくなる（SSO）。", "a": true, "e": "シングルサインオン（SSO）や安全な認可連携が可能になります。"}, {"cat": "暗号・認証", "q": "生体認証における「本人拒否率（FRR）」を下げすぎると、逆に「他人受入率（FAR）」が上がってしまうトレードオフの関係がある。", "a": true, "e": "閾値を緩くすると本人を拒否しにくくなりますが、他人を受け入れやすくなります。"}, {"cat": "ネットワーク・対策", "q": "DMZ（非武装地帯）は、外部公開サーバ（Webサーバ等）を配置し、社内LANと外部インターネットの双方から隔離するネットワーク領域である。", "a": true, "e": "公開サーバが乗っ取られても社内LANへの直接侵入を防ぐ緩衝地帯です。"}, {"cat": "ネットワーク・対策", "q": "WAF（Web Application Firewall）は、主にネットワーク層のIPアドレスやポート番号だけを見て通信を遮断する装置である。", "a": false, "e": "それはパケットフィルタリング型FWです。WAFはアプリケーション層（HTTP通信の中身）を検査します。"}, {"cat": "ネットワーク・対策", "q": "EDR（Endpoint Detection and Response）は、PCやサーバ等の端末上の不審な挙動を監視・検知し、迅速な封じ込めを支援する仕組みである。", "a": true, "e": "侵入を完全に防ぐだけでなく、侵入後の早期検知・対応に特化しています。"}, {"cat": "ネットワーク・対策", "q": "ペネトレーションテストは、システムに対して実際に攻撃手法を試み、侵入可能かどうかを検証するテストである。", "a": true, "e": "侵入テスト（Penetration Test）です。"}, {"cat": "ネットワーク・対策", "q": "サテライトオフィスやテレワークで公衆Wi-Fiを利用する際は、VPNを使用して通信を暗号化することが推奨される。", "a": true, "e": "盗聴や中間者攻撃を防ぐためVPN利用が推奨されます。"}, {"cat": "法規・ガバナンス", "q": "個人情報保護法において、個人データを第三者に提供する際は、法令に基づく場合等を除き原則として本人の同意が必要である。", "a": true, "e": "原則として事前の本人同意が必要です。"}, {"cat": "法規・ガバナンス", "q": "個人情報の漏えいが発生し、個人の権利利益を害するおそれが大きい場合は、個人情報保護委員会への報告と本人への通知が義務付けられている。", "a": true, "e": "改正個人情報保護法により報告・通知が義務化されています。"}, {"cat": "法規・ガバナンス", "q": "不正アクセス禁止法では、他人のID・パスワードを無断で入力してネットワーク経由でログインする行為そのものが処罰対象となる。", "a": true, "e": "データを改ざん・窃取しなくても、不正アクセス行為自体が犯罪です。"}, {"cat": "法規・ガバナンス", "q": "マイナンバー（個人番号）は、社内であれば従業員の親睦会名簿の作成など、任意の業務目的に自由に利用してよい。", "a": false, "e": "マイナンバーは法律で定められた社会保障・税・災害対策の事務以外での利用・提供が厳禁です。"}, {"cat": "法規・ガバナンス", "q": "業務を外部に委託する場合、委託先で情報漏えいが起きても、委託元企業は監督責任を問われることはない。", "a": false, "e": "委託元には委託先に対する必要かつ適切な監督義務があります。"}, {"cat": "法規・ガバナンス", "q": "クリアデスク・クリアスクリーンは、離席時に机上の書類を片付け、PC画面をロックする物理的セキュリティ対策である。", "a": true, "e": "覗き見や書類の持ち去りを防ぐ基本対策です。"}, {"cat": "法規・ガバナンス", "q": "シャドーITとは、情報システム部門の許可を得ずに従業員が個人のクラウドサービスや端末を業務に利用する状態を指す。", "a": true, "e": "管理外で情報漏えいリスクが高まるため対策が必要です。"}];
+
+const BEST_KEY = "tf_dobon_best_SG-DOBON";
+let deck = [];
+let idx = 0;
+let streak = 0;
+let startTime = 0;
+let best = Number(localStorage.getItem(BEST_KEY) || "0");
+let timerHandle = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getRank(n) {
+  if (n >= 50) return "🏆 ゴールド免許級";
+  if (n >= 30) return "👑 試験場トップ級";
+  if (n >= 15) return "🏅 本免クリア級";
+  if (n >= 5)  return "🚗 仮免レベル";
+  return "🔰 仮免見習い";
+}
+
+function updateLivePace() {
+  if (streak === 0) {
+    document.getElementById("live-avg").textContent = "--";
+    return;
+  }
+  const sec = (Date.now() - startTime) / 1000 / streak;
+  document.getElementById("live-avg").textContent = sec.toFixed(1);
+  const tag = document.getElementById("live-pace-tag");
+  if (sec <= 100) {
+    tag.textContent = "⚡ 本試験100秒/問 クリア";
+    tag.className = "pace-good";
+  } else {
+    tag.textContent = "🐢 本試験目安 100秒/問 超過";
+    tag.className = "pace-warn";
+  }
+}
+
+function renderQuestion() {
+  const q = deck[idx];
+  document.getElementById("q-meta").textContent = `Q${streak + 1} / ${q.cat}`;
+  const r8El = document.getElementById("q-r8");
+  if (q.tag) { r8El.textContent = q.tag; r8El.classList.remove("hidden"); } else { r8El.classList.add("hidden"); }
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("streak-num").textContent = String(streak);
+  document.getElementById("best-num").textContent = String(best);
+  updateLivePace();
+}
+
+function startGame() {
+  deck = shuffle(QUESTIONS);
+  idx = 0;
+  streak = 0;
+  startTime = Date.now();
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("play-screen").classList.remove("hidden");
+  renderQuestion();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(updateLivePace, 500);
+}
+
+function answer(choice, confident) {
+  const q = deck[idx];
+  if (choice === q.a) {
+    streak++;
+    if (streak > best) {
+      best = streak;
+      localStorage.setItem(BEST_KEY, String(best));
+    }
+    const card = document.getElementById("q-card");
+    card.classList.add("flash-ok");
+    setTimeout(() => card.classList.remove("flash-ok"), 140);
+
+    if (streak >= deck.length) {
+      finishGame(true, null, confident);
+    } else {
+      idx++;
+      renderQuestion();
+    }
+  } else {
+    finishGame(false, q, confident);
+  }
+}
+
+function finishGame(won, missedQ, confident) {
+  clearInterval(timerHandle);
+  const totalSec = Math.max(0.5, (Date.now() - startTime) / 1000);
+  const answeredCount = won ? streak : streak + 1;
+  const avgSec = (totalSec / answeredCount).toFixed(1);
+
+  document.getElementById("play-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const titleEl = document.getElementById("res-title");
+  if (won) {
+    titleEl.textContent = "🏆 全${deck.length}問完全制覇！";
+    titleEl.className = "res-title win";
+  } else {
+    titleEl.textContent = "💥 ドボン！";
+    titleEl.className = "res-title";
+  }
+  document.getElementById("res-streak").textContent = `${streak}問連続正解`;
+  document.getElementById("res-best-msg").textContent = `自己ベスト: ${best}問`;
+
+  const rank = getRank(streak);
+  document.getElementById("res-rank-label").textContent = rank;
+
+  const diffText = Number(avgSec) <= 100 ? "⚡ 本試験ペース達成！" : "🐢 もう少しテンポアップ！";
+  document.getElementById("res-pace").textContent = `⏱ 平均解答時間: ${avgSec} 秒/問（本試験目安: 100秒/問）— ${diffText}`;
+
+  const bigDobon = document.getElementById("warn-big-dobon");
+  if (!won && confident) {
+    bigDobon.classList.remove("hidden");
+  } else {
+    bigDobon.classList.add("hidden");
+  }
+
+  const explCard = document.getElementById("expl-card");
+  if (missedQ) {
+    explCard.classList.remove("hidden");
+    document.getElementById("expl-q").textContent = missedQ.q;
+    document.getElementById("expl-a").textContent = `正解: ${missedQ.a ? "⭕ 正しい" : "❌ 誤り"}`;
+    document.getElementById("expl-body").textContent = missedQ.e;
+  } else {
+    explCard.classList.add("hidden");
+  }
+
+  const tweetText = `【情報セキュリティマネジメント ○×ドボン】\n記録: ${streak}問連続正解（${rank}）\n平均解答: ${avgSec}秒/問（本試験目安 100秒/問）\n${!won && confident ? "💥 自信あり×誤答（大ドボン）！" : ""}\n\nワンタップ即判定で挑戦👇\n#テストファースト学習法 @takasubooks`;
+  document.getElementById("btn-share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
+}
+
+startGame();
+</script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FP3級 学科 ○×ドボンチャレンジ｜テストファースト学習法</title>
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-light: #fef2f2;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .topbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .badge-dobon {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.9rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .streak-box {
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+  .streak-num {
+    color: var(--green);
+    font-size: 1.4rem;
+  }
+  .pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .pace-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .pace-good { color: var(--green-dark); }
+  .pace-warn { color: #d97706; }
+  .q-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.1rem;
+    flex: 1;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .q-card.flash-ok {
+    background: #dcfce7;
+    border-color: var(--green);
+  }
+  .badge-r8 {
+    display: inline-block;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+    margin-left: 0.35rem;
+  }
+  .q-meta {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .btn-section-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .ans-btn {
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    transition: transform 0.06s ease;
+    user-select: none;
+  }
+  .ans-btn:active { transform: scale(0.97); }
+  .ans-main { font-size: 1.1rem; }
+  .ans-sub { font-size: 0.74rem; opacity: 0.92; }
+
+  .btn-hi-o { background: var(--green); color: #fff; border: 2px solid var(--green-dark); }
+  .btn-hi-x { background: var(--red); color: #fff; border: 2px solid var(--red-dark); }
+  .btn-lo-o { background: var(--green-light); color: var(--green-dark); border: 2px solid var(--green); }
+  .btn-lo-x { background: var(--red-light); color: var(--red-dark); border: 2px solid var(--red); }
+
+  /* Result Screen */
+  .hidden { display: none !important; }
+  .res-hero {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .res-title { font-size: 1.8rem; font-weight: 900; margin: 0 0 0.25rem; color: var(--red); }
+  .res-title.win { color: var(--green); }
+  .res-streak { font-size: 1.35rem; font-weight: 900; margin: 0.2rem 0; }
+  .res-rank {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .res-pace {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .warn-big-dobon {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-weight: 900;
+    font-size: 0.92rem;
+  }
+  .expl-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .act-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .act-x { background: #0f1419; color: #fff; }
+  .act-retry { background: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../index.html">← きっぷうりばへ</a>
+    <span class="badge-dobon">💣 ドボンモード（FP3級）</span>
+  </header>
+
+  <!-- Play Screen -->
+  <main class="wrap" id="play-screen">
+    <div class="stats-row">
+      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span>問 🔥</div>
+      <div class="pill">BEST <span id="best-num">0</span>問</div>
+    </div>
+
+    <div class="pace-bar">
+      <span>⏱ 平均解答: <strong id="live-avg">--</strong> 秒/問</span>
+      <span id="live-pace-tag" class="pace-good">本試験目安 60秒/問</span>
+    </div>
+
+    <section class="q-card" id="q-card">
+      <div><span class="q-meta" id="q-meta">Q1 / 交通ルール</span><span class="badge-r8 hidden" id="q-r8">🌶️R8新問題🌶️</span></div>
+      <p class="q-text" id="q-text">読み込み中...</p>
+    </section>
+
+    <div>
+      <div class="btn-section-label">【 自信あり ↑ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-hi-o" onclick="answer(true, true)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+        <button type="button" class="ans-btn btn-hi-x" onclick="answer(false, true)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="btn-section-label">【 自信ナシ ↓ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-lo-o" onclick="answer(true, false)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+        <button type="button" class="ans-btn btn-lo-x" onclick="answer(false, false)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Result Screen -->
+  <main class="wrap hidden" id="result-screen">
+    <div class="res-hero">
+      <h1 class="res-title" id="res-title">💥 ドボン！</h1>
+      <div class="res-streak" id="res-streak">0問連続正解</div>
+      <div style="font-size:0.82rem; color:var(--muted);" id="res-best-msg"></div>
+    </div>
+
+    <div class="res-rank">
+      <span>獲得称号</span>
+      <span id="res-rank-label">🔰 仮免見習い</span>
+    </div>
+
+    <div class="res-pace" id="res-pace">
+      ⏱ 平均解答時間: -- 秒/問（本試験 30秒/問）
+    </div>
+
+    <div class="warn-big-dobon hidden" id="warn-big-dobon">
+      ⚠️ 自信あり×誤答（大ドボン）💥 — 思い込みに注意！
+    </div>
+
+    <div class="expl-card hidden" id="expl-card">
+      <div style="font-weight:900; margin-bottom:0.25rem;">【間違えた問題の解説】</div>
+      <div id="expl-q" style="font-weight:700; margin-bottom:0.35rem;"></div>
+      <div id="expl-a" style="color:var(--green-dark); font-weight:800; margin-bottom:0.25rem;"></div>
+      <div id="expl-body"></div>
+    </div>
+
+    <a class="act-btn act-x" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 記録をツイート ↗</a>
+    <button type="button" class="act-btn act-retry" onclick="startGame()">🔁 もう一回挑戦</button>
+  </main>
+
+<script>
+const QUESTIONS = [{"cat": "ライフプラン", "q": "国民年金の第1号被保険者が納付した付加保険料は、全額が社会保険料控除の対象となる。", "a": true, "e": "付加保険料も国民年金保険料と同様に社会保険料控除の対象です。"}, {"cat": "ライフプラン", "q": "雇用保険の基本手当（失業給付）は、原則として非課税所得であり、確定申告は不要である。", "a": true, "e": "雇用保険の失業給付は非課税です。"}, {"cat": "ライフプラン", "q": "65歳以上の老齢基礎年金の繰下げ受給は、最大で75歳まで繰り下げることができる。", "a": true, "e": "2022年4月以降、繰下げ上限は75歳（最大84%増額）に引き上げられました。"}, {"cat": "ライフプラン", "q": "全国健康保険協会管掌健康保険（協会けんぽ）の任意継続被保険者となるためには、退職日の翌日までに申請しなければならない。", "a": false, "e": "資格喪失日（退職日の翌日）から20日以内に申請する必要があります。"}, {"cat": "ライフプラン", "q": "住宅ローンの返済方法のうち、元利均等返済は、毎回の返済額が一定である。", "a": true, "e": "元利均等返済は元金と利息の合計額が毎回一定です。"}, {"cat": "リスク管理", "q": "契約者と被保険者が夫、死亡保険金受取人が妻である生命保険の死亡保険金は、原則として贈与税の課税対象となる。", "a": false, "e": "契約者＝被保険者（夫）、受取人＝妻の場合は「相続税」の課税対象です。"}, {"cat": "リスク管理", "q": "地震保険の保険料は、全額が所得税の地震保険料控除の対象となる（上限5万円）。", "a": true, "e": "所得税は最高5万円、住民税は最高2万5,000円が控除されます。"}, {"cat": "リスク管理", "q": "自動車保険の自賠責保険（強制保険）は、人身事故だけでなく物損事故（相手の車の修理代等）も補償対象となる。", "a": false, "e": "自賠責保険は人身事故（対人賠償）のみが対象であり、物損は対象外です。"}, {"cat": "リスク管理", "q": "クーリング・オフ制度により生命保険の申込みを撤回した場合、契約者はすでに払い込んだ保険料の全額返還を受けられる。", "a": true, "e": "書面等を受け取った日または申込日のいずれか遅い日から8日以内なら全額返還されます。"}, {"cat": "リスク管理", "q": "がん保険には、一般に契約日から90日間（または3か月間）の免責期間（待機期間）が設けられている。", "a": true, "e": "責任開始期前に免責期間があり、その間にがんと診断されても給付金は支払われません。"}, {"cat": "金融資産", "q": "NISA（少額投資非課税制度）の「つみたて投資枠」と「成長投資枠」は、併用することができる。", "a": true, "e": "新NISAでは年間360万円（つみたて120万＋成長240万）まで併用可能です。"}, {"cat": "金融資産", "q": "株式投資において、PER（株価収益率）は「株価 ÷ 1株当たり純資産（BPS）」で計算される。", "a": false, "e": "それはPBR（株価純資産倍率）です。PERは「株価 ÷ 1株当たり純利益（EPS）」です。"}, {"cat": "金融資産", "q": "日本銀行が公開市場操作（オペレーション）で国債を買い入れると、市場の資金量（マネタリーベース）は増加する。", "a": true, "e": "買いオペは市場に資金を供給するため、資金量が増加します。"}, {"cat": "金融資産", "q": "個人向け国債は、発行から1年経過すれば、直前2回分の各利子（税引前）相当額×0.79685を差し引いて中途換金できる。", "a": true, "e": "発行後1年経過すれば中途換金が可能です。"}, {"cat": "金融資産", "q": "預金保険制度により、一般預金（普通預金や定期預金など）は1金融機関につき預金者1人あたり元本1,000万円とその利息が保護される。", "a": true, "e": "決済用預金は全額保護、一般預金等は元本1,000万円＋利息まで保護されます。"}, {"cat": "タックス", "q": "給与所得者が医療費控除を受けるためには、勤務先の年末調整で申告することができる。", "a": false, "e": "医療費控除・雑損控除・寄附金控除（ワンストップ特例除く）は年末調整では受けられず、確定申告が必要です。"}, {"cat": "タックス", "q": "所得税における青色申告特別控除（最大65万円）の適用を受けるためには、e-Taxによる申告または電子帳簿保存等の要件を満たす必要がある。", "a": true, "e": "紙の申告のみの場合は55万円控除となります（e-Tax等で65万円）。"}, {"cat": "タックス", "q": "ふるさと納税（ワンストップ特例制度）を利用できるのは、1年間の寄附先が5自治体以内である給与所得者等に限られる。", "a": true, "e": "6自治体以上に寄附した場合は確定申告が必要です。"}, {"cat": "タックス", "q": "所得税の配偶者控除は、納税者本人の合計所得金額が1,000万円を超える場合であっても適用を受けられる。", "a": false, "e": "本人の合計所得金額が1,000万円を超えると配偶者控除・配偶者特別控除は受けられません。"}, {"cat": "タックス", "q": "遺族が受け取る遺族基礎年金や遺族厚生年金は、所得税の課税対象となる。", "a": false, "e": "遺族年金は非課税です（老齢年金は雑所得として課税対象）。"}, {"cat": "不動産", "q": "建築基準法上、原則として幅員4m以上の道路に2m以上接していない敷地には、建物を建築することができない（接道義務）。", "a": true, "e": "都市計画区域・準都市計画区域内では接道義務（幅員4m以上に2m以上接道）があります。"}, {"cat": "不動産", "q": "宅地建物取引業者が自ら売主となる売買契約において、買主が宅建業者でない場合、手付金の額は売買代金の20%を超えてはならない。", "a": true, "e": "宅建業法により、手付金の上限は代金の20%（2割）と定められています。"}, {"cat": "不動産", "q": "自己の居住用財産を譲渡した場合の3,000万円特別控除は、所有期間が5年以下であっても適用できる。", "a": true, "e": "3,000万円特別控除には所有期間要件はありません（軽減税率の特例は10年超）。"}, {"cat": "不動産", "q": "借地借家法における定期建物賃貸借契約（定期借家契約）は、公正証書などの書面（または電磁的記録）によって契約しなければならない。", "a": true, "e": "定期借家契約は書面等による契約と事前説明が必要です。"}, {"cat": "不動産", "q": "不動産登記において、登記記録の「甲区」には抵当権などの所有権以外の権利に関する事項が記録される。", "a": false, "e": "甲区は「所有権」、乙区が「所有権以外の権利（抵当権など）」です。"}, {"cat": "相続・事業承継", "q": "自筆証書遺言は、遺言者が全文・日付・氏名を自書し押印すれば、法務局の保管制度を利用しない限り家庭裁判所の検認が必要である。", "a": true, "e": "自宅保管等の自筆証書遺言は、相続開始後に家庭裁判所の検認が必要です。"}, {"cat": "相続・事業承継", "q": "相続税の基礎控除額は、「3,000万円 ＋ 600万円 × 法定相続人の数」で計算される。", "a": true, "e": "相続税の基礎控除の計算式は「3,000万円＋600万円×法定相続人の数」です。"}, {"cat": "相続・事業承継", "q": "相続の放棄をしたい場合は、自己のために相続の開始があったことを知った時から3か月以内に家庭裁判所に申述しなければならない。", "a": true, "e": "熟慮期間は3か月以内です。"}, {"cat": "相続・事業承継", "q": "直系尊属から教育資金の一括贈与を受けた場合の非課税制度の非課税限度額は、受贈者1人につき最大1,500万円である。", "a": true, "e": "教育資金の一括贈与は最大1,500万円（学校等以外は500万円）まで非課税です。"}, {"cat": "相続・事業承継", "q": "被相続人に配偶者と子2人がいる場合、配偶者の法定相続分は3分の2である。", "a": false, "e": "配偶者と子が相続人の場合、配偶者の法定相続分は2分の1です。"}];
+
+const BEST_KEY = "tf_dobon_best_FP3-DOBON";
+let deck = [];
+let idx = 0;
+let streak = 0;
+let startTime = 0;
+let best = Number(localStorage.getItem(BEST_KEY) || "0");
+let timerHandle = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getRank(n) {
+  if (n >= 50) return "🏆 ゴールド免許級";
+  if (n >= 30) return "👑 試験場トップ級";
+  if (n >= 15) return "🏅 本免クリア級";
+  if (n >= 5)  return "🚗 仮免レベル";
+  return "🔰 仮免見習い";
+}
+
+function updateLivePace() {
+  if (streak === 0) {
+    document.getElementById("live-avg").textContent = "--";
+    return;
+  }
+  const sec = (Date.now() - startTime) / 1000 / streak;
+  document.getElementById("live-avg").textContent = sec.toFixed(1);
+  const tag = document.getElementById("live-pace-tag");
+  if (sec <= 60) {
+    tag.textContent = "⚡ 本試験60秒/問 クリア";
+    tag.className = "pace-good";
+  } else {
+    tag.textContent = "🐢 本試験目安 60秒/問 超過";
+    tag.className = "pace-warn";
+  }
+}
+
+function renderQuestion() {
+  const q = deck[idx];
+  document.getElementById("q-meta").textContent = `Q${streak + 1} / ${q.cat}`;
+  const r8El = document.getElementById("q-r8");
+  if (q.tag) { r8El.textContent = q.tag; r8El.classList.remove("hidden"); } else { r8El.classList.add("hidden"); }
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("streak-num").textContent = String(streak);
+  document.getElementById("best-num").textContent = String(best);
+  updateLivePace();
+}
+
+function startGame() {
+  deck = shuffle(QUESTIONS);
+  idx = 0;
+  streak = 0;
+  startTime = Date.now();
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("play-screen").classList.remove("hidden");
+  renderQuestion();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(updateLivePace, 500);
+}
+
+function answer(choice, confident) {
+  const q = deck[idx];
+  if (choice === q.a) {
+    streak++;
+    if (streak > best) {
+      best = streak;
+      localStorage.setItem(BEST_KEY, String(best));
+    }
+    const card = document.getElementById("q-card");
+    card.classList.add("flash-ok");
+    setTimeout(() => card.classList.remove("flash-ok"), 140);
+
+    if (streak >= deck.length) {
+      finishGame(true, null, confident);
+    } else {
+      idx++;
+      renderQuestion();
+    }
+  } else {
+    finishGame(false, q, confident);
+  }
+}
+
+function finishGame(won, missedQ, confident) {
+  clearInterval(timerHandle);
+  const totalSec = Math.max(0.5, (Date.now() - startTime) / 1000);
+  const answeredCount = won ? streak : streak + 1;
+  const avgSec = (totalSec / answeredCount).toFixed(1);
+
+  document.getElementById("play-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const titleEl = document.getElementById("res-title");
+  if (won) {
+    titleEl.textContent = "🏆 全${deck.length}問完全制覇！";
+    titleEl.className = "res-title win";
+  } else {
+    titleEl.textContent = "💥 ドボン！";
+    titleEl.className = "res-title";
+  }
+  document.getElementById("res-streak").textContent = `${streak}問連続正解`;
+  document.getElementById("res-best-msg").textContent = `自己ベスト: ${best}問`;
+
+  const rank = getRank(streak);
+  document.getElementById("res-rank-label").textContent = rank;
+
+  const diffText = Number(avgSec) <= 60 ? "⚡ 本試験ペース達成！" : "🐢 もう少しテンポアップ！";
+  document.getElementById("res-pace").textContent = `⏱ 平均解答時間: ${avgSec} 秒/問（本試験目安: 60秒/問）— ${diffText}`;
+
+  const bigDobon = document.getElementById("warn-big-dobon");
+  if (!won && confident) {
+    bigDobon.classList.remove("hidden");
+  } else {
+    bigDobon.classList.add("hidden");
+  }
+
+  const explCard = document.getElementById("expl-card");
+  if (missedQ) {
+    explCard.classList.remove("hidden");
+    document.getElementById("expl-q").textContent = missedQ.q;
+    document.getElementById("expl-a").textContent = `正解: ${missedQ.a ? "⭕ 正しい" : "❌ 誤り"}`;
+    document.getElementById("expl-body").textContent = missedQ.e;
+  } else {
+    explCard.classList.add("hidden");
+  }
+
+  const tweetText = `【FP3級 学科 ○×ドボンチャレンジ】\n記録: ${streak}問連続正解（${rank}）\n平均解答: ${avgSec}秒/問（本試験目安 60秒/問）\n${!won && confident ? "💥 自信あり×誤答（大ドボン）！" : ""}\n\nワンタップ即判定で挑戦👇\n#テストファースト学習法 @takasubooks`;
+  document.getElementById("btn-share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
+}
+
+startGame();
+</script>
+</body>
+</html>

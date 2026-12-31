@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ITパスポート ○×ドボンチャレンジ｜テストファースト学習法</title>
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-light: #fef2f2;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .topbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .badge-dobon {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.9rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .streak-box {
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+  .streak-num {
+    color: var(--green);
+    font-size: 1.4rem;
+  }
+  .pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .pace-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .pace-good { color: var(--green-dark); }
+  .pace-warn { color: #d97706; }
+  .q-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.1rem;
+    flex: 1;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .q-card.flash-ok {
+    background: #dcfce7;
+    border-color: var(--green);
+  }
+  .badge-r8 {
+    display: inline-block;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+    margin-left: 0.35rem;
+  }
+  .q-meta {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .btn-section-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .ans-btn {
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    transition: transform 0.06s ease;
+    user-select: none;
+  }
+  .ans-btn:active { transform: scale(0.97); }
+  .ans-main { font-size: 1.1rem; }
+  .ans-sub { font-size: 0.74rem; opacity: 0.92; }
+
+  .btn-hi-o { background: var(--green); color: #fff; border: 2px solid var(--green-dark); }
+  .btn-hi-x { background: var(--red); color: #fff; border: 2px solid var(--red-dark); }
+  .btn-lo-o { background: var(--green-light); color: var(--green-dark); border: 2px solid var(--green); }
+  .btn-lo-x { background: var(--red-light); color: var(--red-dark); border: 2px solid var(--red); }
+
+  /* Result Screen */
+  .hidden { display: none !important; }
+  .res-hero {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .res-title { font-size: 1.8rem; font-weight: 900; margin: 0 0 0.25rem; color: var(--red); }
+  .res-title.win { color: var(--green); }
+  .res-streak { font-size: 1.35rem; font-weight: 900; margin: 0.2rem 0; }
+  .res-rank {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .res-pace {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .warn-big-dobon {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-weight: 900;
+    font-size: 0.92rem;
+  }
+  .expl-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .act-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .act-x { background: #0f1419; color: #fff; }
+  .act-retry { background: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../index.html">← きっぷうりばへ</a>
+    <span class="badge-dobon">💣 ドボンモード（ITパスポート）</span>
+  </header>
+
+  <!-- Play Screen -->
+  <main class="wrap" id="play-screen">
+    <div class="stats-row">
+      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span>問 🔥</div>
+      <div class="pill">BEST <span id="best-num">0</span>問</div>
+    </div>
+
+    <div class="pace-bar">
+      <span>⏱ 平均解答: <strong id="live-avg">--</strong> 秒/問</span>
+      <span id="live-pace-tag" class="pace-good">本試験目安 72秒/問</span>
+    </div>
+
+    <section class="q-card" id="q-card">
+      <div><span class="q-meta" id="q-meta">Q1 / 交通ルール</span><span class="badge-r8 hidden" id="q-r8">🌶️R8新問題🌶️</span></div>
+      <p class="q-text" id="q-text">読み込み中...</p>
+    </section>
+
+    <div>
+      <div class="btn-section-label">【 自信あり ↑ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-hi-o" onclick="answer(true, true)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+        <button type="button" class="ans-btn btn-hi-x" onclick="answer(false, true)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="btn-section-label">【 自信ナシ ↓ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-lo-o" onclick="answer(true, false)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+        <button type="button" class="ans-btn btn-lo-x" onclick="answer(false, false)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Result Screen -->
+  <main class="wrap hidden" id="result-screen">
+    <div class="res-hero">
+      <h1 class="res-title" id="res-title">💥 ドボン！</h1>
+      <div class="res-streak" id="res-streak">0問連続正解</div>
+      <div style="font-size:0.82rem; color:var(--muted);" id="res-best-msg"></div>
+    </div>
+
+    <div class="res-rank">
+      <span>獲得称号</span>
+      <span id="res-rank-label">🔰 仮免見習い</span>
+    </div>
+
+    <div class="res-pace" id="res-pace">
+      ⏱ 平均解答時間: -- 秒/問（本試験 30秒/問）
+    </div>
+
+    <div class="warn-big-dobon hidden" id="warn-big-dobon">
+      ⚠️ 自信あり×誤答（大ドボン）💥 — 思い込みに注意！
+    </div>
+
+    <div class="expl-card hidden" id="expl-card">
+      <div style="font-weight:900; margin-bottom:0.25rem;">【間違えた問題の解説】</div>
+      <div id="expl-q" style="font-weight:700; margin-bottom:0.35rem;"></div>
+      <div id="expl-a" style="color:var(--green-dark); font-weight:800; margin-bottom:0.25rem;"></div>
+      <div id="expl-body"></div>
+    </div>
+
+    <a class="act-btn act-x" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 記録をツイート ↗</a>
+    <button type="button" class="act-btn act-retry" onclick="startGame()">🔁 もう一回挑戦</button>
+  </main>
+
+<script>
+const QUESTIONS = [{"cat": "ストラテジ", "q": "NDA（秘密保持契約）は、業務提携や取引に際して、相手方に開示した秘密情報を第三者に漏洩しないことを約する契約である。", "a": true, "e": "NDA（Non-Disclosure Agreement）は秘密保持契約です。"}, {"cat": "ストラテジ", "q": "PDCAサイクルの「C（Check）」では、計画に基づいて業務を実行する。", "a": false, "e": "実行はD（Do）であり、C（Check）は計画と実績の差異を評価・点検する段階です。"}, {"cat": "ストラテジ", "q": "SWOT分析の「O（Opportunity）」と「T（Threat）」は、自社の内部環境を分析する項目である。", "a": false, "e": "O（機会）とT（脅威）は「外部環境」、S（強み）とW（弱み）が「内部環境」です。"}, {"cat": "ストラテジ", "q": "特許権の存続期間は、原則として出願の日から20年間である。", "a": true, "e": "特許権は出願日から20年です（実用新案権は10年）。"}, {"cat": "ストラテジ", "q": "著作権は、文化庁へ登録申請を行わなければ発生しない。", "a": false, "e": "著作権は著作物を創作した時点で自動的に発生します（無方式主義）。"}, {"cat": "ストラテジ", "q": "RFP（提案依頼書）は、ベンダが発注元企業に対してシステム構成や見積額を提示する文書である。", "a": false, "e": "RFPは「発注元企業」がベンダに対して具体的な提案を求める文書です。"}, {"cat": "ストラテジ", "q": "SaaS（Software as a Service）は、インターネット経由でソフトウェアの機能そのものをサービスとして利用する形態である。", "a": true, "e": "SaaSはソフトウェア機能をクラウドから利用する形態です。"}, {"cat": "ストラテジ", "q": "CSR（企業の社会的責任）とは、企業が利益追求だけでなく環境配慮や地域貢献などの社会的責任を果たすことである。", "a": true, "e": "Corporate Social Responsibility（企業の社会的責任）です。"}, {"cat": "ストラテジ", "q": "BCP（事業継続計画）は、災害やシステム障害が発生した際に、中核事業を中断させない・早期復旧するための計画である。", "a": true, "e": "Business Continuity Plan（事業継続計画）です。"}, {"cat": "ストラテジ", "q": "イノベータ理論において、最も早く新製品を採用する層を「アーリーマジョリティ」という。", "a": false, "e": "最も早く採用するのは「イノベータ（革新者）」です。"}, {"cat": "マネジメント", "q": "WBS（Work Breakdown Structure）は、プロジェクトの作業を階層的に細分化して管理する手法である。", "a": true, "e": "プロジェクトの全作業を細かいタスクに分解して可視化する手法です。"}, {"cat": "マネジメント", "q": "アジャイル開発は、要件定義からテストまでを後戻りなく順番に進める開発手法である。", "a": false, "e": "それはウォーターフォール開発です。アジャイル開発は短い反復（イテレーション）で開発します。"}, {"cat": "マネジメント", "q": "SLA（Service Level Agreement）は、サービス提供者と利用者の間で合意したサービスの品質保証水準である。", "a": true, "e": "稼働率や応答時間などのサービスレベルを定めた合意書です。"}, {"cat": "マネジメント", "q": "ITILにおける「インシデント管理」の主目的は、根本原因を特定して恒久対策を講じることである。", "a": false, "e": "根本原因の特定は「問題管理」であり、インシデント管理は「サービスの迅速な復旧」が目的です。"}, {"cat": "マネジメント", "q": "クリティカルパスとは、プロジェクトにおいて最も余裕時間（フロート）が長い作業経路のことである。", "a": false, "e": "クリティカルパスは「余裕時間がゼロ」で、遅れると全体工期に直結する最長経路です。"}, {"cat": "マネジメント", "q": "システム監査人は、監査対象部門から独立した客観的な立場で監査を実施しなければならない。", "a": true, "e": "システム監査では独立性と客観性が不可欠です。"}, {"cat": "マネジメント", "q": "単体テストは、システム全体の要件定義通りに業務が運用できるかを顧客が検証するテストである。", "a": false, "e": "それは受入れテスト（運用テスト）です。単体テストは個々のモジュール単位のテストです。"}, {"cat": "マネジメント", "q": "ファンクションポイント法は、ソフトウェアのプログラム行数（LOC）のみを基準に開発規模を見積もる手法である。", "a": false, "e": "画面数・帳票数・ファイル数などの機能量から規模を見積もる手法です。"}, {"cat": "テクノロジ", "q": "公開鍵暗号方式では、データの暗号化に「公開鍵」を使い、復号に「秘密鍵」を使う。", "a": true, "e": "受信者の公開鍵で暗号化し、受信者だけが持つ秘密鍵で復号します。"}, {"cat": "テクノロジ", "q": "パスワードに「大文字・小文字・数字・記号」を混ぜて長くする対策は、ブルートフォース攻撃（総当たり攻撃）に対して有効である。", "a": true, "e": "文字種と長さを増やすことで探索空間が広がり、総当たり攻撃への耐性が高まります。"}, {"cat": "テクノロジ", "q": "HTTPとHTTPSのうち、通信内容がSSL/TLSによって暗号化されるのはHTTPである。", "a": false, "e": "暗号化されるのはHTTPS（HTTP over SSL/TLS）です。"}, {"cat": "テクノロジ", "q": "関係データベース（RDB）において、表の中の行を一意に識別するための列（または列の組）を「主キー」という。", "a": true, "e": "主キー（Primary Key）はNULLや重複が許されず、行を一意に特定します。"}, {"cat": "テクノロジ", "q": "ランサムウェアは、感染したPC内のファイルを勝手に暗号化し、復号と引き換えに金銭（身代金）を要求するマルウェアである。", "a": true, "e": "Ransom（身代金）＋Softwareが語源です。"}, {"cat": "テクノロジ", "q": "ディープラーニング（深層学習）は、多層のニューラルネットワークを用いて特徴量を自動的に学習する機械学習の手法である。", "a": true, "e": "人間が特徴量を設計しなくても多層ネットワークが自動抽出します。"}, {"cat": "テクノロジ", "q": "DNS（Domain Name System）は、IPアドレスとMACアドレスを相互に変換する仕組みである。", "a": false, "e": "DNSは「ドメイン名」と「IPアドレス」を相互変換します（IPとMACはARP）。"}, {"cat": "テクノロジ", "q": "二要素認証の例として、「パスワード（知識情報）」と「PINコード（知識情報）」の2つを組み合わせる方式が挙げられる。", "a": false, "e": "同じ「知識情報」の2つでは二要素認証になりません（知識・所持・生体の異なる2要素が必要）。"}, {"cat": "テクノロジ", "q": "キャッシュメモリは、主記憶（メインメモリ）よりも容量は小さいが、CPUから高速にアクセスできる。", "a": true, "e": "CPUと主記憶の速度差を埋めるための超高速・小容量メモリです。"}, {"cat": "テクノロジ", "q": "オープンソースソフトウェア（OSS）は、著作権が放棄されているため、ライセンス条件を確認せずに自由に使用・再配布できる。", "a": false, "e": "OSSも著作権は放棄されておらず、各ライセンス（MIT, GPL等）の条件に従う必要があります。"}, {"cat": "テクノロジ", "q": "IoT（Internet of Things）とは、PCやスマホだけでなく家電や自動車、センサーなど様々なモノがインターネットにつながる仕組みである。", "a": true, "e": "モノのインターネット（IoT）です。"}, {"cat": "テクノロジ", "q": "ソーシャルエンジニアリングとは、セキュリティソフトの脆弱性を突いてネットワーク経由で自動感染するプログラムのことである。", "a": false, "e": "肩越しに覗き見たり（ショルダーハッキング）、なりすまし電話で聞き出すなど人間の心理や隙を突く手法です。"}];
+
+const BEST_KEY = "tf_dobon_best_IP-DOBON";
+let deck = [];
+let idx = 0;
+let streak = 0;
+let startTime = 0;
+let best = Number(localStorage.getItem(BEST_KEY) || "0");
+let timerHandle = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getRank(n) {
+  if (n >= 50) return "🏆 ゴールド免許級";
+  if (n >= 30) return "👑 試験場トップ級";
+  if (n >= 15) return "🏅 本免クリア級";
+  if (n >= 5)  return "🚗 仮免レベル";
+  return "🔰 仮免見習い";
+}
+
+function updateLivePace() {
+  if (streak === 0) {
+    document.getElementById("live-avg").textContent = "--";
+    return;
+  }
+  const sec = (Date.now() - startTime) / 1000 / streak;
+  document.getElementById("live-avg").textContent = sec.toFixed(1);
+  const tag = document.getElementById("live-pace-tag");
+  if (sec <= 72) {
+    tag.textContent = "⚡ 本試験72秒/問 クリア";
+    tag.className = "pace-good";
+  } else {
+    tag.textContent = "🐢 本試験目安 72秒/問 超過";
+    tag.className = "pace-warn";
+  }
+}
+
+function renderQuestion() {
+  const q = deck[idx];
+  document.getElementById("q-meta").textContent = `Q${streak + 1} / ${q.cat}`;
+  const r8El = document.getElementById("q-r8");
+  if (q.tag) { r8El.textContent = q.tag; r8El.classList.remove("hidden"); } else { r8El.classList.add("hidden"); }
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("streak-num").textContent = String(streak);
+  document.getElementById("best-num").textContent = String(best);
+  updateLivePace();
+}
+
+function startGame() {
+  deck = shuffle(QUESTIONS);
+  idx = 0;
+  streak = 0;
+  startTime = Date.now();
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("play-screen").classList.remove("hidden");
+  renderQuestion();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(updateLivePace, 500);
+}
+
+function answer(choice, confident) {
+  const q = deck[idx];
+  if (choice === q.a) {
+    streak++;
+    if (streak > best) {
+      best = streak;
+      localStorage.setItem(BEST_KEY, String(best));
+    }
+    const card = document.getElementById("q-card");
+    card.classList.add("flash-ok");
+    setTimeout(() => card.classList.remove("flash-ok"), 140);
+
+    if (streak >= deck.length) {
+      finishGame(true, null, confident);
+    } else {
+      idx++;
+      renderQuestion();
+    }
+  } else {
+    finishGame(false, q, confident);
+  }
+}
+
+function finishGame(won, missedQ, confident) {
+  clearInterval(timerHandle);
+  const totalSec = Math.max(0.5, (Date.now() - startTime) / 1000);
+  const answeredCount = won ? streak : streak + 1;
+  const avgSec = (totalSec / answeredCount).toFixed(1);
+
+  document.getElementById("play-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const titleEl = document.getElementById("res-title");
+  if (won) {
+    titleEl.textContent = "🏆 全${deck.length}問完全制覇！";
+    titleEl.className = "res-title win";
+  } else {
+    titleEl.textContent = "💥 ドボン！";
+    titleEl.className = "res-title";
+  }
+  document.getElementById("res-streak").textContent = `${streak}問連続正解`;
+  document.getElementById("res-best-msg").textContent = `自己ベスト: ${best}問`;
+
+  const rank = getRank(streak);
+  document.getElementById("res-rank-label").textContent = rank;
+
+  const diffText = Number(avgSec) <= 72 ? "⚡ 本試験ペース達成！" : "🐢 もう少しテンポアップ！";
+  document.getElementById("res-pace").textContent = `⏱ 平均解答時間: ${avgSec} 秒/問（本試験目安: 72秒/問）— ${diffText}`;
+
+  const bigDobon = document.getElementById("warn-big-dobon");
+  if (!won && confident) {
+    bigDobon.classList.remove("hidden");
+  } else {
+    bigDobon.classList.add("hidden");
+  }
+
+  const explCard = document.getElementById("expl-card");
+  if (missedQ) {
+    explCard.classList.remove("hidden");
+    document.getElementById("expl-q").textContent = missedQ.q;
+    document.getElementById("expl-a").textContent = `正解: ${missedQ.a ? "⭕ 正しい" : "❌ 誤り"}`;
+    document.getElementById("expl-body").textContent = missedQ.e;
+  } else {
+    explCard.classList.add("hidden");
+  }
+
+  const tweetText = `【ITパスポート ○×ドボンチャレンジ】\n記録: ${streak}問連続正解（${rank}）\n平均解答: ${avgSec}秒/問（本試験目安 72秒/問）\n${!won && confident ? "💥 自信あり×誤答（大ドボン）！" : ""}\n\nワンタップ即判定で挑戦👇\n#テストファースト学習法 @takasubooks`;
+  document.getElementById("btn-share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
+}
+
+startGame();
+</script>
+</body>
+</html>
