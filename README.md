@@ -5,7 +5,7 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **書籍『[テストファースト学習法](https://amzn.asia/d/00OJ2O9d)』（Amazon）公式コンパニオン・全34資格・1,134問CBTハブ（GitHub Pages）**  
+> **書籍『[テストファースト学習法](https://link.amazon/B0glPPFUI)』（Amazon）公式コンパニオン・全34資格・1,134問CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
 参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,134問** の統合学習ガイド＆本番CBTスプリントハブです。
