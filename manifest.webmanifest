@@ -1,7 +1,7 @@
 {
   "name": "きっぷうりば｜テストファースト学習法 CBTハブ",
   "short_name": "きっぷうりば",
-  "description": "まず10問解く！全34資格・1,134問の無料CBT模擬試験ハブ",
+  "description": "まず10問解く！全38資格の無料CBT模擬試験ハブ",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +10,22 @@
   "lang": "ja",
   "icons": [
     {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
