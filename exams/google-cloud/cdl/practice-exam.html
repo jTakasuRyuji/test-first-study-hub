@@ -691,18 +691,18 @@
     </div>
 
     <div class="mode-grid" role="radiogroup" aria-label="受験モード選択">
+      <label class="mode-card ta-card" style="border-width:2.5px; border-color:var(--ta-accent);">
+        <input type="radio" name="examMode" value="timeattack" checked>
+        <div>
+          <strong style="font-size:1.02rem;">⚡ テストファースト・スプリントモード</strong> <span style="display:inline-block; background:var(--ta-accent); color:#fff; font-size:0.72rem; font-weight:900; padding:0.1rem 0.45rem; border-radius:999px; margin-left:0.25rem; vertical-align:middle;">★ オススメ</span>
+          <div style="font-size:0.83rem; color:var(--muted);">「まず10問」初期診断・高難度5/10/15分スプリント・<code>↑○</code>除外の弱点リベンジで「ムダ・ムラ・ムリ」を排除します。</div>
+        </div>
+      </label>
       <label class="mode-card">
-        <input type="radio" name="examMode" value="exam" checked>
+        <input type="radio" name="examMode" value="exam">
         <div>
           <strong>本試験モード（本番 CBT）</strong>
           <div style="font-size:0.83rem; color:var(--muted);">全問出題。終了前に本番同様の Item Review 画面で未回答・フラグ問題を見直して採点します。</div>
-        </div>
-      </label>
-      <label class="mode-card ta-card">
-        <input type="radio" name="examMode" value="timeattack">
-        <div>
-          <strong>⚡ テストファースト・スプリントモード</strong>
-          <div style="font-size:0.83rem; color:var(--muted);">「まず10問」初期診断・高難度5/10/15分スプリント・<code>↑○</code>除外の弱点リベンジで「ムダ・ムラ・ムリ」を排除します。</div>
         </div>
       </label>
       <label class="mode-card">
@@ -723,7 +723,7 @@
 <!-- SME_AUTHOR_MODE_END -->
     </div>
 
-    <div class="ta-config hidden" id="ta-config">
+    <div class="ta-config" id="ta-config">
       <div><strong>⚡ スプリント種別（テストファースト学習法）:</strong></div>
       <div class="ta-presets" role="group" aria-label="スプリントプリセット">
         <button type="button" class="preset-btn active" data-sprint="diagnostic" data-min="10" data-qs="10">🩺 まず10問・初期診断（10分 / 全分野均等）</button>
