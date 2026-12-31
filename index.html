@@ -138,13 +138,64 @@
   /* Screen Split: Left Line Selector + Right Destination Ticket Buttons */
   .screen-grid {
     display: grid;
-    grid-template-columns: 205px 1fr;
+    grid-template-columns: 1fr;
     gap: 0.85rem;
     background: var(--screen-bg);
     border: 3px inset #64748b;
     border-radius: 8px;
     padding: 0.9rem;
   }
+  /* 2-Step Category Home & Back Bar */
+  .cat-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.65rem;
+  }
+  .cat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.85rem 0.9rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 2px solid #cbd5e1;
+    border-bottom-width: 4px;
+    border-left: 8px solid var(--cat-color, #334155);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-weight: 900;
+    font-size: 0.92rem;
+    color: #0f172a;
+    transition: transform 0.08s;
+  }
+  .cat-card:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .cat-card-ai {
+    background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+    border-color: #c084fc;
+    border-left-color: #9333ea;
+  }
+  .cat-back-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px dashed #cbd5e1;
+  }
+  .btn-cat-back {
+    background: #0f172a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hidden { display: none !important; }
+
   /* Left Line Buttons (券売機の左サイド路線ボタン) */
   .line-panel {
     display: flex;
@@ -486,7 +537,7 @@
     </div>
     <div class="screen-grid">
       <!-- Left Vertical Line Buttons -->
-      <nav class="line-panel" aria-label="路線選択">
+      <nav class="line-panel hidden" aria-label="路線選択">
         <button type="button" class="line-btn active" data-cat="all">
           <span><span class="dot" style="background:#0f172a;"></span> 全路線</span>
           <span class="line-cnt">35</span>
@@ -530,7 +581,12 @@
       </nav>
 
       <!-- Main Destination Ticket Button Grid -->
-      <div class="ticket-btn-grid" id="ticket-grid" role="listbox" aria-label="資格きっぷ一覧"></div>
+      <div id="cat-home" class="cat-home-grid"></div>
+      <div id="cat-back-bar" class="cat-back-bar hidden">
+        <button type="button" class="btn-cat-back" id="btn-cat-back">← 路線選択へ戻る</button>
+        <span id="cat-current-title" style="font-weight:900; font-size:0.95rem; color:#0f172a;"></span>
+      </div>
+      <div class="ticket-btn-grid hidden" id="ticket-grid" role="listbox" aria-label="資格きっぷ一覧"></div>
     </div>
 
     <!-- Bottom Magnetic Ticket Issue Slot -->
@@ -765,7 +821,7 @@ const SOLD_OUT_EXAMS = [
   { soldOut: true, cat: "fp", lineName: "FP線", st: "FP-C1", code: "CFP", level: 3, title: "CFP® 資格審査試験", sub: "国際ライセンス 6課目（専門教材へ）" },
 ];
 
-let activeCat = "all";
+let activeCat = null;
 let searchQuery = "";
 let selectedCode = EXAMS[0].code;
 
@@ -800,6 +856,27 @@ function selectExam(code, scrollOnMobile) {
   }
 }
 
+const CAT_LIST = [
+  { cat: "tag:ai", label: "🤖 AI関連（横断）", color: "#9333ea", ai: true },
+  { cat: "aws", label: "AWS線", color: "#ea580c" },
+  { cat: "azure", label: "Microsoft Learn線", color: "#0284c7" },
+  { cat: "gc", label: "Google Cloud線", color: "#16a34a" },
+  { cat: "ghai", label: "GitHub・AI線", color: "#0f172a" },
+  { cat: "comptia", label: "CompTIA線", color: "#dc2626" },
+  { cat: "dx", label: "DX・IT基礎・免許線", color: "#ca8a04" },
+  { cat: "ipa", label: "IPA 情報処理線", color: "#1e3a8a" },
+  { cat: "fp", label: "FP線（電卓付）", color: "#7c3aed" },
+  { cat: "all", label: "📋 全路線を一覧表示", color: "#475569" }
+];
+
+document.getElementById("btn-cat-back").addEventListener("click", () => {
+  activeCat = null;
+  searchQuery = "";
+  const si = document.getElementById("search-input");
+  if (si) si.value = "";
+  renderMachine();
+});
+
 function renderMachine() {
   let totalMastered = 0, totalDanger = 0;
   EXAMS.forEach(ex => {
@@ -811,8 +888,35 @@ function renderMachine() {
   document.getElementById("led-danger").textContent = String(totalDanger);
 
   const q = searchQuery.trim().toLowerCase();
+  const catHome = document.getElementById("cat-home");
+  const backBar = document.getElementById("cat-back-bar");
+  const gridEl = document.getElementById("ticket-grid");
+
+  if (!activeCat && !q) {
+    catHome.classList.remove("hidden");
+    backBar.classList.add("hidden");
+    gridEl.classList.add("hidden");
+    catHome.innerHTML = "";
+    CAT_LIST.forEach(c => {
+      const cnt = c.cat === "all" ? EXAMS.length : c.cat === "tag:ai" ? EXAMS.filter(e => e.ai).length : EXAMS.filter(e => e.cat === c.cat).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-card" + (c.ai ? " cat-card-ai" : "");
+      btn.style.setProperty("--cat-color", c.color);
+      btn.innerHTML = `<span>${c.label}</span><span class="line-cnt">${cnt}</span>`;
+      btn.addEventListener("click", () => { activeCat = c.cat; renderMachine(); });
+      catHome.appendChild(btn);
+    });
+    return;
+  }
+
+  catHome.classList.add("hidden");
+  backBar.classList.remove("hidden");
+  gridEl.classList.remove("hidden");
+  const curMeta = CAT_LIST.find(c => c.cat === activeCat);
+  document.getElementById("cat-current-title").textContent = q ? `🔍 検索結果: "${searchQuery}"` : (curMeta ? curMeta.label : "全路線");
   const filtered = EXAMS.filter(ex => {
-    if (activeCat === "tag:ai") { if (!ex.ai) return false; } else if (activeCat !== "all" && ex.cat !== activeCat) return false;
+    if (activeCat === "tag:ai") { if (!ex.ai) return false; } else if (activeCat && activeCat !== "all" && ex.cat !== activeCat) return false;
     const lvLabel = (LEVEL_META[ex.level || 1] || LEVEL_META[1]).label;
     if (q && !(ex.title + " " + ex.fullTitle + " " + ex.code + " " + ex.st + " " + ex.sub + " " + ex.lineName + " " + lvLabel).toLowerCase().includes(q)) return false;
     return true;
@@ -849,7 +953,7 @@ function renderMachine() {
     grid.appendChild(btn);
   });
 
-  if (activeCat !== "all") {
+  if (activeCat && activeCat !== "all") {
     const soldFiltered = SOLD_OUT_EXAMS.filter(ex => {
       if (activeCat === "tag:ai") { if (!ex.ai) return false; }
       else if (ex.cat !== activeCat) return false;
