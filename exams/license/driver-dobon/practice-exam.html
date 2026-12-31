@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>原付・普通自動車免許 ○×ドボンチャレンジ｜テストファースト学習法</title>
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCP27ZKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-light: #fef2f2;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .topbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .badge-dobon {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.9rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .streak-box {
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+  .streak-num {
+    color: var(--green);
+    font-size: 1.4rem;
+  }
+  .pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .pace-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .pace-good { color: var(--green-dark); }
+  .pace-warn { color: #d97706; }
+  .q-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.1rem;
+    flex: 1;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .q-card.flash-ok {
+    background: #dcfce7;
+    border-color: var(--green);
+  }
+  .q-meta {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .btn-section-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .ans-btn {
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    transition: transform 0.06s ease;
+    user-select: none;
+  }
+  .ans-btn:active { transform: scale(0.97); }
+  .ans-main { font-size: 1.1rem; }
+  .ans-sub { font-size: 0.74rem; opacity: 0.92; }
+
+  .btn-hi-o { background: var(--green); color: #fff; border: 2px solid var(--green-dark); }
+  .btn-hi-x { background: var(--red); color: #fff; border: 2px solid var(--red-dark); }
+  .btn-lo-o { background: var(--green-light); color: var(--green-dark); border: 2px solid var(--green); }
+  .btn-lo-x { background: var(--red-light); color: var(--red-dark); border: 2px solid var(--red); }
+
+  /* Result Screen */
+  .hidden { display: none !important; }
+  .res-hero {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .res-title { font-size: 1.8rem; font-weight: 900; margin: 0 0 0.25rem; color: var(--red); }
+  .res-title.win { color: var(--green); }
+  .res-streak { font-size: 1.35rem; font-weight: 900; margin: 0.2rem 0; }
+  .res-rank {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .res-pace {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .warn-big-dobon {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-weight: 900;
+    font-size: 0.92rem;
+  }
+  .expl-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .act-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .act-x { background: #0f1419; color: #fff; }
+  .act-retry { background: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../index.html">← きっぷうりばへ</a>
+    <span class="badge-dobon">💣 ドボンモード（原付・普通免許）</span>
+  </header>
+
+  <!-- Play Screen -->
+  <main class="wrap" id="play-screen">
+    <div class="stats-row">
+      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span>問 🔥</div>
+      <div class="pill">BEST <span id="best-num">0</span>問</div>
+    </div>
+
+    <div class="pace-bar">
+      <span>⏱ 平均解答: <strong id="live-avg">--</strong> 秒/問</span>
+      <span id="live-pace-tag" class="pace-good">本試験目安 30秒/問</span>
+    </div>
+
+    <section class="q-card" id="q-card">
+      <div class="q-meta" id="q-meta">Q1 / 交通ルール</div>
+      <p class="q-text" id="q-text">読み込み中...</p>
+    </section>
+
+    <div>
+      <div class="btn-section-label">【 自信あり ↑ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-hi-o" onclick="answer(true, true)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+        <button type="button" class="ans-btn btn-hi-x" onclick="answer(false, true)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信あり↑)</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="btn-section-label">【 自信ナシ ↓ 】（押した瞬間に即決定）</div>
+      <div class="grid-2x2">
+        <button type="button" class="ans-btn btn-lo-o" onclick="answer(true, false)">
+          <span class="ans-main">⭕ 正しい</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+        <button type="button" class="ans-btn btn-lo-x" onclick="answer(false, false)">
+          <span class="ans-main">❌ 誤り</span>
+          <span class="ans-sub">(自信ナシ↓)</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Result Screen -->
+  <main class="wrap hidden" id="result-screen">
+    <div class="res-hero">
+      <h1 class="res-title" id="res-title">💥 ドボン！</h1>
+      <div class="res-streak" id="res-streak">0問連続正解</div>
+      <div style="font-size:0.82rem; color:var(--muted);" id="res-best-msg"></div>
+    </div>
+
+    <div class="res-rank">
+      <span>獲得称号</span>
+      <span id="res-rank-label">🔰 仮免見習い</span>
+    </div>
+
+    <div class="res-pace" id="res-pace">
+      ⏱ 平均解答時間: -- 秒/問（本試験 30秒/問）
+    </div>
+
+    <div class="warn-big-dobon hidden" id="warn-big-dobon">
+      ⚠️ 自信あり×誤答（大ドボン）💥 — 思い込みに注意！
+    </div>
+
+    <div class="expl-card hidden" id="expl-card">
+      <div style="font-weight:900; margin-bottom:0.25rem;">【間違えた問題の解説】</div>
+      <div id="expl-q" style="font-weight:700; margin-bottom:0.35rem;"></div>
+      <div id="expl-a" style="color:var(--green-dark); font-weight:800; margin-bottom:0.25rem;"></div>
+      <div id="expl-body"></div>
+    </div>
+
+    <a class="act-btn act-x" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">𝕏 記録をツイート ↗</a>
+    <button type="button" class="act-btn act-retry" onclick="startGame()">🔁 もう一回挑戦</button>
+  </main>
+
+<script>
+const QUESTIONS = [
+  { cat: "交差点・通行", q: "交差点の30m手前から追い越しは禁止されている。", a: true, e: "交差点とその手前30m以内は追い越し禁止です。" },
+  { cat: "原付ルール", q: "原動機付自転車の二段階右折は、片側3車線以上の交差点（標識指定除く）で行う。", a: true, e: "片側3車線以上（車両通行帯が3つ以上）の交差点では原則二段階右折です。" },
+  { cat: "標識・標示", q: "「車両進入禁止」の標識がある道路では、自転車や歩行者も進入してはならない。", a: false, e: "「車両進入禁止」は車両が対象であり、歩行者は通行できます。" },
+  { cat: "駐停車禁止", q: "消火栓から5m以内の場所は、駐車も停車も禁止されている。", a: false, e: "消火栓から5m以内は「駐車禁止」ですが、停車は禁止されていません。" },
+  { cat: "信号機", q: "黄色の灯火の点滅信号では、歩行者も車も一時停止してから進まなければならない。", a: false, e: "黄色の点滅は「他の交通に注意して進むことができる」であり、一時停止義務はありません（赤の点滅が一時停止）。" },
+  { cat: "速度", q: "原動機付自転車の法定最高速度は、標識や標示がなければ時速30kmである。", a: true, e: "原付の法定最高速度は30km/hです。" },
+  { cat: "踏切", q: "踏切を通過するときは、安全を確認できた場合でも必ず直前で一時停止しなければならない。", a: true, e: "信号機がある場合を除き、踏切の直前では必ず一時停止が必要です。" },
+  { cat: "追い越し", q: "前の車が原動機付自転車を追い越そうとしているときは、その後ろから二重追い越しをしてもよい。", a: false, e: "前の車が自動車を追い越そうとしているときの二重追い越しは禁止ですが、原付・軽車両を追い越す場合は禁止対象外です…いいえ、道路交通法では「前の車が原付以外の自動車を追い越そうとしているとき」の二重追い越しが禁止なので、原付を追い越している前の車を追い越すこと自体は二重追い越し禁止にあたりません（ただし安全確認が必要）。" },
+  { cat: "優先関係", q: "交差点で右折するときは、直進してくる対向車よりも先に右折してよい。", a: false, e: "右折車は直進車・左折車の進行を妨げてはなりません。" },
+  { cat: "駐停車禁止", q: "バス停の標示柱から10m以内の場所は、運行時間外であっても駐停車禁止である。", a: false, e: "運行時間中に限り駐停車禁止です。" },
+  { cat: "高速道路", q: "高速自動車国道の本線車道では、標識がなければ普通自動車の最低速度は時速50kmである。", a: true, e: "高速自動車国道の本線車道における法定最低速度は50km/hです。" },
+  { cat: "高速道路", q: "原動機付自転車（50cc以下）は、高速自動車国道を通行することができる。", a: false, e: "原付（125cc以下の自動二輪含む）は高速道路を通行できません。" },
+  { cat: "安全運転", q: "飲酒運転は、少しのお酒であれば運転に支障がないため処罰されない。", a: false, e: "酒気帯び運転・酒酔い運転ともに厳しく禁止・処罰されます。" },
+  { cat: "乗車・積載", q: "普通自動車にチャイルドシートを取り付けずに、6歳未満の幼児を乗車させてよい。", a: false, e: "6歳未満の幼児には原則としてチャイルドシートの使用が義務付けられています。" },
+  { cat: "原付ルール", q: "原動機付自転車は、2人乗りをすることができる。", a: false, e: "原付（50cc以下）は定員1名のため2人乗り禁止です。" },
+  { cat: "合図", q: "右折や左折をするときの合図は、その行為をしようとする地点から30m手前で行う。", a: true, e: "右左折・転回の合図は30m手前で行います（進路変更は約3秒前）。" },
+  { cat: "合図", q: "進路変更をするときの合図は、進路を変えようとする約3秒前に行う。", a: true, e: "進路変更は3秒前、右左折は30m手前がルールです。" },
+  { cat: "歩行者保護", q: "横断歩道に近づいたとき、歩行者がいないことが明らかな場合はそのままの速度で通過してよい。", a: true, e: "歩行者がいないことが明らかなときは徐行せずにそのまま通過できます。" },
+  { cat: "歩行者保護", q: "横断歩道の手前に停止している車があるときは、その側方を通過して前に出る前に一時停止しなければならない。", a: true, e: "死角からの歩行者飛び出しを防ぐため、必ず一時停止が必要です。" },
+  { cat: "緊急車両", q: "交差点やその付近で緊急自動車が近づいてきたときは、交差点を避けて道路の左側に寄り一時停止する。", a: true, e: "交差点付近では交差点を避け、左側に寄って一時停止します。" },
+  { cat: "追い越し", q: "急な上り坂の頂上付近は追い越し禁止だが、下り坂の途中は追い越し禁止ではない。", a: false, e: "急な「下り坂」も追い越し禁止場所に含まれます。" },
+  { cat: "追い越し", q: "トンネル内では、車両通行帯がある場合に限り追い越しが禁止されていない。", a: true, e: "車両通行帯があるトンネル内では追い越しが禁止されていません（ない場合は禁止）。" },
+  { cat: "駐停車", q: "坂の頂上付近や勾配の急な坂は、駐車も停車も禁止されている。", a: true, e: "見通しが悪く危険なため駐停車禁止場所です。" },
+  { cat: "駐停車", q: "軌道敷（路面電車のレール）内は、危険防止のためやむを得ない場合を除き駐停車禁止である。", a: true, e: "軌道敷内は駐停車禁止です。" },
+  { cat: "タイヤ・点検", q: "タイヤの空気圧が低すぎると、高速走行時にスタンディングウェーブ現象が起きやすくなる。", a: true, e: "空気圧不足はスタンディングウェーブ現象の原因になります。" },
+  { cat: "雨天・視界", q: "ハイドロプレーニング現象は、タイヤの溝がすり減っていたり速度が速すぎたりすると起きやすい。", a: true, e: "水膜でタイヤが浮く現象で、摩耗タイヤ・高速走行で発生しやすくなります。" },
+  { cat: "二輪車", q: "二輪車でカーブを曲がるときは、車体を傾けながらクラッチを切って惰性で曲がると安定する。", a: false, e: "カーブ中はクラッチを切らず、エンジンブレーキや適度な駆動力を保って曲がります。" },
+  { cat: "免許制度", q: "初心運転者期間（免許取得後1年間）は、普通自動車に初心者マークを付けなければならない。", a: true, e: "取得後1年間は初心者マークの表示義務があります。" },
+  { cat: "免許制度", q: "普通自動車免許を取得すると、排気量125cc以下の普通自動二輪車も運転できる。", a: false, e: "普通自動車免許で運転できるのは原付（50cc以下）と小型特殊自動車までです。" },
+  { cat: "信号機", q: "青色の灯火の信号であっても、右折や左折をするときは横断歩道を渡る歩行者に注意しなければならない。", a: true, e: "青信号でも歩行者優先・安全確認義務があります。" },
+  { cat: "安全確認", q: "自動車を運転するときは、シートベルトを運転席と助手席だけでなく後部座席でも着用しなければならない。", a: true, e: "全席シートベルト着用が義務です。" },
+  { cat: "夜間走行", q: "夜間、対向車と行き違うときは、前照灯を下向き（ロービーム）に切り替えるか減光する。", a: true, e: "対向車の眩惑を防ぐためロービームに切り替えます。" },
+  { cat: "夜間走行", q: "夜間、街灯が多く明るい市街地では、前照灯を消して車幅灯（スモールライト）だけで走行してよい。", a: false, e: "夜間は明るさに関わらず前照灯（ヘッドライト）の点灯が必要です。" },
+  { cat: "徐行", q: "見通しの悪い交差点で、左右の道路が優先道路であっても徐行しなければならない。", a: true, e: "見通しの悪い交差点では徐行義務があります（優先道路を走行中を除く）。" },
+  { cat: "徐行", q: "「徐行」とは、車がすぐに停止できるような速度（おおむね時速10km以下）で進むことである。", a: true, e: "すぐに停止できる速度で進むことが徐行の定義です。" },
+  { cat: "車間距離", q: "路面が濡れているときやタイヤがすり減っているときは、乾いた路面より制動距離が長くなる。", a: true, e: "摩擦が減るため制動距離は長くなります。" },
+  { cat: "車間距離", q: "空走距離とは、運転者が危険を感じてからブレーキを踏み、実際にブレーキが効き始めるまでに進む距離である。", a: true, e: "空走距離＋制動距離＝停止距離です。" },
+  { cat: "車両通行帯", q: "同じ方向に2つ以上の車両通行帯がある道路では、最も右側の車線は追い越しなどのために空けておく。", a: true, e: "キープレフトの原則により、一番右側は追い越し等のために空けておきます。" },
+  { cat: "優先道路", q: "交差点の手前に「一時停止」の標識があるときは、停止線の直前で必ず一時停止しなければならない。", a: true, e: "停止線がある場合はその直前で一時停止します。" },
+  { cat: "故障・事故", q: "高速道路で車が故障して停止したときは、ハザードランプを点灯し停止表示器材を置く。", a: true, e: "後続車への合図のためハザード＋停止表示器材の設置が必要です。" },
+  { cat: "携帯電話", q: "運転中にスマートフォンを手に持って通話したり画面を注視したりすることは禁止されている。", a: true, e: "ながら運転は厳禁・厳罰化されています。" },
+  { cat: "歩行者", q: "歩行者のそばを通るときは、安全な間隔をあけるか、あけられないときは徐行しなければならない。", a: true, e: "安全間隔または徐行が義務です。" },
+  { cat: "原付ルール", q: "原動機付自転車で二段階右折をするときは、交差点の向こう側まで直進し、向きを変えて信号が青になってから進む。", a: true, e: "二段階右折の正しい手順です。" },
+  { cat: "駐停車", q: "道路の曲がり角から5m以内の場所は、駐車も停車も禁止されている。", a: true, e: "曲がり角から5m以内は駐停車禁止です。" },
+  { cat: "駐停車", q: "駐車場や車庫の出入口から3m以内の場所は、駐停車禁止である。", a: false, e: "車庫等の出入口から3m以内は「駐車禁止」ですが、停車は可能です。" },
+  { cat: "標識", q: "「追い越しのため右側部分にはみ出し通行禁止」の標識がある場所では、はみ出さなければ追い越しをしてよい。", a: true, e: "中央線からはみ出さずに追い越すことは禁止されていません。" },
+  { cat: "信号", q: "黄色の灯火の信号のとき、すでに停止線に近づいていて安全に停止できない場合はそのまま進むことができる。", a: true, e: "安全に停止できない場合はそのまま進めます。" },
+  { cat: "安全運転", q: "疲れや眠気を感じたときは、窓を開けて換気をすればそのまま運転を続けても安全である。", a: false, e: "無理に運転を続けず、安全な場所に止めて休息をとるべきです。" },
+  { cat: "積載", q: "普通自動車の荷物の積載は、車両の長さと幅をそれぞれ1.2倍まで超えて積むことができる。", a: true, e: "長さは自動車の長さの1.2倍、幅は自動車の幅の1.2倍までです（2022年改正）。" },
+  { cat: "事故対応", q: "交通事故を起こしたときは、軽微な物損事故であっても警察へ報告する義務がある。", a: true, e: "人身・物損に関わらず警察への報告義務があります。" }
+];
+
+const BEST_KEY = "tf_dobon_best_LICENSE-DOBON";
+let deck = [];
+let idx = 0;
+let streak = 0;
+let startTime = 0;
+let best = Number(localStorage.getItem(BEST_KEY) || "0");
+let timerHandle = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getRank(n) {
+  if (n >= 50) return "🏆 ゴールド免許級";
+  if (n >= 30) return "👑 試験場トップ級";
+  if (n >= 15) return "🏅 本免クリア級";
+  if (n >= 5)  return "🚗 仮免レベル";
+  return "🔰 仮免見習い";
+}
+
+function updateLivePace() {
+  if (streak === 0) {
+    document.getElementById("live-avg").textContent = "--";
+    return;
+  }
+  const sec = (Date.now() - startTime) / 1000 / streak;
+  document.getElementById("live-avg").textContent = sec.toFixed(1);
+  const tag = document.getElementById("live-pace-tag");
+  if (sec <= 30) {
+    tag.textContent = "⚡ 本試験30秒/問 クリア";
+    tag.className = "pace-good";
+  } else {
+    tag.textContent = "🐢 本試験目安 30秒/問 超過";
+    tag.className = "pace-warn";
+  }
+}
+
+function renderQuestion() {
+  const q = deck[idx];
+  document.getElementById("q-meta").textContent = `Q${streak + 1} / ${q.cat}`;
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("streak-num").textContent = String(streak);
+  document.getElementById("best-num").textContent = String(best);
+  updateLivePace();
+}
+
+function startGame() {
+  deck = shuffle(QUESTIONS);
+  idx = 0;
+  streak = 0;
+  startTime = Date.now();
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("play-screen").classList.remove("hidden");
+  renderQuestion();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(updateLivePace, 500);
+}
+
+function answer(choice, confident) {
+  const q = deck[idx];
+  if (choice === q.a) {
+    streak++;
+    if (streak > best) {
+      best = streak;
+      localStorage.setItem(BEST_KEY, String(best));
+    }
+    const card = document.getElementById("q-card");
+    card.classList.add("flash-ok");
+    setTimeout(() => card.classList.remove("flash-ok"), 140);
+
+    if (streak >= deck.length) {
+      finishGame(true, null, confident);
+    } else {
+      idx++;
+      renderQuestion();
+    }
+  } else {
+    finishGame(false, q, confident);
+  }
+}
+
+function finishGame(won, missedQ, confident) {
+  clearInterval(timerHandle);
+  const totalSec = Math.max(0.5, (Date.now() - startTime) / 1000);
+  const answeredCount = won ? streak : streak + 1;
+  const avgSec = (totalSec / answeredCount).toFixed(1);
+
+  document.getElementById("play-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const titleEl = document.getElementById("res-title");
+  if (won) {
+    titleEl.textContent = "🏆 全50問完全制覇！";
+    titleEl.className = "res-title win";
+  } else {
+    titleEl.textContent = "💥 ドボン！";
+    titleEl.className = "res-title";
+  }
+  document.getElementById("res-streak").textContent = `${streak}問連続正解`;
+  document.getElementById("res-best-msg").textContent = `自己ベスト: ${best}問`;
+
+  const rank = getRank(streak);
+  document.getElementById("res-rank-label").textContent = rank;
+
+  const diffText = Number(avgSec) <= 30 ? "⚡ 本試験ペース達成！" : "🐢 もう少しテンポアップ！";
+  document.getElementById("res-pace").textContent = `⏱ 平均解答時間: ${avgSec} 秒/問（本試験目安: 30秒/問）— ${diffText}`;
+
+  const bigDobon = document.getElementById("warn-big-dobon");
+  if (!won && confident) {
+    bigDobon.classList.remove("hidden");
+  } else {
+    bigDobon.classList.add("hidden");
+  }
+
+  const explCard = document.getElementById("expl-card");
+  if (missedQ) {
+    explCard.classList.remove("hidden");
+    document.getElementById("expl-q").textContent = missedQ.q;
+    document.getElementById("expl-a").textContent = `正解: ${missedQ.a ? "⭕ 正しい" : "❌ 誤り"}`;
+    document.getElementById("expl-body").textContent = missedQ.e;
+  } else {
+    explCard.classList.add("hidden");
+  }
+
+  const tweetText = `【運転免許 ○×ドボンチャレンジ】\n記録: ${streak}問連続正解（${rank}）\n平均解答: ${avgSec}秒/問（本試験目安 30秒/問）\n${!won && confident ? "💥 自信あり×誤答（大ドボン）！" : ""}\n\nワンタップ即判定で挑戦👇\n#テストファースト学習法 @takasubooks`;
+  document.getElementById("btn-share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent("https://jtakasuryuji.github.io/test-first-study-hub/")}`;
+}
+
+startGame();
+</script>
+</body>
+</html>
