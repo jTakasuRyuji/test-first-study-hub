@@ -259,7 +259,7 @@
   <!-- Play Screen -->
   <main class="wrap" id="play-screen">
     <div class="stats-row">
-      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span>問 🔥</div>
+      <div class="streak-box">連続正答 <span class="streak-num" id="streak-num">0</span><span id="total-num" style="font-size:0.9rem; color:var(--muted);"></span>問 🔥</div>
       <div class="pill">BEST <span id="best-num">0</span>問</div>
     </div>
 
@@ -462,6 +462,7 @@ function renderQuestion() {
   if (q.tag) { r8El.textContent = q.tag; r8El.classList.remove("hidden"); } else { r8El.classList.add("hidden"); }
   document.getElementById("q-text").textContent = q.q;
   document.getElementById("streak-num").textContent = String(streak);
+  document.getElementById("total-num").textContent = ` / ${deck.length}`;
   document.getElementById("best-num").textContent = String(best);
   updateLivePace();
 }
