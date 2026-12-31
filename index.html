@@ -540,7 +540,7 @@
       <nav class="line-panel hidden" aria-label="路線選択">
         <button type="button" class="line-btn active" data-cat="all">
           <span><span class="dot" style="background:#0f172a;"></span> 全路線</span>
-          <span class="line-cnt">35</span>
+          <span class="line-cnt">38</span>
         </button>
         <button type="button" class="line-btn line-btn-ai" data-cat="tag:ai">
           <span><span class="dot" style="background:#9333ea;"></span> 🤖 AI関連（横断）</span>
@@ -782,6 +782,9 @@ const EXAMS = [
   { cat: "dx", lineName: "DX・IT基礎線 (ITSS Lv1)", st: "DX-04", code: "LINUC-1", level: 1, storageKey: "tf_cbt_mastery_v1_LINUC-1", title: "LinuC レベル 1", fullTitle: "LinuC レベル 1（101/102 統合入門）", sub: "Linux基礎/systemd/NW/コンテナ・Pearson VUE", count: 15, path: "./exams/dx/linuc-1/", syllabus: "https://linuc.org/linuc1/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/dx/linuc-1/README.md" },
   { cat: "dx", lineName: "DX・IT基礎線 (ITSS Lv1)", st: "DX-05", code: "ITIL4-F", level: 1, storageKey: "tf_cbt_mastery_v1_ITIL4-F", title: "ITIL 4 Foundation", fullTitle: "ITIL 4 Foundation", sub: "ITサービス管理入門・SVS/7原則・60分・合格65%", count: 15, path: "./exams/dx/itil4-foundation/", syllabus: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565", guide: "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/dx/itil4-foundation/README.md" },
   { cat: "dx", lineName: "DX・IT基礎線", st: "EX-01", code: "LICENSE-DOBON", level: 1, storageKey: "tf_dobon_best_LICENSE-DOBON", title: "原付・普通免許（ドボン）", fullTitle: "原付・普通自動車免許 ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験30秒/問）", count: 75, path: "./exams/license/driver-dobon/", syllabus: "https://www.npa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "fp", lineName: "FP線（電卓付）", st: "FP-03", code: "FP3-DOBON", level: 1, storageKey: "tf_dobon_best_FP3-DOBON", title: "FP3級（○×ドボン）", fullTitle: "FP3級 学科 ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験60秒/問）", count: 30, path: "./exams/fp/grade3-dobon/", syllabus: "https://www.kinzai.or.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-04", code: "IP-DOBON", level: 1, storageKey: "tf_dobon_best_IP-DOBON", title: "ITパスポート（○×ドボン）", fullTitle: "ITパスポート ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験72秒/問）", count: 30, path: "./exams/ipa/ip-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-05", code: "SG-DOBON", level: 2, storageKey: "tf_dobon_best_SG-DOBON", title: "SG（○×ドボン）", fullTitle: "情報セキュリティマネジメント ○×ドボン", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験100秒/問）", count: 30, path: "./exams/ipa/sg-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
 ];
 
 
@@ -869,10 +872,7 @@ const CAT_LIST = [
   { cat: "comptia", label: "CompTIA線", color: "#dc2626" },
   { cat: "dx", label: "DX・IT基礎・免許線", color: "#ca8a04" },
   { cat: "ipa", label: "IPA 情報処理線", color: "#1e3a8a" },
-  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-04", code: "IP-DOBON", level: 1, storageKey: "tf_dobon_best_IP-DOBON", title: "ITパスポート（○×ドボン）", fullTitle: "ITパスポート ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験72秒/問）", count: 30, path: "./exams/ipa/ip-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
-  { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-05", code: "SG-DOBON", level: 2, storageKey: "tf_dobon_best_SG-DOBON", title: "SG（○×ドボン）", fullTitle: "情報セキュリティマネジメント ○×ドボン", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験100秒/問）", count: 30, path: "./exams/ipa/sg-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
   { cat: "fp", label: "FP線（電卓付）", color: "#7c3aed" },
-  { cat: "fp", lineName: "FP線（電卓付）", st: "FP-03", code: "FP3-DOBON", level: 1, storageKey: "tf_dobon_best_FP3-DOBON", title: "FP3級（○×ドボン）", fullTitle: "FP3級 学科 ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験60秒/問）", count: 30, path: "./exams/fp/grade3-dobon/", syllabus: "https://www.kinzai.or.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
   { cat: "all", label: "📋 全路線を一覧表示", color: "#475569" }
 ];
 
