@@ -785,10 +785,17 @@ const EXAMS = [
   { cat: "fp", lineName: "FP線（電卓付）", st: "FP-03", code: "FP3-DOBON", level: 1, storageKey: "tf_dobon_best_FP3-DOBON", title: "FP3級（○×ドボン）", fullTitle: "FP3級 学科 ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験60秒/問）", count: 30, path: "./exams/fp/grade3-dobon/", syllabus: "https://www.kinzai.or.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
   { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-04", code: "IP-DOBON", level: 1, storageKey: "tf_dobon_best_IP-DOBON", title: "ITパスポート（○×ドボン）", fullTitle: "ITパスポート ○×ドボンチャレンジ", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験72秒/問）", count: 30, path: "./exams/ipa/ip-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
   { cat: "ipa", lineName: "IPA 情報処理線", st: "IP-05", code: "SG-DOBON", level: 2, storageKey: "tf_dobon_best_SG-DOBON", title: "SG（○×ドボン）", fullTitle: "情報セキュリティマネジメント ○×ドボン", sub: "ワンタップ即決定・連続正答＆平均秒数（本試験100秒/問）", count: 30, path: "./exams/ipa/sg-dobon/", syllabus: "https://www3.jitec.ipa.go.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-01", code: "PRIVACY-OFFICER", level: 1, storageKey: "tf_cbt_mastery_v1_PRIVACY-OFFICER", title: "個人情報保護士", fullTitle: "個人情報保護士認定試験", sub: "CBTS 4択・法改正/マイナンバー対応", count: 15, path: "./exams/cbts/privacy-officer/", syllabus: "https://www.joho-gakushu.or.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-02", code: "MENTAL-3", level: 1, storageKey: "tf_cbt_mastery_v1_MENTAL-3", title: "メンタルヘルスIII種", fullTitle: "メンタルヘルス・マネジメント検定 III種（セルフケア）", sub: "商工会議所CBT 4択・ストレス対処", count: 15, path: "./exams/cbts/mental-health-3/", syllabus: "https://www.mental-health.ne.jp/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-03", code: "BIZ-LAW-3", level: 1, storageKey: "tf_cbt_mastery_v1_BIZ-LAW-3", title: "ビジネス実務法務3級", fullTitle: "ビジネス実務法務検定試験 3級", sub: "商工会議所CBT 4択・民法/会社法/知財", count: 15, path: "./exams/cbts/biz-law-3/", syllabus: "https://kentei.tokyo-cci.or.jp/houmu/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
+  { cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-04", code: "DX-KENTEI", ai: true, level: 1, storageKey: "tf_cbt_mastery_v1_DX-KENTEI", title: "DX検定™", fullTitle: "DX検定™（日本イノベーション融合学会）", sub: "CBT 4択・AI/データ/クラウド/先端技術", count: 15, path: "./exams/cbts/dx-kentei/", syllabus: "https://www.nextet.jp/kentei/dx/", guide: "https://github.com/jTakasuRyuji/test-first-study-hub" },
 ];
 
 
 const SOLD_OUT_EXAMS = [
+  // CBTS 上位
+  { soldOut: true, cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-U1", code: "BIZ-LAW-2", level: 2, title: "ビジネス実務法務2級", sub: "応用実務・取引法務（専門教材へ）" },
+  { soldOut: true, cat: "cbts", lineName: "ビジネス・法務・CBTS線", st: "CB-U2", code: "MENTAL-2", level: 2, title: "メンタルヘルスII種", sub: "ラインケアコース（専門教材へ）" },
   // AWS 上位
   { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-P1", code: "SAP-C02", level: 3, title: "AWS SAP-C02", sub: "Solutions Architect - Professional（専門教材へ）" },
   { soldOut: true, cat: "aws", lineName: "AWS線", st: "AW-P2", code: "DOP-C02", level: 3, title: "AWS DOP-C02", sub: "DevOps Engineer - Professional（専門教材へ）" },
@@ -892,6 +899,7 @@ const CAT_LIST = [
   { cat: "dx", label: "DX・IT基礎・免許線", color: "#ca8a04" },
   { cat: "ipa", label: "IPA 情報処理線", color: "#1e3a8a" },
   { cat: "fp", label: "FP線（電卓付）", color: "#7c3aed" },
+  { cat: "cbts", label: "💼 ビジネス・法務・CBTS線", color: "#0f766e" },
   { cat: "all", label: "📋 全路線を一覧表示", color: "#475569" }
 ];
 
@@ -935,7 +943,7 @@ function renderMachine() {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "tbtn";
-        b.style.setProperty("--btn-line", ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a"}[ex.cat] || "#0f172a"));
+        b.style.setProperty("--btn-line", ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a",cbts:"#0f766e"}[ex.cat] || "#0f172a"));
         b.innerHTML = `<div class="tbtn-top"><span class="tbtn-code">${ex.st}</span><span class="tbtn-lv">再開 ↗</span></div><div class="tbtn-title">${ex.title}</div>`;
         b.addEventListener("click", () => { window.location.href = ex.path; });
         pinsGrid.appendChild(b);
@@ -983,7 +991,7 @@ function renderMachine() {
     btn.type = "button";
     btn.className = "tbtn" + (ex.code === selectedCode ? " selected" : "");
     btn.dataset.code = ex.code;
-    const lineColor = ex.code.startsWith("GH-") ? "#000000" : ex.code.startsWith("CLAUDE-") ? "#ff7a00" : ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a"}[ex.cat] || "#94a3b8");
+    const lineColor = ex.code.startsWith("GH-") ? "#000000" : ex.code.startsWith("CLAUDE-") ? "#ff7a00" : ({aws:"#ea580c",azure:"#0284c7",gc:"#16a34a",fp:"#7c3aed",comptia:"#dc2626",ipa:"#1e3a8a",cbts:"#0f766e"}[ex.cat] || "#94a3b8");
     btn.style.setProperty("--btn-line", lineColor);
     btn.innerHTML = `
       <div>
