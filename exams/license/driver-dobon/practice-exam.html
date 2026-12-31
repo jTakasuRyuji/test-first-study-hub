@@ -124,6 +124,18 @@
     background: #dcfce7;
     border-color: var(--green);
   }
+  .badge-r8 {
+    display: inline-block;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+    margin-left: 0.35rem;
+  }
   .q-meta {
     display: inline-block;
     background: #f1f5f9;
@@ -257,7 +269,7 @@
     </div>
 
     <section class="q-card" id="q-card">
-      <div class="q-meta" id="q-meta">Q1 / 交通ルール</div>
+      <div><span class="q-meta" id="q-meta">Q1 / 交通ルール</span><span class="badge-r8 hidden" id="q-r8">🌶️R8新問題🌶️</span></div>
       <p class="q-text" id="q-text">読み込み中...</p>
     </section>
 
@@ -373,6 +385,11 @@ const QUESTIONS = [
   { cat: "信号", q: "黄色の灯火の信号のとき、すでに停止線に近づいていて安全に停止できない場合はそのまま進むことができる。", a: true, e: "安全に停止できない場合はそのまま進めます。" },
   { cat: "安全運転", q: "疲れや眠気を感じたときは、窓を開けて換気をすればそのまま運転を続けても安全である。", a: false, e: "無理に運転を続けず、安全な場所に止めて休息をとるべきです。" },
   { cat: "積載", q: "普通自動車の荷物の積載は、車両の長さと幅をそれぞれ1.2倍まで超えて積むことができる。", a: true, e: "長さは自動車の長さの1.2倍、幅は自動車の幅の1.2倍までです（2022年改正）。" },
+  { cat: "R8法改正", tag: "🌶️R8新問題🌶️", q: "令和8年（2026年）4月から、16歳以上の自転車運転者の一定の交通違反に対しても「青切符（交通反則通告制度）」が適用される。", a: true, e: "令和8年4月1日施行の改正道交法により、16歳以上の自転車運転者にも青切符が導入されました。" },
+  { cat: "R8法改正", tag: "🌶️R8新問題🌶️", q: "自動車が自転車の側方を通過するとき、十分な間隔が取れない場合でも、制限速度以下であれば減速せずそのまま通過してよい。", a: false, e: "令和8年4月1日施行の新規定により、十分な間隔が取れない場合は自転車等との間隔に応じた安全な速度で通行する義務があります。" },
+  { cat: "R8法改正", tag: "🌶️R8新問題🌶️", q: "令和8年（2026年）4月1日から、普通自動車の仮運転免許を取得できる年齢は17歳6か月に引き下げられた。", a: true, e: "令和8年4月1日施行により、普通・準中型の仮免許および運転免許試験の受験可能年齢が17歳6か月に引き下げられました（本免許取得は18歳）。" },
+  { cat: "R8法改正", tag: "🌶️R8新問題🌶️", q: "生活道路（中央線のない道路等）における自動車の法定最高速度は、令和8年（2026年）に時速60kmから時速30kmへ引き下げられた。", a: true, e: "令和8年（2026年）9月施行の政令改正により、生活道路の法定最高速度が30km/hに引き下げられました。" },
+  { cat: "R8法改正", tag: "🌶️R8新問題🌶️", q: "自転車の「青切符」制度は、年齢を問わず小学生の運転者に対しても適用される。", a: false, e: "自転車の青切符（交通反則通告制度）の対象は16歳以上の運転者です。" },
   { cat: "事故対応", q: "交通事故を起こしたときは、軽微な物損事故であっても警察へ報告する義務がある。", a: true, e: "人身・物損に関わらず警察への報告義務があります。" }
 ];
 
@@ -421,6 +438,8 @@ function updateLivePace() {
 function renderQuestion() {
   const q = deck[idx];
   document.getElementById("q-meta").textContent = `Q${streak + 1} / ${q.cat}`;
+  const r8El = document.getElementById("q-r8");
+  if (q.tag) { r8El.textContent = q.tag; r8El.classList.remove("hidden"); } else { r8El.classList.add("hidden"); }
   document.getElementById("q-text").textContent = q.q;
   document.getElementById("streak-num").textContent = String(streak);
   document.getElementById("best-num").textContent = String(best);
