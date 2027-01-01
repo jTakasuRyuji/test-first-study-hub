@@ -1028,7 +1028,846 @@ function buildRefDictHtml(q) {
   return `<div class="ref-dict-box"><div class="ref-dict-tip">📌 覚える一言：${esc(tip)}</div><div class="ref-dict-links"><a class="ref-link repo-link" href="${TF_GUIDE_BASE}${anchor}" target="_blank" rel="noopener noreferrer">📖 自分の学習ガイド（該当分野へ） ↗</a><a class="ref-link" href="${offUrl}" target="_blank" rel="noopener noreferrer">🌐 公式情報（${esc(offLbl)}） ↗</a></div></div>`;
 }
 
-const EXAMS = {"SC-900": {"code": "SC-900", "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)", "shortTitle": "Microsoft SC-900 想定模擬試験", "durationMinutes": 45, "passingScore": 700, "syllabusUrl": "https://learn.microsoft.com/ja-jp/credentials/certifications/security-compliance-and-identity-fundamentals/", "guideUrl": "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/sc-900/README.md", "domains": ["セキュリティ・コンプライアンス・ID の概念（ゼロトラスト/責任共有） (20%)", "Microsoft Entra の機能（Entra ID/MFA/条件付きアクセス/PIM） (25%)", "Microsoft セキュリティソリューション（Defender XDR/Sentinel/Defender for Cloud） (30%)", "Microsoft Purview コンプライアンスソリューション（秘密度ラベル/DLP/内部リスク管理） (25%)"], "questions": [{"id": 1, "domain": 0, "multi": false, "difficulty": "standard", "text": "ある企業はリモートワークの普及に伴い、従来の社内境界型セキュリティからゼロトラスト（Zero Trust）モデルへ移行しています。「すでにネットワーク内部が侵害されている前提で、マイクロセグメンテーションやエンドツーエンド暗号化によって被害範囲を最小限に抑える」という考え方は、ゼロトラストの3つの基本原則のうちどれに該当しますか。", "options": ["明示的に検証する（Verify explicitly）の原則に基づき、毎回認証と認可を実行する", "最小特権アクセスを使用する（Use least privilege access）の原則に基づき、権限を限定する", "侵害を想定する（Assume breach）の原則に基づき、被害の拡大範囲を最小化する", "暗黙の信頼を適用する（Apply implicit trust）の原則に基づき、社内通信を自動許可する"], "answer": [2], "explanation": "ゼロトラストの3つの基本原則は「明示的に検証する」「最小特権アクセスを使用する」「侵害を想定する」です。「侵害を想定する（Assume breach）」は、攻撃者がすでに内部にいる前提でアクセスを細かく分割（マイクロセグメンテーション）し、エンドツーエンド暗号化や継続的監視によって影響範囲（爆発半径）を最小化する原則です。暗黙の信頼は従来の境界型モデルの考え方であり、ゼロトラストとは相反します。", "qid": "SC-900-Q001"}, {"id": 2, "domain": 0, "multi": false, "difficulty": "standard", "text": "Microsoft の責任共有モデル（Shared Responsibility Model）において、IaaS・PaaS・SaaS およびオンプレミスのいずれの配置モデルを利用する場合でも、常に顧客側が責任を負う領域の組み合わせとして最も適切なものはどれですか。", "options": ["情報とデータ、エンドポイントデバイス、およびアカウントと ID の管理", "物理データセンターの入退室管理、ネットワーク機器、および仮想ホストの運用", "オペレーティングシステムのセキュリティ更新プログラム適用と物理ホストの保守", "クラウド基盤の物理ネットワーク制御、ハイパーバイザー管理、およびデータ暗号化"], "answer": [0], "explanation": "責任共有モデルでは、クラウドモデル（IaaS/PaaS/SaaS）に関わらず「情報とデータ」「デバイス（エンドポイント）」「アカウントと ID」は常に顧客の責任範囲です。物理データセンター・物理ネットワーク・物理ホストはクラウドプロバイダー（Microsoft）が責任を負い、OS のパッチ適用は IaaS では顧客責任ですが PaaS/SaaS では Microsoft 側の責任となります。", "qid": "SC-900-Q002"}, {"id": 3, "domain": 0, "multi": false, "difficulty": "standard", "text": "ある組織は機密性の高い顧客データベースを保護するため、物理セキュリティ、ID とアクセス制御、境界ネットワーク防御、コンピューティング層の保護、アプリケーションの入力検証、そしてデータ暗号化といった複数の独立した防御層を段階的に配置しました。1つの層が突破されても後続の層で攻撃を食い止めるこのセキュリティ設計アプローチは何と呼ばれますか。", "options": ["単一障害点排除（Single Point of Failure Elimination）による可用性強化", "暗黙的境界防御（Implicit Perimeter Defense）による社内ネットワーク保護", "最小権限昇格（Least Privilege Elevation）による管理者アクセスの一元化", "多層防御（Defense in Depth）による段階的なセキュリティ対策"], "answer": [3], "explanation": "多層防御（Defense in Depth）は、物理・ID とアクセス・境界・ネットワーク・コンピューティング・アプリケーション・データという複数の独立した層にセキュリティ対策を重ねて配置する戦略です。万が一ある防御層が侵害されても、別の層が攻撃の進行を遅らせたり阻止したりすることで、重要な情報資産への到達を防ぎます。", "qid": "SC-900-Q003"}, {"id": 4, "domain": 1, "multi": false, "difficulty": "standard", "text": "ある企業は Microsoft Entra ID を利用しており、「社外ネットワークからクラウドアプリにアクセスする場合は多要素認証（MFA）を必須とし、管理対象外の非準拠デバイスからのアクセスは自動的にブロックする」という制御を実装したいと考えています。このような「If-Then」形式のシグナル評価に基づくアクセス制御を実現する機能はどれですか。", "options": ["Microsoft Entra セルフサービスパスワードリセット（SSPR）による認証情報の復旧", "Microsoft Entra 条件付きアクセス（Conditional Access）によるポリシー適用", "Microsoft Entra Connect Sync によるオンプレミスディレクトリとの属性同期", "Microsoft Entra アプリケーションプロキシによる社内 Web アプリの外部公開"], "answer": [1], "explanation": "Microsoft Entra の条件付きアクセス（Conditional Access）は、ユーザー・場所・デバイス準拠状態・アプリケーション・リスクレベルなどのシグナルを集約し、設定した条件（If）に応じて「許可」「MFA を要求」「ブロック」などの決定（Then）をリアルタイムで強制するゼロトラストの中核ポリシーエンジンです。SSPR はパスワード再設定、Connect Sync は ID 同期、アプリケーションプロキシはオンプレミスアプリのリモート公開機能です。", "qid": "SC-900-Q004"}, {"id": 5, "domain": 1, "multi": false, "difficulty": "standard", "text": "ある企業では、複数の IT 運用担当者に「グローバル管理者」ロールが常時割り当てられており、アカウント侵害時の被害拡大が懸念されています。日常業務では一般権限で作業させ、必要な作業が発生した時のみ承認を経て一定時間だけ特権ロールを有効化できる Just-In-Time（JIT）アクセスを実装するには、どの Microsoft Entra 機能を使用すべきですか。", "options": ["Microsoft Entra Privileged Identity Management（PIM）による特権昇格管理", "Microsoft Entra External ID による外部パートナー向けゲスト招待とアクセス管理", "Microsoft Entra Domain Services によるマネージドドメイン参加およびグループポリシー管理", "Microsoft Entra Password Protection による脆弱で推測されやすいパスワードの禁止"], "answer": [0], "explanation": "Microsoft Entra Privileged Identity Management（PIM）は、特権ロールに対する Just-In-Time（JIT）および時間制限付きアクセス、承認ワークフロー、昇格時の MFA 要求、監査履歴の記録を提供する機能です。常時割り当て（永続的な特権）を排除することで、最小特権の原則を徹底できます。", "qid": "SC-900-Q005"}, {"id": 6, "domain": 1, "multi": false, "difficulty": "standard", "text": "ある金融機関は、フィッシング攻撃によるパスワード窃取リスクを抜本的に低減するため、Microsoft Entra ID でパスワードレス認証の導入を計画しています。ユーザーがパスワードを一切入力せずに強力な公開鍵暗号ベースの認証を行える方式として、Microsoft が推奨するパスワードレス認証オプションに該当するものはどれですか。", "options": ["SMS で送信される 6 桁のワンタイムパスコードと秘密の質問の組み合わせ", "12 文字以上の英数字記号を含む固定パスワードの 90 日ごとの定期変更", "音声通話の自動応答による確認番号の入力とメール認証コードの併用", "Windows Hello for Business や FIDO2 セキュリティキーによる認証"], "answer": [3], "explanation": "Microsoft Entra ID がサポートする代表的なパスワードレス認証方式には、Windows Hello for Business、FIDO2 セキュリティキー、および Microsoft Authenticator のパスキー（または電話サインイン）があります。特に Windows Hello for Business や FIDO2 セキュリティキーは公開鍵暗号とデバイス紐付けにより高いフィッシング耐性を備えています。SMS や音声通話は MFA の補助手段ですが、パスワードレスかつ高耐性の認証方式ではありません。", "qid": "SC-900-Q006"}, {"id": 7, "domain": 1, "multi": false, "difficulty": "standard", "text": "ある企業のセキュリティチームは、匿名 IP アドレスからのログイン、短時間での物理的に不可能な移動（東京から数分後に欧州からのアクセス）、ダークウェブで漏洩した資格情報の悪用といった異常なサインインを自動検出し、リスクに応じて自動的にパスワード変更や MFA を強制したいと考えています。この要件に直接対応する Microsoft Entra の機能はどれですか。", "options": ["Microsoft Entra 権限管理（Permissions Management）によるマルチクラウド権限可視化", "Microsoft Entra Verified ID による分散型デジタル資格情報の発行と検証", "Microsoft Entra ID Protection によるリスクの自動検出と修復ポリシー", "Microsoft Entra エンタイトルメント管理によるアクセス パッケージの自動配布"], "answer": [2], "explanation": "Microsoft Entra ID Protection は、Microsoft の脅威インテリジェンスと機械学習を活用して「ユーザーリスク」と「サインインリスク」（匿名 IP、不可能な移動、漏洩資格情報など）を自動検出・分類し、リスクベースの条件付きアクセスと連携して MFA 要求やパスワード変更による自動修復を実行する機能です。", "qid": "SC-900-Q007"}, {"id": 8, "domain": 2, "multi": false, "difficulty": "standard", "text": "ある大企業の SOC（セキュリティオペレーションセンター）は、Azure、オンプレミスサーバー、他社クラウド、および各種ネットワーク機器から膨大なセキュリティログを一元収集し、AI を活用した脅威の検出・調査に加え、プレイブックによるインシデント自動対応までを一貫して行いたいと考えています。この要件を満たすクラウドネイティブな SIEM および SOAR ソリューションはどれですか。", "options": ["Azure Policy によるクラウドリソース構成の準拠性評価と強制適用", "Microsoft Sentinel による統合的なログ分析・脅威検出・自動対応", "Azure Key Vault による暗号化キー・シークレット・証明書の安全な保管", "Azure Monitor による仮想マシンの CPU 使用率やメトリクスの性能監視"], "answer": [1], "explanation": "Microsoft Sentinel は、クラウドネイティブの SIEM（セキュリティ情報イベント管理）および SOAR（セキュリティオーケストレーション・自動応答）ソリューションです。データコネクタを通じてマルチクラウドやオンプレミス全体からログを収集し、分析ルールによる脅威検出、ハンティング、および Logic Apps ベースのプレイブックによる自動修復を提供します。", "qid": "SC-900-Q008"}, {"id": 9, "domain": 2, "multi": false, "difficulty": "standard", "text": "ある企業は Azure だけでなく AWS や Google Cloud 上にも仮想マシンやコンテナを運用しています。これらマルチクラウド環境全体の設定不備を継続的に評価して「セキュアスコア」として可視化（CSPM）するとともに、サーバーやデータベースに対する実行時の脅威保護（CWPP）も統合的に提供できる Microsoft のソリューションはどれですか。", "options": ["Microsoft Defender for Cloud", "Microsoft Defender for Office 365", "Microsoft Defender for Endpoint", "Microsoft Defender for Identity"], "answer": [0], "explanation": "Microsoft Defender for Cloud は、Azure・AWS・Google Cloud およびオンプレミス（Azure Arc 経由）を対象に、CSPM（クラウドセキュリティ態勢管理：セキュアスコア、セキュリティ推奨事項、規制コンプライアンス評価）と CWPP（クラウドワークロード保護プラットフォーム：サーバー、コンテナ、SQL、ストレージ等の脅威保護）を提供する統合ソリューションです。", "qid": "SC-900-Q009"}, {"id": 10, "domain": 2, "multi": false, "difficulty": "standard", "text": "ある企業のセキュリティ担当者は、従業員宛ての標的型フィッシングメールをきっかけに、端末のマルウェア感染、認証情報の窃取、さらにクラウドアプリへの不正アクセスへと連鎖した攻撃を迅速に把握したいと考えています。メール・エンドポイント・ID・クラウドアプリの各保護製品からのアラートを単一のインシデントへ自動相関し、自動調査と修復を行う統合ソリューションはどれですか。", "options": ["Azure Bastion による仮想マシンへのブラウザ経由の安全な RDP/SSH 接続", "Azure DDoS Protection による分散型サービス拒否攻撃トラフィックの自動緩和", "Microsoft Intune によるモバイルデバイスへの業務アプリ配布と構成プロファイル管理", "Microsoft Defender XDR によるドメイン横断の脅威検出・相関・自動対応"], "answer": [3], "explanation": "Microsoft Defender XDR は、Microsoft Defender for Endpoint、Defender for Office 365、Defender for Identity、Defender for Cloud Apps などのシグナルを統合し、複数ドメインにまたがる複雑な攻撃チェーンを単一のインシデントとして自動相関・可視化し、自動調査・修復（攻撃の中断を含む）を行う統合 XDR スイートです。", "qid": "SC-900-Q010"}, {"id": 11, "domain": 2, "multi": false, "difficulty": "standard", "text": "ある企業は Azure 仮想ネットワーク上で公開している EC サイトに対し、インターネット上の多数のボットネットから膨大な通信を送りつけてサービスを停止させようとする攻撃への対策を強化したいと考えています。L3/L4 層の大規模なフラッド攻撃を常時監視し、トラフィックの自動チューニングと緩和を提供する Azure ネットワークセキュリティサービスはどれですか。", "options": ["Azure Key Vault による SSL/TLS サーバー証明書の自動更新と秘密鍵保護", "ネットワークセキュリティグループ（NSG）によるサブネット単位の静的ポート制御", "Azure DDoS Protection による大規模トラフィック攻撃のリアルタイム検知と緩和", "Azure Private Link による仮想ネットワーク内のプライベートエンドポイント接続"], "answer": [2], "explanation": "Azure DDoS Protection は、Azure 仮想ネットワーク上のパブリック IP リソースを大規模な分散型サービス拒否（DDoS）攻撃から保護するマネージドサービスです。常時トラフィック監視とアプリケーションごとの自動チューニングにより、正当なトラフィックを通過させながら攻撃トラフィックをリアルタイムで緩和します。NSG はポート・IP ベースのパケットフィルタリングであり、大規模な DDoS 緩和には対応しません。", "qid": "SC-900-Q011"}, {"id": 12, "domain": 3, "multi": false, "difficulty": "standard", "text": "ある製造業の企業は、社外秘の設計図ファイル（Word や PDF など）に対して機密区分を明示し、同時にファイルの暗号化や「社外秘」の透かし・ヘッダーを自動適用したいと考えています。さらに、ファイルがメール添付や USB メモリで社外へ持ち出された後も、許可されたユーザー以外は閲覧できない保護設定をファイル自体に維持させるための Microsoft Purview 機能はどれですか。", "options": ["Microsoft Purview 電子情報開示（eDiscovery）による法務調査用のコンテンツ検索と保持", "Microsoft Purview 秘密度ラベル（Sensitivity labels）による分類と保護の維持", "Microsoft Purview 監査（Audit）によるユーザーおよび管理者の操作ログの一元記録", "Microsoft Purview コミュニケーションコンプライアンスによる社内メッセージの監視"], "answer": [1], "explanation": "Microsoft Purview Information Protection の秘密度ラベル（Sensitivity labels）を使用すると、ドキュメントやメールに分類ラベルを付与し、暗号化・アクセス権限制御・透かし・ヘッダー/フッターなどの保護を適用できます。保護設定はファイル自体にメタデータとして埋め込まれるため、ファイルが SharePoint やメールなど別の場所へ移動した後も継続的に保護されます。", "qid": "SC-900-Q012"}, {"id": 13, "domain": 3, "multi": false, "difficulty": "standard", "text": "ある企業では、従業員が顧客のクレジットカード番号やマイナンバーを含むファイルを Microsoft Teams チャットや外部宛てメールで誤って送信してしまう事故を防ぎたいと考えています。機密情報のパターンを自動検出し、送信のブロックやユーザーへのポリシーヒント表示を行える Microsoft Purview の機能はどれですか。", "options": ["Microsoft Purview データ損失防止（DLP）による機密情報の共有制限", "Microsoft Purview データライフサイクル管理による保持期間と自動削除の制御", "Microsoft Purview レコード管理による法定保存文書の変更不可ロックと証跡化", "Microsoft Purview コンプライアンスマネージャーによる規制準拠スコアの算出"], "answer": [0], "explanation": "Microsoft Purview データ損失防止（DLP）は、Exchange Online、SharePoint Online、OneDrive、Teams、さらにはエンドポイントデバイス上の機密情報（クレジットカード番号や個人情報など）を検出し、意図しない共有や外部持ち出しをブロックしたり、ユーザーにポリシーヒント（警告）を表示して教育したりする機能です。", "qid": "SC-900-Q013"}, {"id": 14, "domain": 3, "multi": false, "difficulty": "standard", "text": "ある企業の人事部門とセキュリティ部門は、退職届を提出した従業員が退職直前に SharePoint から大量の機密資料をダウンロードしたり、USB メモリへコピーしたりする兆候を早期に察知したいと考えています。プライバシー保護のためユーザー名を仮名化しつつ、複数の行動シグナルを相関分析して組織内部の潜在的なリスクを検知する Microsoft Purview のソリューションはどれですか。", "options": ["Microsoft Purview 情報バリア（Information Barriers）による部門間通信の遮断", "Microsoft Purview コンテンツエクスプローラーによる機密ラベル付与件数の集計", "Microsoft Purview 内部リスク管理による不審な行動の検知と調査", "Microsoft Purview 特権アクセス管理による管理者タスクの都度承認ワークフロー"], "answer": [2], "explanation": "Microsoft Purview 内部リスク管理（Insider Risk Management）は、人事システムからの退職予定シグナルや Microsoft 365／エンドポイント上のファイル操作シグナルを機械学習で相関分析し、退職者によるデータ持ち出しや機密データ漏洩などの内部脅威を早期に検出・調査できるソリューションです。設計上プライバシーに配慮し、既定でユーザー名は仮名化されます。", "qid": "SC-900-Q014"}, {"id": 15, "domain": 3, "multi": false, "difficulty": "standard", "text": "ある企業のコンプライアンス担当者は、GDPR や ISO/IEC 27001 などの国際規格や業界規制に対する自社の準拠状況を定量的に把握し、経営層へ報告するとともに、不足している管理策を優先順位付きで改善していきたいと考えています。規制要件の達成度をスコア化し、具体的な改善アクションを提示する Microsoft Purview の機能はどれですか。", "options": ["Microsoft Purview 保持ポリシーによるメールボックスデータの長期アーカイブと削除制御", "Microsoft Purview 秘密度ラベルの自動ラベル付けによるファイル分類と暗号化の自動化", "Microsoft Purview 監査（Premium）によるインテリジェントなフォレンジックログ調査", "Microsoft Purview コンプライアンスマネージャーによる準拠評価と改善支援"], "answer": [3], "explanation": "Microsoft Purview コンプライアンスマネージャー（Compliance Manager）は、GDPR や ISO 27001 などの規制・標準テンプレートに基づいて組織のコンプライアンス態勢を評価し、「コンプライアンススコア」として数値化する機能です。Microsoft 側が管理する制御と顧客側が実施すべき改善アクションが明確に区分され、優先度の高い対策から効率的に準拠性を高められます。", "qid": "SC-900-Q015"}]}};
+const EXAMS = {"SC-900": {"code": "SC-900", "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)", "shortTitle": "Microsoft SC-900 想定模擬試験", "durationMinutes": 45, "passingScore": 700, "syllabusUrl": "https://learn.microsoft.com/ja-jp/credentials/certifications/security-compliance-and-identity-fundamentals/", "guideUrl": "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/sc-900/README.md", "domains": ["セキュリティ・コンプライアンス・ID の概念（ゼロトラスト/責任共有） (20%)", "Microsoft Entra の機能（Entra ID/MFA/条件付きアクセス/PIM） (25%)", "Microsoft セキュリティソリューション（Defender XDR/Sentinel/Defender for Cloud） (30%)", "Microsoft Purview コンプライアンスソリューション（秘密度ラベル/DLP/内部リスク管理） (25%)"], "questions": [
+  {
+    "id": 1,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業はリモートワークの普及に伴い、従来の社内境界型セキュリティからゼロトラスト（Zero Trust）モデルへ移行しています。「すでにネットワーク内部が侵害されている前提で、マイクロセグメンテーションやエンドツーエンド暗号化によって被害範囲を最小限に抑える」という考え方は、ゼロトラストの3つの基本原則のうちどれに該当しますか。",
+    "options": [
+      "明示的に検証する（Verify explicitly）の原則に基づき、毎回認証と認可を実行する",
+      "最小特権アクセスを使用する（Use least privilege access）の原則に基づき、権限を限定する",
+      "侵害を想定する（Assume breach）の原則に基づき、被害の拡大範囲を最小化する",
+      "暗黙の信頼を適用する（Apply implicit trust）の原則に基づき、社内通信を自動許可する"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ゼロトラストの3つの基本原則は「明示的に検証する」「最小特権アクセスを使用する」「侵害を想定する」です。「侵害を想定する（Assume breach）」は、攻撃者がすでに内部にいる前提でアクセスを細かく分割（マイクロセグメンテーション）し、エンドツーエンド暗号化や継続的監視によって影響範囲（爆発半径）を最小化する原則です。暗黙の信頼は従来の境界型モデルの考え方であり、ゼロトラストとは相反します。",
+    "qid": "SC-900-Q001"
+  },
+  {
+    "id": 2,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "Microsoft の責任共有モデル（Shared Responsibility Model）において、IaaS・PaaS・SaaS およびオンプレミスのいずれの配置モデルを利用する場合でも、常に顧客側が責任を負う領域の組み合わせとして最も適切なものはどれですか。",
+    "options": [
+      "情報とデータ、エンドポイントデバイス、およびアカウントと ID の管理",
+      "物理データセンターの入退室管理、ネットワーク機器、および仮想ホストの運用",
+      "オペレーティングシステムのセキュリティ更新プログラム適用と物理ホストの保守",
+      "クラウド基盤の物理ネットワーク制御、ハイパーバイザー管理、およびデータ暗号化"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "責任共有モデルでは、クラウドモデル（IaaS/PaaS/SaaS）に関わらず「情報とデータ」「デバイス（エンドポイント）」「アカウントと ID」は常に顧客の責任範囲です。物理データセンター・物理ネットワーク・物理ホストはクラウドプロバイダー（Microsoft）が責任を負い、OS のパッチ適用は IaaS では顧客責任ですが PaaS/SaaS では Microsoft 側の責任となります。",
+    "qid": "SC-900-Q002"
+  },
+  {
+    "id": 3,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある組織は機密性の高い顧客データベースを保護するため、物理セキュリティ、ID とアクセス制御、境界ネットワーク防御、コンピューティング層の保護、アプリケーションの入力検証、そしてデータ暗号化といった複数の独立した防御層を段階的に配置しました。1つの層が突破されても後続の層で攻撃を食い止めるこのセキュリティ設計アプローチは何と呼ばれますか。",
+    "options": [
+      "単一障害点排除（Single Point of Failure Elimination）による可用性強化",
+      "暗黙的境界防御（Implicit Perimeter Defense）による社内ネットワーク保護",
+      "最小権限昇格（Least Privilege Elevation）による管理者アクセスの一元化",
+      "多層防御（Defense in Depth）による段階的なセキュリティ対策"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "多層防御（Defense in Depth）は、物理・ID とアクセス・境界・ネットワーク・コンピューティング・アプリケーション・データという複数の独立した層にセキュリティ対策を重ねて配置する戦略です。万が一ある防御層が侵害されても、別の層が攻撃の進行を遅らせたり阻止したりすることで、重要な情報資産への到達を防ぎます。",
+    "qid": "SC-900-Q003"
+  },
+  {
+    "id": 4,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業は Microsoft Entra ID を利用しており、「社外ネットワークからクラウドアプリにアクセスする場合は多要素認証（MFA）を必須とし、管理対象外の非準拠デバイスからのアクセスは自動的にブロックする」という制御を実装したいと考えています。このような「If-Then」形式のシグナル評価に基づくアクセス制御を実現する機能はどれですか。",
+    "options": [
+      "Microsoft Entra セルフサービスパスワードリセット（SSPR）による認証情報の復旧",
+      "Microsoft Entra 条件付きアクセス（Conditional Access）によるポリシー適用",
+      "Microsoft Entra Connect Sync によるオンプレミスディレクトリとの属性同期",
+      "Microsoft Entra アプリケーションプロキシによる社内 Web アプリの外部公開"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Entra の条件付きアクセス（Conditional Access）は、ユーザー・場所・デバイス準拠状態・アプリケーション・リスクレベルなどのシグナルを集約し、設定した条件（If）に応じて「許可」「MFA を要求」「ブロック」などの決定（Then）をリアルタイムで強制するゼロトラストの中核ポリシーエンジンです。SSPR はパスワード再設定、Connect Sync は ID 同期、アプリケーションプロキシはオンプレミスアプリのリモート公開機能です。",
+    "qid": "SC-900-Q004"
+  },
+  {
+    "id": 5,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業では、複数の IT 運用担当者に「グローバル管理者」ロールが常時割り当てられており、アカウント侵害時の被害拡大が懸念されています。日常業務では一般権限で作業させ、必要な作業が発生した時のみ承認を経て一定時間だけ特権ロールを有効化できる Just-In-Time（JIT）アクセスを実装するには、どの Microsoft Entra 機能を使用すべきですか。",
+    "options": [
+      "Microsoft Entra Privileged Identity Management（PIM）による特権昇格管理",
+      "Microsoft Entra External ID による外部パートナー向けゲスト招待とアクセス管理",
+      "Microsoft Entra Domain Services によるマネージドドメイン参加およびグループポリシー管理",
+      "Microsoft Entra Password Protection による脆弱で推測されやすいパスワードの禁止"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Entra Privileged Identity Management（PIM）は、特権ロールに対する Just-In-Time（JIT）および時間制限付きアクセス、承認ワークフロー、昇格時の MFA 要求、監査履歴の記録を提供する機能です。常時割り当て（永続的な特権）を排除することで、最小特権の原則を徹底できます。",
+    "qid": "SC-900-Q005"
+  },
+  {
+    "id": 6,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある金融機関は、フィッシング攻撃によるパスワード窃取リスクを抜本的に低減するため、Microsoft Entra ID でパスワードレス認証の導入を計画しています。ユーザーがパスワードを一切入力せずに強力な公開鍵暗号ベースの認証を行える方式として、Microsoft が推奨するパスワードレス認証オプションに該当するものはどれですか。",
+    "options": [
+      "SMS で送信される 6 桁のワンタイムパスコードと秘密の質問の組み合わせ",
+      "12 文字以上の英数字記号を含む固定パスワードの 90 日ごとの定期変更",
+      "音声通話の自動応答による確認番号の入力とメール認証コードの併用",
+      "Windows Hello for Business や FIDO2 セキュリティキーによる認証"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Entra ID がサポートする代表的なパスワードレス認証方式には、Windows Hello for Business、FIDO2 セキュリティキー、および Microsoft Authenticator のパスキー（または電話サインイン）があります。特に Windows Hello for Business や FIDO2 セキュリティキーは公開鍵暗号とデバイス紐付けにより高いフィッシング耐性を備えています。SMS や音声通話は MFA の補助手段ですが、パスワードレスかつ高耐性の認証方式ではありません。",
+    "qid": "SC-900-Q006"
+  },
+  {
+    "id": 7,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業のセキュリティチームは、匿名 IP アドレスからのログイン、短時間での物理的に不可能な移動（東京から数分後に欧州からのアクセス）、ダークウェブで漏洩した資格情報の悪用といった異常なサインインを自動検出し、リスクに応じて自動的にパスワード変更や MFA を強制したいと考えています。この要件に直接対応する Microsoft Entra の機能はどれですか。",
+    "options": [
+      "Microsoft Entra 権限管理（Permissions Management）によるマルチクラウド権限可視化",
+      "Microsoft Entra Verified ID による分散型デジタル資格情報の発行と検証",
+      "Microsoft Entra ID Protection によるリスクの自動検出と修復ポリシー",
+      "Microsoft Entra エンタイトルメント管理によるアクセス パッケージの自動配布"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Entra ID Protection は、Microsoft の脅威インテリジェンスと機械学習を活用して「ユーザーリスク」と「サインインリスク」（匿名 IP、不可能な移動、漏洩資格情報など）を自動検出・分類し、リスクベースの条件付きアクセスと連携して MFA 要求やパスワード変更による自動修復を実行する機能です。",
+    "qid": "SC-900-Q007"
+  },
+  {
+    "id": 8,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある大企業の SOC（セキュリティオペレーションセンター）は、Azure、オンプレミスサーバー、他社クラウド、および各種ネットワーク機器から膨大なセキュリティログを一元収集し、AI を活用した脅威の検出・調査に加え、プレイブックによるインシデント自動対応までを一貫して行いたいと考えています。この要件を満たすクラウドネイティブな SIEM および SOAR ソリューションはどれですか。",
+    "options": [
+      "Azure Policy によるクラウドリソース構成の準拠性評価と強制適用",
+      "Microsoft Sentinel による統合的なログ分析・脅威検出・自動対応",
+      "Azure Key Vault による暗号化キー・シークレット・証明書の安全な保管",
+      "Azure Monitor による仮想マシンの CPU 使用率やメトリクスの性能監視"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Sentinel は、クラウドネイティブの SIEM（セキュリティ情報イベント管理）および SOAR（セキュリティオーケストレーション・自動応答）ソリューションです。データコネクタを通じてマルチクラウドやオンプレミス全体からログを収集し、分析ルールによる脅威検出、ハンティング、および Logic Apps ベースのプレイブックによる自動修復を提供します。",
+    "qid": "SC-900-Q008"
+  },
+  {
+    "id": 9,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業は Azure だけでなく AWS や Google Cloud 上にも仮想マシンやコンテナを運用しています。これらマルチクラウド環境全体の設定不備を継続的に評価して「セキュアスコア」として可視化（CSPM）するとともに、サーバーやデータベースに対する実行時の脅威保護（CWPP）も統合的に提供できる Microsoft のソリューションはどれですか。",
+    "options": [
+      "Microsoft Defender for Cloud",
+      "Microsoft Defender for Office 365",
+      "Microsoft Defender for Endpoint",
+      "Microsoft Defender for Identity"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Defender for Cloud は、Azure・AWS・Google Cloud およびオンプレミス（Azure Arc 経由）を対象に、CSPM（クラウドセキュリティ態勢管理：セキュアスコア、セキュリティ推奨事項、規制コンプライアンス評価）と CWPP（クラウドワークロード保護プラットフォーム：サーバー、コンテナ、SQL、ストレージ等の脅威保護）を提供する統合ソリューションです。",
+    "qid": "SC-900-Q009"
+  },
+  {
+    "id": 10,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業のセキュリティ担当者は、従業員宛ての標的型フィッシングメールをきっかけに、端末のマルウェア感染、認証情報の窃取、さらにクラウドアプリへの不正アクセスへと連鎖した攻撃を迅速に把握したいと考えています。メール・エンドポイント・ID・クラウドアプリの各保護製品からのアラートを単一のインシデントへ自動相関し、自動調査と修復を行う統合ソリューションはどれですか。",
+    "options": [
+      "Azure Bastion による仮想マシンへのブラウザ経由の安全な RDP/SSH 接続",
+      "Azure DDoS Protection による分散型サービス拒否攻撃トラフィックの自動緩和",
+      "Microsoft Intune によるモバイルデバイスへの業務アプリ配布と構成プロファイル管理",
+      "Microsoft Defender XDR によるドメイン横断の脅威検出・相関・自動対応"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Defender XDR は、Microsoft Defender for Endpoint、Defender for Office 365、Defender for Identity、Defender for Cloud Apps などのシグナルを統合し、複数ドメインにまたがる複雑な攻撃チェーンを単一のインシデントとして自動相関・可視化し、自動調査・修復（攻撃の中断を含む）を行う統合 XDR スイートです。",
+    "qid": "SC-900-Q010"
+  },
+  {
+    "id": 11,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業は Azure 仮想ネットワーク上で公開している EC サイトに対し、インターネット上の多数のボットネットから膨大な通信を送りつけてサービスを停止させようとする攻撃への対策を強化したいと考えています。L3/L4 層の大規模なフラッド攻撃を常時監視し、トラフィックの自動チューニングと緩和を提供する Azure ネットワークセキュリティサービスはどれですか。",
+    "options": [
+      "Azure Key Vault による SSL/TLS サーバー証明書の自動更新と秘密鍵保護",
+      "ネットワークセキュリティグループ（NSG）によるサブネット単位の静的ポート制御",
+      "Azure DDoS Protection による大規模トラフィック攻撃のリアルタイム検知と緩和",
+      "Azure Private Link による仮想ネットワーク内のプライベートエンドポイント接続"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Azure DDoS Protection は、Azure 仮想ネットワーク上のパブリック IP リソースを大規模な分散型サービス拒否（DDoS）攻撃から保護するマネージドサービスです。常時トラフィック監視とアプリケーションごとの自動チューニングにより、正当なトラフィックを通過させながら攻撃トラフィックをリアルタイムで緩和します。NSG はポート・IP ベースのパケットフィルタリングであり、大規模な DDoS 緩和には対応しません。",
+    "qid": "SC-900-Q011"
+  },
+  {
+    "id": 12,
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある製造業の企業は、社外秘の設計図ファイル（Word や PDF など）に対して機密区分を明示し、同時にファイルの暗号化や「社外秘」の透かし・ヘッダーを自動適用したいと考えています。さらに、ファイルがメール添付や USB メモリで社外へ持ち出された後も、許可されたユーザー以外は閲覧できない保護設定をファイル自体に維持させるための Microsoft Purview 機能はどれですか。",
+    "options": [
+      "Microsoft Purview 電子情報開示（eDiscovery）による法務調査用のコンテンツ検索と保持",
+      "Microsoft Purview 秘密度ラベル（Sensitivity labels）による分類と保護の維持",
+      "Microsoft Purview 監査（Audit）によるユーザーおよび管理者の操作ログの一元記録",
+      "Microsoft Purview コミュニケーションコンプライアンスによる社内メッセージの監視"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Purview Information Protection の秘密度ラベル（Sensitivity labels）を使用すると、ドキュメントやメールに分類ラベルを付与し、暗号化・アクセス権限制御・透かし・ヘッダー/フッターなどの保護を適用できます。保護設定はファイル自体にメタデータとして埋め込まれるため、ファイルが SharePoint やメールなど別の場所へ移動した後も継続的に保護されます。",
+    "qid": "SC-900-Q012"
+  },
+  {
+    "id": 13,
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業では、従業員が顧客のクレジットカード番号やマイナンバーを含むファイルを Microsoft Teams チャットや外部宛てメールで誤って送信してしまう事故を防ぎたいと考えています。機密情報のパターンを自動検出し、送信のブロックやユーザーへのポリシーヒント表示を行える Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Microsoft Purview データ損失防止（DLP）による機密情報の共有制限",
+      "Microsoft Purview データライフサイクル管理による保持期間と自動削除の制御",
+      "Microsoft Purview レコード管理による法定保存文書の変更不可ロックと証跡化",
+      "Microsoft Purview コンプライアンスマネージャーによる規制準拠スコアの算出"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Purview データ損失防止（DLP）は、Exchange Online、SharePoint Online、OneDrive、Teams、さらにはエンドポイントデバイス上の機密情報（クレジットカード番号や個人情報など）を検出し、意図しない共有や外部持ち出しをブロックしたり、ユーザーにポリシーヒント（警告）を表示して教育したりする機能です。",
+    "qid": "SC-900-Q013"
+  },
+  {
+    "id": 14,
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業の人事部門とセキュリティ部門は、退職届を提出した従業員が退職直前に SharePoint から大量の機密資料をダウンロードしたり、USB メモリへコピーしたりする兆候を早期に察知したいと考えています。プライバシー保護のためユーザー名を仮名化しつつ、複数の行動シグナルを相関分析して組織内部の潜在的なリスクを検知する Microsoft Purview のソリューションはどれですか。",
+    "options": [
+      "Microsoft Purview 情報バリア（Information Barriers）による部門間通信の遮断",
+      "Microsoft Purview コンテンツエクスプローラーによる機密ラベル付与件数の集計",
+      "Microsoft Purview 内部リスク管理による不審な行動の検知と調査",
+      "Microsoft Purview 特権アクセス管理による管理者タスクの都度承認ワークフロー"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Purview 内部リスク管理（Insider Risk Management）は、人事システムからの退職予定シグナルや Microsoft 365／エンドポイント上のファイル操作シグナルを機械学習で相関分析し、退職者によるデータ持ち出しや機密データ漏洩などの内部脅威を早期に検出・調査できるソリューションです。設計上プライバシーに配慮し、既定でユーザー名は仮名化されます。",
+    "qid": "SC-900-Q014"
+  },
+  {
+    "id": 15,
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業のコンプライアンス担当者は、GDPR や ISO/IEC 27001 などの国際規格や業界規制に対する自社の準拠状況を定量的に把握し、経営層へ報告するとともに、不足している管理策を優先順位付きで改善していきたいと考えています。規制要件の達成度をスコア化し、具体的な改善アクションを提示する Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Microsoft Purview 保持ポリシーによるメールボックスデータの長期アーカイブと削除制御",
+      "Microsoft Purview 秘密度ラベルの自動ラベル付けによるファイル分類と暗号化の自動化",
+      "Microsoft Purview 監査（Premium）によるインテリジェントなフォレンジックログ調査",
+      "Microsoft Purview コンプライアンスマネージャーによる準拠評価と改善支援"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Purview コンプライアンスマネージャー（Compliance Manager）は、GDPR や ISO 27001 などの規制・標準テンプレートに基づいて組織のコンプライアンス態勢を評価し、「コンプライアンススコア」として数値化する機能です。Microsoft 側が管理する制御と顧客側が実施すべき改善アクションが明確に区分され、優先度の高い対策から効率的に準拠性を高められます。",
+    "qid": "SC-900-Q015"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ソフトウェア配布サーバーからダウンロードしたインストーラーファイルや保管中の監査ログが、通信経路上や保管中に1ビットでも改ざんされていないこと（完全性：Integrity）を検証したいと考えています。元のデータを復号する必要はなく、不可逆な固定長のダイジェスト値を算出して比較する暗号技術はどれですか。",
+    "options": [
+      "共通鍵暗号（Symmetric encryption）",
+      "ハッシュ化（Hashing）",
+      "Base64 エンコーディング",
+      "ネットワークアドレス変換（NAT）"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "ハッシュ化（例：SHA-256）は、任意の長さのデータから元のデータを逆算できない固定長のハッシュ値（メッセージダイジェスト）を生成する一方向関数であり、入力が1ビットでも変わると全く異なる値になるためデータの改ざん検知（完全性検証）に用いられます。共通鍵暗号は機密性確保のための可逆な暗号化であり、Base64は単なる文字コード変換です。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "公開鍵暗号方式（非対称暗号）を利用した「デジタル署名（Digital Signature）」によって、電子契約書の発行元が確かに本人であること（真正性と否認防止）を取引先に証明したいと考えています。署名作成時に送信者が使用する鍵と、署名検証時に受信者が使用する鍵の正しい組み合わせはどれですか。",
+    "options": [
+      "送信者の公開鍵で署名を作成し、受信者の秘密鍵で署名を検証する",
+      "受信者の公開鍵で署名を作成し、送信者の公開鍵で署名を検証する",
+      "共通の事前共有鍵で署名を作成し、同じ事前共有鍵で署名を検証する",
+      "送信者の秘密鍵で署名を作成し、送信者の公開鍵で署名を検証する"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "デジタル署名では、送信者本人しか保持していない「送信者の秘密鍵」を使って文書ハッシュに署名を生成し、受信者は広く配布されている「送信者の公開鍵」でそれを検証します。これにより送信者のなりすまし防止・改ざん検知・否認防止が成立します（なお、通信の秘匿・暗号化を行う場合は逆に受信者の公開鍵で暗号化し受信者の秘密鍵で復号します）。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ゼロトラスト（Zero Trust）セキュリティモデルにおいて、従業員が本社オフィス内の有線LANからアクセスしている場合であっても無条件に信頼せず、ユーザーのID、場所、デバイスの健全性、対象ワークロード、データの機密区分、異常兆候といった利用可能なすべてのデータポイントに基づいて毎回認証と認可を行う基本原則はどれですか。",
+    "options": [
+      "明示的に検証する（Verify explicitly）",
+      "最小特権アクセスを使用する（Use least privilege access）",
+      "侵害を想定する（Assume breach）",
+      "境界防御に依存する（Rely on perimeter firewall）"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "「明示的に検証する（Verify explicitly）」は、アクセス元のネットワーク位置（社内か社外か）だけで暗黙の信頼を与えず、ID・デバイス準拠状態・場所・リスクシグナルなどすべての利用可能なデータポイントを用いて常に認証・認可を行うゼロトラストの第一原則です。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ハイブリッドワークとマルチクラウドSaaSの利用が拡大した現代のクラウドセキュリティにおいて、従来の社内ファイアウォールによるネットワーク境界に代わり、場所やデバイスを問わずアクセス制御の中心的な防御境界（プライマリセキュリティ境界）として位置付けられる要素はどれですか。",
+    "options": [
+      "物理ルーターのMACアドレスフィルタ",
+      "社内LANのサブネットマスク",
+      "ID（アイデンティティ）",
+      "ローカルPCのスクリーンセーバー設定"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "クラウド時代ではユーザーやアプリが社内ネットワーク外から多様なSaaSやクラウドリソースへ直接アクセスするため、ネットワーク境界ではなく「ID（アイデンティティ）」がプライマリセキュリティ境界となります。フェデレーションやSSOと組み合わせることで組織横断の一貫した認証・認可が可能になります。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "グローバル展開する医療機関がクラウドを導入する際、「国民の医療データは特定の国の地理的境界内にあるデータセンターに物理的に保管されるだけでなく、そのデータに対するアクセスや取り扱いは保管国現地の法律および司法管轄権に服さなければならない」という法的概念を指す用語はどれですか。",
+    "options": [
+      "データ重複排除（Data Deduplication）",
+      "データ主権（Data Sovereignty）",
+      "データマイニング（Data Mining）",
+      "データ正規化（Data Normalization）"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "データ主権（Data Sovereignty）は、デジタルデータが物理的に保存・処理されている国や地域の法律およびガバナンス規制の管轄下に置かれるという概念です。物理的な保管場所そのものを指すデータ所在地（Data Residency）と密接に関連し、規制業種のリージョン選定やソブリンクラウド設計で重要となります。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "攻撃者がアカウントロックアウトの閾値（例：同一IDに対する5回連続の失敗）を回避するため、1つの推測されやすい一般的なパスワード（例：`Spring2026!`）を使って、組織内の数千人の異なるユーザーアカウントに対して1回ずつ低頻度でサインインを試行する攻撃手法は何と呼ばれますか。",
+    "options": [
+      "SQL インジェクション攻撃（SQL Injection）",
+      "クロスサイトスクリプティング（XSS）",
+      "中間者攻撃（Adversary-in-the-Middle）",
+      "パスワードスプレー攻撃（Password Spraying）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "パスワードスプレー攻撃（Password Spraying）は、特定の1アカウントに多数のパスワードを試す従来の総当たり攻撃とは逆に、少数のよく使われるパスワードを多数のアカウントへ横断的に試行することでアカウントロックアウトを回避しながら侵害を図るID攻撃手法です。"
+  },
+  {
+    "domain": 0,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "Microsoft の責任共有モデルに基づき、オンプレミスまたは IaaS（Azure Virtual Machines）上で運用していたシステムを PaaS（Azure App Service や Azure SQL Database）へ移行した場合、顧客側からクラウドプロバイダー（Microsoft）側へ管理責任が移行する項目を選択してください。（2つ選択）",
+    "options": [
+      "ゲストオペレーティングシステム（OS）のセキュリティパッチ適用と更新管理",
+      "業務データベース内に格納する顧客データの分類とアクセス権の適切な付与",
+      "従業員のスマートフォンおよびPCエンドポイントデバイスの紛失対策と保護",
+      "ミドルウェアおよび基盤ランタイム環境の保守・可用性維持",
+      "Microsoft Entra ID に登録するユーザーアカウントのライフサイクル管理"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "IaaS から PaaS へ移行すると、OSのパッチ適用やデータベース／Webアプリ基盤ミドルウェアの管理責任は顧客から Microsoft へ移行します。一方、データと情報、エンドポイントデバイス、アカウントとIDの管理はSaaSを含むすべてのモデルで常に顧客の責任として残ります。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "クラウド環境では人間のユーザーだけでなく、マイクロサービスやCI/CDパイプラインが使用する「サービスプリンシパル」や「アプリケーション登録」などの非人間IDが急増しています。これらアプリケーション／サービス用IDに対してリスク検知、条件付きアクセスによるIP制限、およびアクセスの定期レビューを適用して保護する Microsoft Entra の製品機能はどれですか。",
+    "options": [
+      "Microsoft Entra Workload ID",
+      "Microsoft Entra セルフサービスパスワードリセット（SSPR）",
+      "Windows Autopilot",
+      "Microsoft Purview 電子情報開示"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Entra Workload ID は、アプリケーション・サービスプリンシパル・マネージドIDといったワークロードID（非人間ID）のライフサイクルとセキュリティを管理・保護するソリューションであり、資格情報漏洩などのリスク検出やワークロードID向けの条件付きアクセスポリシー適用を可能にします。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある製造企業は、共同開発プロジェクトに参加する取引先パートナー企業のエンジニアに対し、新たな社内アカウントとパスワードを発行するのではなく、取引先自身が普段使用している Microsoft Entra アカウントや Google ID の資格情報のまま自社の Teams チャネルや SharePoint サイトへゲストとして安全に参加させたいと考えています。利用すべき機能はどれですか。",
+    "options": [
+      "Microsoft Entra Domain Services",
+      "Microsoft Entra Password Protection",
+      "Microsoft Entra External ID（B2B コラボレーション）",
+      "Azure Key Vault シークレットローテーション"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Entra External ID の B2B コラボレーションを使用すると、外部パートナーをゲストユーザーとして自社の従業員用テナントへ招待し、パートナー側のIDプロバイダーで認証を行わせながら自社の条件付きアクセスやMFAポリシーを適用して安全に共同作業を行えます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "偽のサインインプロキシサイトを経由してセッショントークンやSMSコードをリアルタイムに盗み取る中間者型（AiTM）フィッシング攻撃を防ぐため、経理部門のクラウドアプリに対して「SMSやプッシュ通知承認によるMFAは許可せず、Microsoft Authenticator のパスキー（FIDO2）または Windows Hello for Business のみを必須とする」制御を強制したい場合、条件付きアクセスで構成すべき機能はどれですか。",
+    "options": [
+      "名前付き場所（Named Locations）の信頼済みIP除外のみの設定",
+      "認証強度（Authentication strength）における「フィッシング耐性のある MFA」の要求",
+      "セルフサービスによるグループメンバーシップ自動承認の有効化",
+      "レガシー基本認証（POP3/IMAP4）プロトコルの明示的な許可設定"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Entra 条件付きアクセスの「認証強度（Authentication strength）」を使用すると、アクセスするアプリやロールの重要度に応じて許可する認証方式の組み合わせを厳密に指定できます。「フィッシング耐性のある MFA」を選択すると、FIDO2パスキー、Windows Hello for Business、証明書ベース認証のみが許可され、AiTM攻撃に脆弱なSMS等を排除できます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "プロジェクト終了後も Microsoft 365 グループや業務アプリへのアクセス権が放置されるのを防ぐため、四半期ごとにグループ所有者や上長へ確認通知を自動送信し、「引き続きアクセスが必要か」の棚卸しと不要になったゲスト・従業員の権限剥奪を自動実行する Microsoft Entra ID ガバナンス機能はどれですか。",
+    "options": [
+      "Microsoft Entra アプリケーションプロキシ",
+      "Microsoft Entra Connect Cloud Sync",
+      "Microsoft Entra シームレス シングル サインオン",
+      "Microsoft Entra アクセスレビュー（Access Reviews）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Entra アクセスレビュー（Access Reviews）は、グループメンバーシップ、エンタープライズアプリへのアクセス権、特権ロール割り当てを定期的またはアドホックに再確認（棚卸し）し、承認されなかったユーザーのアクセス権を自動的に削除することで最小特権の状態を維持するガバナンス機能です。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "新規プロジェクトに参画するメンバーが業務を開始する際、「専用の SharePoint サイト」「プロジェクト用 Teams グループ」「経費精算SaaSアプリのロール」という複数の関連リソースを一括りにまとめて申請カタログ化し、承認ワークフローと有効期限付きで自動付与できる Microsoft Entra ID ガバナンス機能はどれですか。",
+    "options": [
+      "エンタイトルメント管理（Entitlement Management）のアクセスパッケージ",
+      "スマートロックアウト（Smart Lockout）による不正試行遮断",
+      "カスタム禁止パスワードリストによる辞書攻撃防止",
+      "フェデレーションメタデータXMLの手動インポート"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Entra エンタイトルメント管理では、業務に必要な複数のグループ・アプリ・SharePointサイトを1つの「アクセスパッケージ（Access Package）」として定義し、社内外ユーザーのセルフサービス申請、多段階承認、有効期限切れ時の自動削除を一元自動化できます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ハイブリッドID環境を運用する企業において、従業員がパスワードを忘れた際にヘルプデスクへ電話することなく、Webポータル上で多要素の確認を経て自らパスワードを再設定し、さらに変更後の新しいパスワードをオンプレミスの Active Directory にも即座に自動反映させたいと考えています。組み合わせるべき機能はどれですか。",
+    "options": [
+      "Privileged Identity Management（PIM）とロール割り当てアラート",
+      "Verified ID と分散型台帳ウォレット証明",
+      "セルフサービスパスワードリセット（SSPR）とパスワードライトバック",
+      "アプリケーションプロキシとヘッダーベース認証"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "セルフサービスパスワードリセット（SSPR）によりユーザー自身での安全なパスワード再設定・ロック解除が可能になり、ハイブリッド環境でパスワードライトバック（Password Writeback）を有効化することで、クラウド側で再設定したパスワードをオンプレミス Active Directory ドメインへ即座に書き戻せます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "オンプレミスの Active Directory と Microsoft Entra ID を連携させるハイブリッド認証方式のうち、オンプレミス側に追加の認証エージェントやフェデレーションサーバー群を冗長構築する必要がなく、万が一オンプレミスのデータセンターが停電や回線障害で停止してもクラウドアプリへのサインインを継続でき、漏洩資格情報レポートも利用できる方式はどれですか。",
+    "options": [
+      "Active Directory フェデレーションサービス（AD FS）単独認証",
+      "パスワードハッシュ同期（Password Hash Synchronization：PHS）",
+      "オンプレミス LDAP 直接バインド専用認証",
+      "ローカル SAM データベース手動CSVエクスポート"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "パスワードハッシュ同期（PHS）は、オンプレミスADのパスワードハッシュをさらに不可逆ハッシュ化（ハッシュのハッシュ）して Microsoft Entra ID と同期する最もシンプルで回復性の高い認証方式です。クラウド側だけで認証を完結できるためオンプレミス障害時もサインインが継続し、ダークウェブ漏洩パスワードの検知にも対応します。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "従来の全社一括型VPNを廃止し、Microsoft の Security Service Edge（SSE）ソリューションを用いて、リモート勤務中の従業員から社内データセンター内のプライベートな業務サーバー（SSH/RDPや社内Web・TCPアプリ）へ接続する際、ネットワーク全体を開放せずアプリ単位で条件付きアクセスとMFAを適用するゼロトラストネットワークアクセス（ZTNA）製品はどれですか。",
+    "options": [
+      "Azure Content Delivery Network（CDN）",
+      "Azure Traffic Manager",
+      "Microsoft Purview レコード管理",
+      "Microsoft Entra Private Access"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Entra Private Access（Global Secure Access の一部）は、ID中心のゼロトラストネットワークアクセス（ZTNA）ソリューションであり、従来のVPNを置き換えてオンプレミスやプライベートクラウド上の個別アプリケーション単位できめ細かい条件付きアクセス制御を実現します。"
+  },
+  {
+    "domain": 1,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "Azure 上のアプリケーションから Azure Key Vault や Azure Storage へ接続する際に、コード内の接続文字列やシークレット管理を不要にする「マネージド ID（Managed Identities）」には2つの種類があります。「システム割り当てマネージド ID」と「ユーザー割り当てマネージド ID」の違いとして正しいものを選択してください。（2つ選択）",
+    "options": [
+      "システム割り当てマネージド ID は、同時に100台以上の異なる仮想マシン間で同一IDを共有して使い回すことができる",
+      "システム割り当てマネージド ID は対象Azureリソースと1対1で紐付き、親リソースを削除すると自動的にIDも削除される",
+      "ユーザー割り当てマネージド ID は90日ごとに開発者が手動でクライアントシークレット文字列を再発行してコードへ貼り付ける必要がある",
+      "ユーザー割り当てマネージド ID はオンプレミスの磁気テープ装置専用であり、Azure App Service からは一切利用できない",
+      "ユーザー割り当てマネージド ID は独立したAzureリソースとして作成され、複数のAzureリソース間で共通のIDと権限を共有できる"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "システム割り当てマネージド ID は単一の Azure リソースに直接有効化され、そのリソースのライフサイクルと完全に連動して自動削除されます。一方、ユーザー割り当てマネージド ID はスタンドアロンの Azure リソースとして独立したライフサイクルを持ち、複数の VM や App Service に割り当てて共通のアクセス権を共有できます。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "SOCアナリストの調査業務を支援するため、Microsoft Defender XDR、Microsoft Sentinel、Microsoft Intune、Microsoft Entra などのシグナルを横断し、自然言語の対話で複雑なインシデントの要約、悪意あるスクリプトの解析、ハンティング用 KQL クエリの生成を行うセキュリティ特化型生成AIアシスタント（プロビジョニングされた SCU 容量で稼働）はどれですか。",
+    "options": [
+      "GitHub Dependabot",
+      "Azure Advisor",
+      "Microsoft Security Copilot",
+      "Power Automate Desktop"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Security Copilot は、セキュリティとコンプライアンス業務に特化した生成AIソリューションであり、Defender・Sentinel・Entra・Intune・Purview 等のプラグインと連携してインシデント要約、スクリプト逆解析、脅威ハンティング、対処推奨を自然言語で高速化し、Security Compute Units（SCU）によって処理容量を管理します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "ある企業のSOCでは、定型的なフィッシング調査手順を複数のプロンプト連鎖として自動実行する Microsoft Security Copilot の「プロンプトブック（Promptbooks）」を初級アナリストにも利用させたいと考えていますが、初級アナリストが本来閲覧権限を持たない人事監査ログや特権ID情報までAIの回答経由で見えてしまうことを懸念しています。Security Copilot のデータアクセス制御の仕組みとして正しいものはどれですか。",
+    "options": [
+      "実行したユーザー自身の Microsoft Entra / 各セキュリティ製品の RBAC 権限の範囲内のデータのみが参照され、権限外の情報は返されない",
+      "Security Copilot を起動したすべてのユーザーには自動的にテナント全体のグローバル管理者と同等の全データ参照権が付与される",
+      "プロンプトブックを実行するたびにすべての秘密度ラベルとアクセス制御リストが一時的に無効化されて全文検索が実行される",
+      "データ漏洩を防ぐため、Security Copilot は自社のテナント内ログを一切参照できず公開Webニュース記事のみを要約する"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Security Copilot はユーザーの代理（On-Behalf-Of）モデルで動作し、接続先サービス（Defender XDR、Sentinel、Entra、Purview、Intune等）における実行ユーザー自身の RBAC（ロールベースのアクセス制御）権限を厳格に継承します。そのため、ユーザーが閲覧権限を持たないデータをAIが越権して出力することはありません。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "社内の Windows、macOS、Linux、iOS、Android エンドポイント端末に対して、攻撃対象領域の縮小（ASR）ルール、次世代ウイルス対策、エンドポイントでの検出と応答（EDR）、自動調査と修復、および端末上のソフトウェア脆弱性管理を統合的に提供するソリューションはどれですか。",
+    "options": [
+      "Microsoft Defender for Identity",
+      "Microsoft Defender for Endpoint",
+      "Microsoft Defender for Office 365",
+      "Azure Web Application Firewall"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Defender for Endpoint は、エンタープライズ向けの統合エンドポイントセキュリティプラットフォームであり、脆弱性管理（Defender Vulnerability Management）、攻撃対象領域の縮小、行動ベースの次世代保護、EDR、および自動調査・修復を一元的に提供します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "メールや Microsoft Teams チャットを経由した標的型攻撃から従業員を保護するため、未知のマルウェアが疑われる添付ファイルを仮想サンドボックス環境で開いて安全性を検証する「安全な添付ファイル（Safe Attachments）」と、メッセージ内のURLクリック時に遷移先の悪性判定を行う「安全なリンク（Safe Links）」を提供する製品はどれですか。",
+    "options": [
+      "Microsoft Defender for Cloud Apps",
+      "Microsoft Defender for Identity",
+      "Azure Bastion",
+      "Microsoft Defender for Office 365"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Defender for Office 365 は、Exchange Online メールや Teams、SharePoint、OneDrive 上のコラボレーション環境を保護するソリューションであり、Safe Attachments（安全な添付ファイル）、Safe Links（安全なリンク）、フィッシング対策ポリシー、および攻撃シミュレーション トレーニングを提供します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "ハイブリッド環境を運用する企業において、オンプレミスの Active Directory ドメインコントローラーのトラフィックとイベントシグナルをセンサーで監視し、攻撃者による社内横展開（Pass-the-Hash、Pass-the-Ticket、Golden Ticket、DCSync などの高度なID攻撃）をリアルタイムに検知するソリューションはどれですか。",
+    "options": [
+      "Azure DDoS Protection",
+      "Microsoft Purview データライフサイクル管理",
+      "Microsoft Defender for Identity",
+      "Azure Key Vault"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Defender for Identity は、オンプレミスの Active Directory（AD DS / AD FS / AD CS）サーバーに軽量センサーを導入して認証トラフィックやイベントログを行動分析し、偵察活動・資格情報窃取・ラテラルムーブメント（Pass-the-Hash 等）・ドメイン支配の試みを検知するクラウドベースのID脅威保護ソリューションです。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "社内のファイアウォールログやエンドポイントシグナルを分析して、IT部門が把握・許可していない外部クラウドストレージや未承認の生成AI Webサービス（シャドーIT）の利用実態を可視化・リスク評価するとともに、非管理端末からのSaaSファイルダウンロードをリアルタイムセッション制御でブロックできる CASB ソリューションはどれですか。",
+    "options": [
+      "Microsoft Defender for Cloud Apps",
+      "Azure Network Watcher",
+      "Microsoft Entra Connect Sync",
+      "Azure Disk Encryption"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Defender for Cloud Apps は Microsoft の CASB（Cloud Access Security Broker）ソリューションであり、シャドーITの発見と数万種のクラウドアプリのリスクスコアリング、SaaSアプリ間のOAuthアプリ監査、および条件付きアクセスアプリ制御と連携したリアルタイムセッション監視・ダウンロード防止を提供します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "Azure Application Gateway または Azure Front Door の背後に公開している社内開発のWebアプリケーションに対し、HTTP/HTTPS（レイヤー7）の通信内容を検査して「SQL インジェクション」や「クロスサイトスクリプティング（XSS）」など OWASP Top 10 のWeb脆弱性を悪用する攻撃リクエストを集中的に遮断するサービスはどれですか。",
+    "options": [
+      "ネットワークセキュリティグループ（NSG）",
+      "Azure Web Application Firewall（WAF）",
+      "Azure Private DNS ゾーン",
+      "Azure ExpressRoute"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Azure Web Application Firewall（WAF）は、HTTP/HTTPS のアプリケーション層（L7）トラフィックを検査し、SQLインジェクションやクロスサイトスクリプティング（XSS）といった一般的なWebアプリ攻撃から保護するマネージドサービスです。NSGはIPアドレス・ポート・プロトコル単位（L3/L4）のフィルタリングでありHTTPペイロード内部のSQLi検知は行いません。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "Azure 仮想ネットワーク内の Windows および Linux 仮想マシンに対してパブリック IP アドレスを一切付与せず、インターネットへの 3389 番（RDP）や 22 番（SSH）ポートの公開を排除したまま、管理者が Azure ポータルの Web ブラウザ上から TLS（443番ポート）経由で安全にリモート接続できるようにするフルマネージドPaaSはどれですか。",
+    "options": [
+      "Azure Load Balancer",
+      "Azure Front Door",
+      "Azure Traffic Manager",
+      "Azure Bastion"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Azure Bastion は仮想ネットワーク内にデプロイするフルマネージドの踏み台（ジャンプホスト）サービスであり、個別VMにパブリックIPを持たせることなく Azure ポータルから TLS 暗号化通信経由で安全かつシームレスな RDP/SSH 接続を提供し、ポートスキャンやブルートフォース攻撃の脅威を排除します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "クラウドアプリケーションが使用するデータベース接続文字列やAPIキー（シークレット）、データ暗号化用の暗号鍵（キー）、およびWeb通信用の SSL/TLS 証明書をハードウェアセキュリティモジュール（HSM）保護下で一元的に保管し、厳格なアクセス監査と証明書の自動更新を実現する Azure サービスはどれですか。",
+    "options": [
+      "Azure Key Vault",
+      "Azure Blob Storage",
+      "Azure Policy",
+      "Azure Monitor"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Azure Key Vault は、シークレット（APIキー・パスワード・接続文字列）、暗号化キー、および SSL/TLS 証明書を安全に一元管理するクラウドサービスであり、Microsoft Entra RBAC やマネージドIDと連携してアプリコードから機密情報を分離しアクセスログを完全に監査できます。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "Microsoft Sentinel の Log Analytics ワークスペースに収集された大量のセキュリティイベントに対して、SOCアナリストが対話的に脅威ハンティングや集計分析を実行したり、スケジュールされた「分析ルール（Analytics Rules）」の検出ロジックを記述したりする際に使用する専用の照会言語はどれですか。",
+    "options": [
+      "HyperText Markup Language（HTML）",
+      "Cassandra Query Language（CQL）",
+      "Kusto 照会言語（KQL：Kusto Query Language）",
+      "Graph Traversal Gremlin"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Sentinel（および Defender XDR の高度なハンティングや Azure Monitor Logs）では、大規模な時系列ログデータの高速なフィルタリング・結合・異常検知・可視化に特化した読み取り専用クエリ言語である KQL（Kusto Query Language）を使用します。"
+  },
+  {
+    "domain": 2,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "ゼロトラスト環境におけるクラウドベースの統合エンドポイント管理ソリューション「Microsoft Intune」が提供する機能として正しいものを選択してください。（2つ選択）",
+    "options": [
+      "端末のOSバージョンやディスク暗号化状態が基準を満たしているかを評価する「デバイスコンプライアンスポリシー」を判定し、Entra 条件付きアクセスと連携する機能",
+      "オンプレミスの物理データセンター建物の監視カメラ映像と生体入退室ゲートを物理制御する機能",
+      "私物スマートフォン（BYOD）を会社管理にフル登録（MDM登録）させなくても、Outlook や Teams アプリ内の業務データのみを切り分けてコピー＆ペースト等を制限する「アプリ保護ポリシー（MAM）」機能",
+      "マルチクラウド上のペタバイト規模の Parquet データに対して Spark 分散ETLジョブを実行するレイクハウス機能",
+      "インターネットからの L3/L4 大規模ボットネットフラッド通信をISP境界で吸収・緩和する DDoS 防御機能"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Microsoft Intune は MDM（モバイルデバイス管理）としてデバイスのコンプライアンス状態を評価し Microsoft Entra 条件付きアクセスのアクセス可否判断にシグナルを提供するほか、MAM（モバイルアプリケーション管理）のアプリ保護ポリシーによりBYOD端末上でもアプリ単位で企業データの持ち出しを安全に防止できます。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "業界法規と社内規定を遵守するため、「SharePoint Online と Exchange Online 上のすべての業務データはユーザーが誤って削除しても最低5年間は確実に保持し、5年が経過した後は不要データの保有リスクを減らすため自動的に完全削除する」というルールを組織全体に適用したい場合、Microsoft Purview で利用すべき機能はどれですか。",
+    "options": [
+      "Microsoft Purview 情報バリア（Information Barriers）",
+      "Microsoft Purview データライフサイクル管理の保持ポリシー（Retention policies）",
+      "Microsoft Purview カスタマーロックボックス（Customer Lockbox）",
+      "Microsoft Defender 脆弱性管理"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Purview データライフサイクル管理（Data Lifecycle Management）の保持ポリシーおよび保持ラベルを使用すると、コンプライアンス要件に応じてコンテンツを一定期間確実に保持（削除・編集前のコピー保護）し、保持期間満了後に自動削除するデータライフサイクル制御を一元適用できます。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "金融監督官庁への提出が義務付けられている決算確定書類や取締役会議事録について、確定後はグローバル管理者であっても内容の変更・ラベル解除・期限前の削除を一切行えないよう厳格にロックし、法定保存期間満了時には担当者による廃棄レビューと廃棄証明書の記録を残したいと考えています。最も適した Microsoft Purview ソリューションはどれですか。",
+    "options": [
+      "Microsoft Purview レコード管理（Records Management）の規制レコードラベル",
+      "Microsoft Purview コミュニケーションコンプライアンスの不適切表現フィルタ",
+      "Microsoft Entra セルフサービスパスワードリセット",
+      "Azure Blob Storage のホット／クール自動ライフサイクルルール"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Purview レコード管理（Records Management）は法的・規制上の保存義務がある重要文書を対象とし、特に「規制レコード（Regulatory record）」としてマークすると管理者を含め誰も変更・ラベル削除できなくなる厳格な不変性（Immutability）と、期間満了時の廃棄レビュー（Disposition review）および廃棄証跡の保管を提供します。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "企業間で民事訴訟が発生したため、法務部門が関係する複数従業員の Exchange メールボックス、OneDrive フォルダ、および Teams チャット履歴を証拠隠滅されないよう現状のまま保全（訴訟ホールド）し、キーワード検索で関連証拠を抽出・重複排除して顧問弁護士へエクスポートしたいと考えています。使用する Microsoft Purview 機能はどれですか。",
+    "options": [
+      "Microsoft Purview コンプライアンスマネージャー",
+      "Microsoft Purview 秘密度ラベルの透かし設定",
+      "Microsoft Purview 電子情報開示（eDiscovery）",
+      "Microsoft Entra ID Protection"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Purview 電子情報開示（eDiscovery）は、法的調査や訴訟対応のために Microsoft 365 内のメール・ドキュメント・Teams会話などを横断的に検索し、対象カストディアンのデータに対する保持（Hold）の適用、レビューセットでの絞り込み・墨消し、外部提出用エクスポートを一貫して管理するソリューションです。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "経営幹部のメールボックスに対する不正アクセスの疑いが発生したため、セキュリティ調査チームが「攻撃者がどのメールアイテムを閲覧したか（`MailItemsAccessed`）」などの高度なフォレンジック監査イベントを追跡し、さらに重要な監査ログを既定の1年間（最大10年間オプション対応）保持して詳細調査できるようにする機能はどれですか。",
+    "options": [
+      "Microsoft Purview 情報バリア",
+      "Microsoft Entra アプリケーションプロキシ",
+      "Azure Advisor コスト推奨事項",
+      "Microsoft Purview 監査（Audit Premium）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Purview 監査（Premium）は、Standard の基本監査ログ（180日保持）を拡張し、`MailItemsAccessed` や `Send`、検索実行などのインテリジェントな重要イベント記録、1年間の標準長期ログ保持（アドオンで最大10年）、および高帯域のAPIアクセスを提供して法科学調査（フォレンジック）を支援します。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "証券会社のコンプライアンス部門が、社内の Microsoft Teams、Exchange メール、Viva Engage のメッセージにおいて、インサイダー取引につながる未公開重要情報の不正なやり取りや、職場内のハラスメント・脅迫的な発言といった行動規範違反を機械学習モデルで自動検出し、指定された審査担当者がレビュー・対処できるようにする機能はどれですか。",
+    "options": [
+      "Microsoft Purview カスタマーキー（Customer Key）",
+      "Microsoft Purview コミュニケーションコンプライアンス（Communication Compliance）",
+      "Azure Bastion セッション録画",
+      "Microsoft Defender for Endpoint デバイス制御"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Purview コミュニケーションコンプライアンスは、組織内外のメッセージ（Teams、メール、Viva Engage、Copilotプロンプト等）における規制違反（金融取引規制違反など）や社内行動規範違反（ハラスメント・不適切表現・機密共有）を検出し、ロール分離された審査ワークフローで迅速に是正するインサイダーリスク対策機能です。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "総合金融グループの単一 Microsoft 365 テナント内において、利益相反防止の法令規制を遵守するため、「M&A助言を行う投資銀行部門」と「株式売買を行うトレーディング部門」の従業員同士が Microsoft Teams 上でお互いを検索したり、1対1チャット・通話・ファイル共有を行ったりすることをシステムレベルで双方向に遮断する機能はどれですか。",
+    "options": [
+      "Microsoft Purview 情報バリア（Information Barriers）",
+      "Microsoft Purview コンプライアンスマネージャー",
+      "Microsoft Purview 電子情報開示（Standard）",
+      "Microsoft Entra シームレス SSO"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Purview 情報バリア（Information Barriers）は、金融業界のチャイニーズウォール規制のように利益相反を防ぐ必要がある場合、同一テナント内の特定のユーザーセグメント（部門・グループ）間での Teams チャット・通話・会議参加や SharePoint/OneDrive での共有・ユーザー検索を厳格にブロックするポリシー機能です。"
+  },
+  {
+    "domain": 3,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "社内で Microsoft 365 Copilot やサードパーティの生成AIツールの業務利用を拡大するにあたり、「社内SharePoint上で過剰に共有（オーバーシェアリング）されていてAIから意図せず参照されてしまう機密ファイルの可視化」や「ユーザーがAIに入力したプロンプト内の機密情報リスクの監査と保護ポリシー推奨」を一元管理する Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Azure DDoS IP 保護",
+      "Microsoft Entra Domain Services",
+      "Microsoft Purview AI のデータセキュリティ態勢管理（DSPM for AI）",
+      "Azure Disk Encryption（BitLocker）"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Purview の AI のデータセキュリティ態勢管理（DSPM for AI）は、Microsoft 365 Copilot や外部生成AIアプリの利用に伴うデータ漏洩・過剰共有リスクを可視化し、プロンプトと応答の監査・秘密度ラベル付け・DLPポリシー適用をワンクリック推奨で迅速に強化できる新世代のAIデータガバナンス機能です。"
+  },
+  {
+    "domain": 3,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "Microsoft のコンプライアンスおよびデータガバナンス関連ポータル・ソリューションである「Service Trust Portal」と「Microsoft Purview データマップ／統合カタログ（Unified Catalog）」の役割として正しいものを選択してください。（2つ選択）",
+    "options": [
+      "Service Trust Portal は、顧客企業の社内ファイアウォールのポート開放設定を自動変更するネットワーク機器制御ツールである",
+      "Service Trust Portal は、Microsoft クラウドサービスに対する独立した第三者監査レポート（SOC 1/2/3 や ISO 27001 認証書など）やコンプライアンス白書を公開・提供するポータルである",
+      "Microsoft Purview 統合カタログは、エンドポイントPCのウイルス検疫とOS再インストールを実行するマルウェア駆除専用エージェントである",
+      "Microsoft Purview データマップおよび統合カタログは、マルチクラウドや Fabric・SQL 等のデータ資産を自動スキャンして機密データを分類し、データの系譜（リネージ）を可視化するガバナンス基盤である",
+      "Service Trust Portal は、従業員の私物スマートフォンのカメラ機能のみを物理的に無効化する MDM プロファイル配布サーバーである"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Microsoft Service Trust Portal（STP）は、Microsoft 自身のクラウド基盤に関する独立監査報告書（SOC、ISO、FedRAMP 等）やセキュリティ実装ドキュメントを顧客や監査人に提供する公開ポータルです。一方、Microsoft Purview データマップ／統合カタログは組織全体の多様なデータ資産を自動検出・分類し、データリネージやデータ品質を管理する統合データガバナンス基盤です。"
+  }
+]}};
 let currentExamKey = "SC-900";
 let state = null;
 let timerHandle = null;
