@@ -1028,7 +1028,846 @@ function buildRefDictHtml(q) {
   return `<div class="ref-dict-box"><div class="ref-dict-tip">📌 覚える一言：${esc(tip)}</div><div class="ref-dict-links"><a class="ref-link repo-link" href="${TF_GUIDE_BASE}${anchor}" target="_blank" rel="noopener noreferrer">📖 自分の学習ガイド（該当分野へ） ↗</a><a class="ref-link" href="${offUrl}" target="_blank" rel="noopener noreferrer">🌐 公式情報（${esc(offLbl)}） ↗</a></div></div>`;
 }
 
-const EXAMS = {"AB-900": {"code": "AB-900", "title": "Microsoft 365 Copilot & Agent Administration Fundamentals (AB-900)", "shortTitle": "Microsoft AB-900 想定模擬試験", "durationMinutes": 45, "passingScore": 700, "syllabusUrl": "https://learn.microsoft.com/ja-jp/credentials/certifications/exams/ab-900/", "guideUrl": "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/ab-900/README.md", "domains": ["Microsoft 365 コアサービス・管理センター・ID/ライセンス基礎 (35%)", "Microsoft 365 & Copilot のデータ保護・Purview ガバナンス・過剰共有対策 (35%)", "Microsoft 365 Copilot とエージェントの基本管理・展開・利用状況監視 (30%)"], "questions": [{"id": 1, "domain": 0, "multi": false, "difficulty": "standard", "text": "ある企業で新規カスタマーサポート窓口を立ち上げることになり、複数担当者で共同利用できる共有メールボックスと、一斉連絡用の配布グループを作成・構成したいと考えています。このオブジェクト管理を行うために最も適切な管理センターはどれですか。", "options": ["SharePoint 管理センターのアクティブなサイト設定", "Microsoft Teams 管理センターのチームとチャネル設定", "Exchange 管理センターの受信者（メールボックス・グループ）設定", "Microsoft Purview ポータルのデータ分類と保持ポリシー設定"], "answer": [2], "explanation": "共有メールボックス、ユーザー メールボックス、配布グループ、メールフロー ルールなどのメール関連オブジェクトを詳細に構成・管理する場所は Exchange 管理センターです。SharePoint 管理センターはサイトやライブラリ管理、Teams 管理センターはチーム・チャネル・会議ポリシー管理、Microsoft Purview ポータルはデータ保護やコンプライアンス管理を担当します。", "qid": "AB-900-Q001"}, {"id": 2, "domain": 0, "multi": false, "difficulty": "standard", "text": "ある企業ではゼロトラストの「明示的に検証する」原則に基づき、社内ネットワーク外からのサインイン時には必ず多要素認証（MFA）を要求し、さらに準拠済みデバイス以外からの Microsoft 365 へのアクセスを自動的にブロックしたいと考えています。この要件を実現する Microsoft Entra ID の機能はどれですか。", "options": ["条件付きアクセス（Conditional Access）ポリシー", "セルフサービス パスワード リセット（SSPR）構成", "エンタープライズ アプリケーションのシングルサインオン設定", "Identity Secure Score の推奨アクション一覧レポート"], "answer": [0], "explanation": "Microsoft Entra 条件付きアクセス（Conditional Access）は、ユーザー・場所・デバイス準拠状態・サインイン リスクなどのシグナルを評価し、MFA の要求やアクセスブロックといった制御を自動適用する機能です。SSPR はユーザー自身によるパスワード再設定、SSO は認証の統合、Identity Secure Score はセキュリティ態勢の数値評価と改善提案を行う機能です。", "qid": "AB-900-Q002"}, {"id": 3, "domain": 0, "multi": false, "difficulty": "standard", "text": "IT 運用チームは、SharePoint 管理者やグローバル管理者といった強力な特権ロールを常時アカウントに付与するリスクを低減したいと考えています。作業が必要な時だけ承認プロセスを経て時間限定（Just-In-Time）で権限を有効化し、監査ログも残すための Microsoft Entra の機能はどれですか。", "options": ["Microsoft Entra ID のセキュリティ グループによる常設ロール割り当て", "Microsoft Entra 管理センターのアプリ登録とクライアント シークレット管理", "Microsoft 365 管理センターの組織設定とカスタム ドメイン構成", "Microsoft Entra PIM（特権 ID 管理）による資格あり割り当て"], "answer": [3], "explanation": "Microsoft Entra Privileged Identity Management（PIM）は、特権ロールを常時有効にせず「資格あり（Eligible）」として管理し、必要時のみ MFA や承認を経て時間限定（Just-In-Time）で有効化することで最小特権の原則を実現します。常設ロール割り当ては権限の常時露出につながり、アプリ登録や組織設定は特権ロールの時間限定管理を行う機能ではありません。", "qid": "AB-900-Q003"}, {"id": 4, "domain": 0, "multi": false, "difficulty": "standard", "text": "ある部門の SharePoint チームサイトにおいて、一般担当者にはドキュメント ライブラリ内のファイル追加・編集・削除を許可する一方、サイト全体の権限変更やサイト構造・デザインの変更は禁止したいと考えています。この担当者に割り当てる既定の SharePoint サイト グループとして最も適切なものはどれですか。", "options": ["サイト所有者（Owners：フル コントロール権限）", "サイト メンバー（Members：編集権限）", "サイト閲覧者（Visitors：読み取り専用権限）", "SharePoint 管理者（テナント全体のサイト管理ロール）"], "answer": [1], "explanation": "SharePoint の既定グループでは、サイト メンバー（Members）に編集権限が付与され、ドキュメント ライブラリやリストのアイテム追加・編集・削除を行えますが、サイト自体の権限や全体設定の変更はできません。サイト所有者はフル コントロールを持ち権限変更も可能であり、サイト閲覧者は参照のみ、SharePoint 管理者はテナント全体のサイトを管理する上位ロールです。", "qid": "AB-900-Q004"}, {"id": 5, "domain": 0, "multi": false, "difficulty": "standard", "text": "従業員の入社や部門異動が頻繁な企業で、Microsoft 365 のライセンス管理を効率化したいと考えています。ユーザーが特定のセキュリティ グループに追加されたら必要なライセンスが自動付与され、グループから外れたら自動回収されるようにする構成として最も適切なものはどれですか。", "options": ["Microsoft 365 管理センターで各ユーザー画面を開き、異動のたびに手動でライセンスを変更する", "Teams 管理センターのポリシー パッケージを部門メンバーへ割り当ててライセンスを制御する", "Microsoft Entra ID のグループベースのライセンス割り当てを構成する", "Exchange 管理センターの配布グループを作成し、メンバー追加時にライセンスを継承させる"], "answer": [2], "explanation": "Microsoft Entra ID のグループベースのライセンス割り当てを使用すると、セキュリティ グループや Microsoft 365 グループにライセンスを紐づけるだけで、メンバーシップの変更に応じて自動的にライセンスの付与・削除が行われます。手動変更は運用負荷とミスが増え、Teams のポリシー パッケージや Exchange の配布グループはライセンス割り当て機能を持ちません。", "qid": "AB-900-Q005"}, {"id": 6, "domain": 1, "multi": false, "difficulty": "standard", "text": "経営層から「Microsoft 365 Copilot を導入すると、一般社員が人事部専用の給与ファイルの内容まで回答として引き出せてしまうのではないか」という懸念が挙がりました。Microsoft 365 Copilot のデータ参照と権限モデルの仕組みとして正しい説明はどれですか。", "options": ["テナント内の全社ファイルを基盤モデルに再学習させるため、アクセス権限に関係なく全社員の回答に反映される", "プロンプトを実行したユーザー本人が Microsoft Graph 経由で既にアクセス権限を持つデータのみを参照する", "機密ラベルが付与されていないファイルは、権限の有無にかかわらず Copilot の参照対象から自動的に除外される", "管理者が Copilot 専用ストレージへ手動アップロードしたファイルのみが検索対象となり、SharePoint 等は参照されない"], "answer": [1], "explanation": "Microsoft 365 Copilot は Microsoft Graph を通じて、質問したユーザー自身が既にアクセス権を持つメール・チャット・ファイル・サイトのみをリアルタイムに参照して回答を生成します（既存権限を尊重します）。テナントデータが基盤モデルの学習に使われることはなく、ラベル未付与ファイルが自動除外される仕様や専用ストレージ限定という仕様でもありません。", "qid": "AB-900-Q006"}, {"id": 7, "domain": 1, "multi": false, "difficulty": "standard", "text": "法務部門の重要契約書を保護するため、ファイル自体に暗号化とアクセス権限制御を適用したいと考えています。さらに、Microsoft 365 Copilot がそのファイルを要約して新しい出力を生成した際にも、元の保護設定が適切に尊重・継承されるようにする Microsoft Purview の機能はどれですか。", "options": ["Microsoft Purview コンプライアンス マネージャーの評価テンプレート", "Microsoft Purview コミュニケーション コンプライアンスの違反検出ルール", "Microsoft Purview eDiscovery のコンテンツ検索とエクスポート機能", "Microsoft Purview 秘密度ラベルによる分類と保護"], "answer": [3], "explanation": "Microsoft Purview 秘密度ラベルは、ドキュメントやメールに分類・暗号化・ウォーターマーク・アクセス制限を適用でき、Copilot は抽出権限（EXTRACT）のない暗号化ファイルの内容を参照せず、参照したファイルの中で最も高い秘密度ラベルを出力に継承します。コンプライアンス マネージャーは規制対応の評価、コミュニケーション コンプライアンスは不適切発言の監視、eDiscovery は法的調査向けの検索機能です。", "qid": "AB-900-Q007"}, {"id": 8, "domain": 1, "multi": false, "difficulty": "standard", "text": "Copilot の全社展開前に SharePoint の過剰共有（Oversharing）対策を実施します。まず「外部ユーザー以外のすべてのユーザー（EEEU）」に共有されているサイトを一覧で特定し、次に機密サイトへのアクセスを特定のセキュリティ グループのメンバーのみに厳格に限定したい場合、最も適切な機能の組み合わせはどれですか。", "options": ["SharePoint の DAG レポートと SharePoint Advanced Management の制限付きアクセス制御（RAC）", "Exchange 管理センターのメッセージ追跡レポートとトランスポート ルールによる外部ドメイン送信ブロック機能", "Microsoft Entra ID のサインイン ログ分析とセルフサービス パスワード リセット（SSPR）によるアカウント保護機能", "Microsoft Teams 管理センターの利用状況レポートと匿名ユーザーの会議参加を禁止する会議ポリシー構成"], "answer": [0], "explanation": "SharePoint のデータ アクセス ガバナンス（DAG）レポートを使うと、全社共有（EEEU）や共有リンクが多い過剰共有サイトを一覧で特定できます。また、SharePoint Advanced Management の制限付きアクセス制御（RAC）を有効にすると、サイトレベルの権限にかかわらず指定したセキュリティ グループのメンバーのみにサイトアクセスを限定できます。他の選択肢は SharePoint の過剰共有対策ではありません。", "qid": "AB-900-Q008"}, {"id": 9, "domain": 1, "multi": false, "difficulty": "standard", "text": "セキュリティ管理者が、組織内での Microsoft 365 Copilot やサードパーティ製 AI アプリの利用状況を可視化し、プロンプトや応答に含まれる機密情報のリスク評価、過剰共有の検出、推奨されるデータ保護ポリシーのワンクリック適用を一元的に行いたいと考えています。最も適した Microsoft Purview の機能はどれですか。", "options": ["Microsoft Purview データ ライフサイクル管理のアイテム保持スケジュール", "Microsoft Purview インサイダー リスク管理の退職者データ持ち出しアラート", "Microsoft Purview DSPM for AI（AI 向けデータ セキュリティ態勢管理）", "Microsoft Purview コンプライアンス マネージャーの規制基準スコアと改善計画"], "answer": [2], "explanation": "Microsoft Purview DSPM for AI（Data Security Posture Management for AI）は、Copilot や各種 AI アプリにおけるデータ利用・プロンプトの機密情報リスクを可視化し、過剰共有の評価や推奨保護ポリシーの適用を一元管理するための専用機能です。データ ライフサイクル管理は保持・削除、インサイダー リスク管理は内部不正兆候の検出、コンプライアンス マネージャーは規制準拠の評価が主な役割です。", "qid": "AB-900-Q009"}, {"id": 10, "domain": 1, "multi": false, "difficulty": "standard", "text": "従業員がクレジットカード番号やマイナンバーなどの機密情報を含むドキュメントを外部へ誤送信したり、特定の AI プロンプト入力欄へ機密データを貼り付けて送信したりする行為をリアルタイムに検出し、ブロックと管理者へのアラート通知を行いたいと考えています。導入すべき Microsoft Purview の機能はどれですか。", "options": ["Microsoft Purview データ損失防止（DLP）ポリシー", "Microsoft Purview データ ライフサイクル管理の保持ラベル", "Microsoft Purview アクティビティ エクスプローラーの履歴ビュー", "Microsoft Purview データ エクスプローラーの分類サマリー"], "answer": [0], "explanation": "Microsoft Purview データ損失防止（DLP）は、機密情報の種類や秘密度ラベルに基づき、不適切な共有・送信・AI プロンプトへの入力などをリアルタイムに検出してブロックや警告・アラート通知を行う機能です。保持ラベルはデータの保存期間・削除管理、アクティビティ エクスプローラーとデータ エクスプローラーは分類・操作状況の可視化と調査のためのツールであり、リアルタイムのブロックは行いません。", "qid": "AB-900-Q010"}, {"id": 11, "domain": 2, "multi": false, "difficulty": "standard", "text": "ある企業では、Word・Excel・Teams などで毎日高頻度に Copilot を使う営業部門と、業務で必要な時だけ SharePoint エージェントや Copilot Chat の拡張機能を利用する製造部門があります。ライセンスコストを最適化するための課金モデルの使い分けとして最も適切なものはどれですか。", "options": ["全従業員に月額の Microsoft 365 Copilot ライセンスを付与しなければ、従量課金エージェントは一切利用できない", "従量課金（Pay-as-you-go）は全アプリ定額使い放題の契約であり、利用頻度が高い営業部門ほどコストを抑えられる", "月額ライセンスは外部ゲストユーザー専用の契約であり、社内従業員には原則として従量課金ポリシーのみを適用する", "営業部門には月額 Copilot ライセンスを割り当て、スポット利用の製造部門には従量課金ポリシーを適用する"], "answer": [3], "explanation": "Microsoft 365 Copilot の月額ライセンスは、Word・Excel・PowerPoint・Outlook・Teams など Microsoft 365 アプリ全体で日常的に高頻度利用するユーザーに適しています。一方、従量課金（Pay-as-you-go）は Azure サブスクリプションと課金ポリシーを紐づけ、SharePoint エージェントや Copilot Chat の従量機能を使った分だけ課金するモデルであり、スポット利用の部門のコスト最適化に適しています。", "qid": "AB-900-Q011"}, {"id": 12, "domain": 2, "multi": false, "difficulty": "standard", "text": "経営企画チームは、社内の複数ドキュメント・メール・会議情報と Web 上の最新市場動向を横断的に調査し、深い推論と出典を伴う包括的な戦略リサーチレポートを自律的に作成したいと考えています。Microsoft 365 Copilot の組み込み推論エージェントのうち、この用途に最も適したものはどれですか。", "options": ["データ分析と Python 実行による高度な統計・可視化に特化した Analyst（アナリスト）", "社内情報と Web 情報を横断して多段階の調査レポートを作成する Researcher（リサーチャー）", "SharePoint サイトの権限設定と過剰共有レポートの自動修正を行う管理ボット", "Microsoft Entra ID のサインイン障害と MFA エラーを自動復旧するヘルプデスク エージェント"], "answer": [1], "explanation": "Researcher（リサーチャー）は、社内データ（メール・会議・ファイルなど）と Web 情報を組み合わせ、複雑な多段階の推論を行って出典付きのリサーチレポートを作成する組み込みエージェントです。一方、Analyst（アナリスト）は複数のスプレッドシートや生データに対して Python 等を用いた高度なデータ分析・集計・可視化を行う用途に特化しています。", "qid": "AB-900-Q012"}, {"id": 13, "domain": 2, "multi": false, "difficulty": "standard", "text": "情報システム部門が、Microsoft 365 Copilot のライセンスを割り当てた従業員の利用状況を把握したいと考えています。Teams・Outlook・Word などのアプリ別アクティブユーザー数や継続利用率、さらに組織全体での定着度や業務への影響を可視化・分析するために最も適切なツールはどれですか。", "options": ["Microsoft Entra ID の監査ログおよびサインイン ログのエラー一覧画面", "Microsoft Purview eDiscovery のケース管理およびコンテンツ検索画面", "Microsoft 365 管理センターの Copilot レポートおよび Copilot Analytics", "Exchange 管理センターのメールボックス容量レポートおよびメールフロー統計画面"], "answer": [2], "explanation": "Microsoft 365 管理センターの Copilot レポートおよび Copilot Analytics（Viva Insights 連携を含む）を使用すると、Copilot の準備状況、アプリ別のアクティブ利用状況、定着率、業務へのインパクトを包括的に監視・分析できます。Entra ID ログは認証・変更監査、eDiscovery は法的調査、Exchange レポートはメールボックス利用状況の確認用です。", "qid": "AB-900-Q013"}, {"id": 14, "domain": 2, "multi": false, "difficulty": "standard", "text": "業務部門が Copilot Studio で作成したカスタム エージェントを社内展開するにあたり、管理者が事前にエージェントの内容・利用データソース・権限を審査して承認したものだけを、対象ユーザーまたはグループに限定して展開したいと考えています。この管理タスクを行うための適切な方法はどれですか。", "options": ["Microsoft 365 管理センターの統合アプリ（エージェント管理）で承認プロセスとユーザーアクセス範囲を構成する", "SharePoint の共有ドキュメント ライブラリにエージェント定義ファイルを配置し、全社閲覧権限を付与する", "Microsoft Entra ID のセルフサービス グループ管理を有効にし、全従業員が自由にアプリを公開できるようにする", "Microsoft Teams の全社チャネルにエージェントの URL を投稿し、各ユーザーが個別判断で追加できるようにする"], "answer": [0], "explanation": "Microsoft 365 管理センターの「統合アプリ（エージェント）」セクションでは、組織向けに提出されたエージェントの審査・承認、展開可否の制御、および利用を許可する特定のユーザーやグループのアクセス範囲設定を一元的に管理できます。ライブラリ配置やチャネル投稿、セルフサービス公開では適切な管理者承認とアクセス統制を実現できません。", "qid": "AB-900-Q014"}, {"id": 15, "domain": 2, "multi": false, "difficulty": "standard", "text": "社内でのカスタム エージェント活用が拡大するにつれ、管理者はエージェントの利用状況や運用インサイト、メッセージ消費量、および不要になったエージェントの無効化や削除を含むライフサイクル全体を継続的に監視したいと考えています。この監視とライフサイクル管理に主に使用する管理センターの組み合わせはどれですか。", "options": ["Exchange 管理センターおよび SharePoint 管理センター", "Microsoft 365 管理センターおよび Power Platform 管理センター", "Microsoft Defender ポータルおよび Microsoft Intune 管理センター", "Microsoft Entra 管理センターおよび Azure Cost Management ポータル"], "answer": [1], "explanation": "Copilot およびエージェントの利用状況・展開管理・インベントリ・基本設定は Microsoft 365 管理センターで行い、Copilot Studio で作成されたカスタム エージェントの環境ガバナンス、キャパシティ・メッセージ消費、運用インサイト、ライフサイクル管理は Microsoft Power Platform 管理センターと連携して監視・管理します。他の管理センターはそれぞれメール・サイト、セキュリティ・端末、ID・Azure 課金が主用途です。", "qid": "AB-900-Q015"}]}};
+const EXAMS = {"AB-900": {"code": "AB-900", "title": "Microsoft 365 Copilot & Agent Administration Fundamentals (AB-900)", "shortTitle": "Microsoft AB-900 想定模擬試験", "durationMinutes": 45, "passingScore": 700, "syllabusUrl": "https://learn.microsoft.com/ja-jp/credentials/certifications/exams/ab-900/", "guideUrl": "https://github.com/jTakasuRyuji/test-first-study-hub/blob/main/exams/azure/ab-900/README.md", "domains": ["Microsoft 365 コアサービス・管理センター・ID/ライセンス基礎 (35%)", "Microsoft 365 & Copilot のデータ保護・Purview ガバナンス・過剰共有対策 (35%)", "Microsoft 365 Copilot とエージェントの基本管理・展開・利用状況監視 (30%)"], "questions": [
+  {
+    "id": 1,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業で新規カスタマーサポート窓口を立ち上げることになり、複数担当者で共同利用できる共有メールボックスと、一斉連絡用の配布グループを作成・構成したいと考えています。このオブジェクト管理を行うために最も適切な管理センターはどれですか。",
+    "options": [
+      "SharePoint 管理センターのアクティブなサイト設定",
+      "Microsoft Teams 管理センターのチームとチャネル設定",
+      "Exchange 管理センターの受信者（メールボックス・グループ）設定",
+      "Microsoft Purview ポータルのデータ分類と保持ポリシー設定"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "共有メールボックス、ユーザー メールボックス、配布グループ、メールフロー ルールなどのメール関連オブジェクトを詳細に構成・管理する場所は Exchange 管理センターです。SharePoint 管理センターはサイトやライブラリ管理、Teams 管理センターはチーム・チャネル・会議ポリシー管理、Microsoft Purview ポータルはデータ保護やコンプライアンス管理を担当します。",
+    "qid": "AB-900-Q001"
+  },
+  {
+    "id": 2,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業ではゼロトラストの「明示的に検証する」原則に基づき、社内ネットワーク外からのサインイン時には必ず多要素認証（MFA）を要求し、さらに準拠済みデバイス以外からの Microsoft 365 へのアクセスを自動的にブロックしたいと考えています。この要件を実現する Microsoft Entra ID の機能はどれですか。",
+    "options": [
+      "条件付きアクセス（Conditional Access）ポリシー",
+      "セルフサービス パスワード リセット（SSPR）構成",
+      "エンタープライズ アプリケーションのシングルサインオン設定",
+      "Identity Secure Score の推奨アクション一覧レポート"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Entra 条件付きアクセス（Conditional Access）は、ユーザー・場所・デバイス準拠状態・サインイン リスクなどのシグナルを評価し、MFA の要求やアクセスブロックといった制御を自動適用する機能です。SSPR はユーザー自身によるパスワード再設定、SSO は認証の統合、Identity Secure Score はセキュリティ態勢の数値評価と改善提案を行う機能です。",
+    "qid": "AB-900-Q002"
+  },
+  {
+    "id": 3,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "IT 運用チームは、SharePoint 管理者やグローバル管理者といった強力な特権ロールを常時アカウントに付与するリスクを低減したいと考えています。作業が必要な時だけ承認プロセスを経て時間限定（Just-In-Time）で権限を有効化し、監査ログも残すための Microsoft Entra の機能はどれですか。",
+    "options": [
+      "Microsoft Entra ID のセキュリティ グループによる常設ロール割り当て",
+      "Microsoft Entra 管理センターのアプリ登録とクライアント シークレット管理",
+      "Microsoft 365 管理センターの組織設定とカスタム ドメイン構成",
+      "Microsoft Entra PIM（特権 ID 管理）による資格あり割り当て"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Entra Privileged Identity Management（PIM）は、特権ロールを常時有効にせず「資格あり（Eligible）」として管理し、必要時のみ MFA や承認を経て時間限定（Just-In-Time）で有効化することで最小特権の原則を実現します。常設ロール割り当ては権限の常時露出につながり、アプリ登録や組織設定は特権ロールの時間限定管理を行う機能ではありません。",
+    "qid": "AB-900-Q003"
+  },
+  {
+    "id": 4,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある部門の SharePoint チームサイトにおいて、一般担当者にはドキュメント ライブラリ内のファイル追加・編集・削除を許可する一方、サイト全体の権限変更やサイト構造・デザインの変更は禁止したいと考えています。この担当者に割り当てる既定の SharePoint サイト グループとして最も適切なものはどれですか。",
+    "options": [
+      "サイト所有者（Owners：フル コントロール権限）",
+      "サイト メンバー（Members：編集権限）",
+      "サイト閲覧者（Visitors：読み取り専用権限）",
+      "SharePoint 管理者（テナント全体のサイト管理ロール）"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "SharePoint の既定グループでは、サイト メンバー（Members）に編集権限が付与され、ドキュメント ライブラリやリストのアイテム追加・編集・削除を行えますが、サイト自体の権限や全体設定の変更はできません。サイト所有者はフル コントロールを持ち権限変更も可能であり、サイト閲覧者は参照のみ、SharePoint 管理者はテナント全体のサイトを管理する上位ロールです。",
+    "qid": "AB-900-Q004"
+  },
+  {
+    "id": 5,
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "従業員の入社や部門異動が頻繁な企業で、Microsoft 365 のライセンス管理を効率化したいと考えています。ユーザーが特定のセキュリティ グループに追加されたら必要なライセンスが自動付与され、グループから外れたら自動回収されるようにする構成として最も適切なものはどれですか。",
+    "options": [
+      "Microsoft 365 管理センターで各ユーザー画面を開き、異動のたびに手動でライセンスを変更する",
+      "Teams 管理センターのポリシー パッケージを部門メンバーへ割り当ててライセンスを制御する",
+      "Microsoft Entra ID のグループベースのライセンス割り当てを構成する",
+      "Exchange 管理センターの配布グループを作成し、メンバー追加時にライセンスを継承させる"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Entra ID のグループベースのライセンス割り当てを使用すると、セキュリティ グループや Microsoft 365 グループにライセンスを紐づけるだけで、メンバーシップの変更に応じて自動的にライセンスの付与・削除が行われます。手動変更は運用負荷とミスが増え、Teams のポリシー パッケージや Exchange の配布グループはライセンス割り当て機能を持ちません。",
+    "qid": "AB-900-Q005"
+  },
+  {
+    "id": 6,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "経営層から「Microsoft 365 Copilot を導入すると、一般社員が人事部専用の給与ファイルの内容まで回答として引き出せてしまうのではないか」という懸念が挙がりました。Microsoft 365 Copilot のデータ参照と権限モデルの仕組みとして正しい説明はどれですか。",
+    "options": [
+      "テナント内の全社ファイルを基盤モデルに再学習させるため、アクセス権限に関係なく全社員の回答に反映される",
+      "プロンプトを実行したユーザー本人が Microsoft Graph 経由で既にアクセス権限を持つデータのみを参照する",
+      "機密ラベルが付与されていないファイルは、権限の有無にかかわらず Copilot の参照対象から自動的に除外される",
+      "管理者が Copilot 専用ストレージへ手動アップロードしたファイルのみが検索対象となり、SharePoint 等は参照されない"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft 365 Copilot は Microsoft Graph を通じて、質問したユーザー自身が既にアクセス権を持つメール・チャット・ファイル・サイトのみをリアルタイムに参照して回答を生成します（既存権限を尊重します）。テナントデータが基盤モデルの学習に使われることはなく、ラベル未付与ファイルが自動除外される仕様や専用ストレージ限定という仕様でもありません。",
+    "qid": "AB-900-Q006"
+  },
+  {
+    "id": 7,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "法務部門の重要契約書を保護するため、ファイル自体に暗号化とアクセス権限制御を適用したいと考えています。さらに、Microsoft 365 Copilot がそのファイルを要約して新しい出力を生成した際にも、元の保護設定が適切に尊重・継承されるようにする Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Microsoft Purview コンプライアンス マネージャーの評価テンプレート",
+      "Microsoft Purview コミュニケーション コンプライアンスの違反検出ルール",
+      "Microsoft Purview eDiscovery のコンテンツ検索とエクスポート機能",
+      "Microsoft Purview 秘密度ラベルによる分類と保護"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Purview 秘密度ラベルは、ドキュメントやメールに分類・暗号化・ウォーターマーク・アクセス制限を適用でき、Copilot は抽出権限（EXTRACT）のない暗号化ファイルの内容を参照せず、参照したファイルの中で最も高い秘密度ラベルを出力に継承します。コンプライアンス マネージャーは規制対応の評価、コミュニケーション コンプライアンスは不適切発言の監視、eDiscovery は法的調査向けの検索機能です。",
+    "qid": "AB-900-Q007"
+  },
+  {
+    "id": 8,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "Copilot の全社展開前に SharePoint の過剰共有（Oversharing）対策を実施します。まず「外部ユーザー以外のすべてのユーザー（EEEU）」に共有されているサイトを一覧で特定し、次に機密サイトへのアクセスを特定のセキュリティ グループのメンバーのみに厳格に限定したい場合、最も適切な機能の組み合わせはどれですか。",
+    "options": [
+      "SharePoint の DAG レポートと SharePoint Advanced Management の制限付きアクセス制御（RAC）",
+      "Exchange 管理センターのメッセージ追跡レポートとトランスポート ルールによる外部ドメイン送信ブロック機能",
+      "Microsoft Entra ID のサインイン ログ分析とセルフサービス パスワード リセット（SSPR）によるアカウント保護機能",
+      "Microsoft Teams 管理センターの利用状況レポートと匿名ユーザーの会議参加を禁止する会議ポリシー構成"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "SharePoint のデータ アクセス ガバナンス（DAG）レポートを使うと、全社共有（EEEU）や共有リンクが多い過剰共有サイトを一覧で特定できます。また、SharePoint Advanced Management の制限付きアクセス制御（RAC）を有効にすると、サイトレベルの権限にかかわらず指定したセキュリティ グループのメンバーのみにサイトアクセスを限定できます。他の選択肢は SharePoint の過剰共有対策ではありません。",
+    "qid": "AB-900-Q008"
+  },
+  {
+    "id": 9,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "セキュリティ管理者が、組織内での Microsoft 365 Copilot やサードパーティ製 AI アプリの利用状況を可視化し、プロンプトや応答に含まれる機密情報のリスク評価、過剰共有の検出、推奨されるデータ保護ポリシーのワンクリック適用を一元的に行いたいと考えています。最も適した Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Microsoft Purview データ ライフサイクル管理のアイテム保持スケジュール",
+      "Microsoft Purview インサイダー リスク管理の退職者データ持ち出しアラート",
+      "Microsoft Purview DSPM for AI（AI 向けデータ セキュリティ態勢管理）",
+      "Microsoft Purview コンプライアンス マネージャーの規制基準スコアと改善計画"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Purview DSPM for AI（Data Security Posture Management for AI）は、Copilot や各種 AI アプリにおけるデータ利用・プロンプトの機密情報リスクを可視化し、過剰共有の評価や推奨保護ポリシーの適用を一元管理するための専用機能です。データ ライフサイクル管理は保持・削除、インサイダー リスク管理は内部不正兆候の検出、コンプライアンス マネージャーは規制準拠の評価が主な役割です。",
+    "qid": "AB-900-Q009"
+  },
+  {
+    "id": 10,
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "従業員がクレジットカード番号やマイナンバーなどの機密情報を含むドキュメントを外部へ誤送信したり、特定の AI プロンプト入力欄へ機密データを貼り付けて送信したりする行為をリアルタイムに検出し、ブロックと管理者へのアラート通知を行いたいと考えています。導入すべき Microsoft Purview の機能はどれですか。",
+    "options": [
+      "Microsoft Purview データ損失防止（DLP）ポリシー",
+      "Microsoft Purview データ ライフサイクル管理の保持ラベル",
+      "Microsoft Purview アクティビティ エクスプローラーの履歴ビュー",
+      "Microsoft Purview データ エクスプローラーの分類サマリー"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Purview データ損失防止（DLP）は、機密情報の種類や秘密度ラベルに基づき、不適切な共有・送信・AI プロンプトへの入力などをリアルタイムに検出してブロックや警告・アラート通知を行う機能です。保持ラベルはデータの保存期間・削除管理、アクティビティ エクスプローラーとデータ エクスプローラーは分類・操作状況の可視化と調査のためのツールであり、リアルタイムのブロックは行いません。",
+    "qid": "AB-900-Q010"
+  },
+  {
+    "id": 11,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある企業では、Word・Excel・Teams などで毎日高頻度に Copilot を使う営業部門と、業務で必要な時だけ SharePoint エージェントや Copilot Chat の拡張機能を利用する製造部門があります。ライセンスコストを最適化するための課金モデルの使い分けとして最も適切なものはどれですか。",
+    "options": [
+      "全従業員に月額の Microsoft 365 Copilot ライセンスを付与しなければ、従量課金エージェントは一切利用できない",
+      "従量課金（Pay-as-you-go）は全アプリ定額使い放題の契約であり、利用頻度が高い営業部門ほどコストを抑えられる",
+      "月額ライセンスは外部ゲストユーザー専用の契約であり、社内従業員には原則として従量課金ポリシーのみを適用する",
+      "営業部門には月額 Copilot ライセンスを割り当て、スポット利用の製造部門には従量課金ポリシーを適用する"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft 365 Copilot の月額ライセンスは、Word・Excel・PowerPoint・Outlook・Teams など Microsoft 365 アプリ全体で日常的に高頻度利用するユーザーに適しています。一方、従量課金（Pay-as-you-go）は Azure サブスクリプションと課金ポリシーを紐づけ、SharePoint エージェントや Copilot Chat の従量機能を使った分だけ課金するモデルであり、スポット利用の部門のコスト最適化に適しています。",
+    "qid": "AB-900-Q011"
+  },
+  {
+    "id": 12,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "経営企画チームは、社内の複数ドキュメント・メール・会議情報と Web 上の最新市場動向を横断的に調査し、深い推論と出典を伴う包括的な戦略リサーチレポートを自律的に作成したいと考えています。Microsoft 365 Copilot の組み込み推論エージェントのうち、この用途に最も適したものはどれですか。",
+    "options": [
+      "データ分析と Python 実行による高度な統計・可視化に特化した Analyst（アナリスト）",
+      "社内情報と Web 情報を横断して多段階の調査レポートを作成する Researcher（リサーチャー）",
+      "SharePoint サイトの権限設定と過剰共有レポートの自動修正を行う管理ボット",
+      "Microsoft Entra ID のサインイン障害と MFA エラーを自動復旧するヘルプデスク エージェント"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Researcher（リサーチャー）は、社内データ（メール・会議・ファイルなど）と Web 情報を組み合わせ、複雑な多段階の推論を行って出典付きのリサーチレポートを作成する組み込みエージェントです。一方、Analyst（アナリスト）は複数のスプレッドシートや生データに対して Python 等を用いた高度なデータ分析・集計・可視化を行う用途に特化しています。",
+    "qid": "AB-900-Q012"
+  },
+  {
+    "id": 13,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "情報システム部門が、Microsoft 365 Copilot のライセンスを割り当てた従業員の利用状況を把握したいと考えています。Teams・Outlook・Word などのアプリ別アクティブユーザー数や継続利用率、さらに組織全体での定着度や業務への影響を可視化・分析するために最も適切なツールはどれですか。",
+    "options": [
+      "Microsoft Entra ID の監査ログおよびサインイン ログのエラー一覧画面",
+      "Microsoft Purview eDiscovery のケース管理およびコンテンツ検索画面",
+      "Microsoft 365 管理センターの Copilot レポートおよび Copilot Analytics",
+      "Exchange 管理センターのメールボックス容量レポートおよびメールフロー統計画面"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft 365 管理センターの Copilot レポートおよび Copilot Analytics（Viva Insights 連携を含む）を使用すると、Copilot の準備状況、アプリ別のアクティブ利用状況、定着率、業務へのインパクトを包括的に監視・分析できます。Entra ID ログは認証・変更監査、eDiscovery は法的調査、Exchange レポートはメールボックス利用状況の確認用です。",
+    "qid": "AB-900-Q013"
+  },
+  {
+    "id": 14,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "業務部門が Copilot Studio で作成したカスタム エージェントを社内展開するにあたり、管理者が事前にエージェントの内容・利用データソース・権限を審査して承認したものだけを、対象ユーザーまたはグループに限定して展開したいと考えています。この管理タスクを行うための適切な方法はどれですか。",
+    "options": [
+      "Microsoft 365 管理センターの統合アプリ（エージェント管理）で承認プロセスとユーザーアクセス範囲を構成する",
+      "SharePoint の共有ドキュメント ライブラリにエージェント定義ファイルを配置し、全社閲覧権限を付与する",
+      "Microsoft Entra ID のセルフサービス グループ管理を有効にし、全従業員が自由にアプリを公開できるようにする",
+      "Microsoft Teams の全社チャネルにエージェントの URL を投稿し、各ユーザーが個別判断で追加できるようにする"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft 365 管理センターの「統合アプリ（エージェント）」セクションでは、組織向けに提出されたエージェントの審査・承認、展開可否の制御、および利用を許可する特定のユーザーやグループのアクセス範囲設定を一元的に管理できます。ライブラリ配置やチャネル投稿、セルフサービス公開では適切な管理者承認とアクセス統制を実現できません。",
+    "qid": "AB-900-Q014"
+  },
+  {
+    "id": 15,
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "社内でのカスタム エージェント活用が拡大するにつれ、管理者はエージェントの利用状況や運用インサイト、メッセージ消費量、および不要になったエージェントの無効化や削除を含むライフサイクル全体を継続的に監視したいと考えています。この監視とライフサイクル管理に主に使用する管理センターの組み合わせはどれですか。",
+    "options": [
+      "Exchange 管理センターおよび SharePoint 管理センター",
+      "Microsoft 365 管理センターおよび Power Platform 管理センター",
+      "Microsoft Defender ポータルおよび Microsoft Intune 管理センター",
+      "Microsoft Entra 管理センターおよび Azure Cost Management ポータル"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Copilot およびエージェントの利用状況・展開管理・インベントリ・基本設定は Microsoft 365 管理センターで行い、Copilot Studio で作成されたカスタム エージェントの環境ガバナンス、キャパシティ・メッセージ消費、運用インサイト、ライフサイクル管理は Microsoft Power Platform 管理センターと連携して監視・管理します。他の管理センターはそれぞれメール・サイト、セキュリティ・端末、ID・Azure 課金が主用途です。",
+    "qid": "AB-900-Q015"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "情報システム部門の担当者に、Microsoft 365 管理センターでの Microsoft 365 Copilot 設定管理、エージェントの承認・公開管理、および Copilot アクティビティ レポートの閲覧を委任します。最小権限の原則に基づき、ディレクトリ全体のユーザー削除や課金設定変更を許可せずにこの業務のみを任せるために最適な組み込みロールはどれですか。",
+    "options": [
+      "グローバル管理者（Global Administrator）",
+      "Exchange 管理者（Exchange Administrator）",
+      "AI 管理者（AI Administrator）",
+      "コンプライアンス データ管理者（Compliance Data Administrator）"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "AI 管理者（AI Administrator）は、Microsoft 365 Copilot の設定・拡張機能・エージェント管理・関連レポートとダッシュボードの運用を最小権限で委任するために設計された Microsoft Entra 組み込みロールです。グローバル管理者は全テナント権限を持つため日常運用の委任には過剰です。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "部門プロジェクト用に Microsoft Teams で新しい「チーム」を 1 つ作成しました。このとき、メンバー管理や標準チャネルのファイル保存、共有予定表を支えるためにバックエンドで自動的にプロビジョニングされる基盤リソースの組み合わせとして正しいものはどれですか。",
+    "options": [
+      "Microsoft 365 グループ、SharePoint チーム サイト、Exchange Online グループ メールボックス",
+      "Microsoft Entra 管理単位、個人の OneDrive for Business、Azure Blob Storage",
+      "配布リスト、パブリック フォルダー、Power Pages ポータル サイト",
+      "セキュリティ グループ、ローカル ファイル共有、Intune デバイス構成プロファイル"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Teams でチームを新規作成すると、メンバーシップ基盤となる Microsoft 365 グループに加えて、標準チャネルのファイルを格納する専用 SharePoint チーム サイトと、Exchange Online のグループ メールボックスおよび予定表が自動的に連携作成されます。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "従業員が Microsoft Teams を利用してファイルを共有する際、「標準チャネルの投稿に添付したファイル」と「1 対 1 またはグループ チャットにローカル PC から添付したファイル」はそれぞれどこに保存され、どの権限モデルで管理されますか。",
+    "options": [
+      "どちらも送信者個人の OneDrive for Business に保存される",
+      "どちらもテナント共通の単一 Exchange パブリック フォルダーに保存される",
+      "標準チャネルのファイルは OneDrive、チャットのファイルは SharePoint ハブ サイトに保存される",
+      "標準チャネルのファイルはチームの SharePoint サイト、チャットのファイルは送信者の OneDrive for Business に保存される"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "標準チャネルにアップロードされたファイルはそのチームに対応する SharePoint サイトのドキュメント ライブラリに保存され、1 対 1 やグループ チャットで共有されたファイルは送信者の OneDrive for Business（「Microsoft Teams チャット ファイル」フォルダー）に保存されてチャット参加者へ共有権限が付与されます。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "Microsoft 365 管理者が、来月テナントへロールアウトされる予定の Microsoft 365 Copilot の新機能や、既存機能の廃止スケジュール、事前に実施すべきポリシー変更手順をいち早く確認し、計画的に社内周知を行いたいと考えています。日常的に確認すべき Microsoft 365 管理センターの機能はどれですか。",
+    "options": [
+      "サービス正常性（Service Health）のインシデント一覧",
+      "メッセージ センター（Message Center）",
+      "Microsoft セキュア スコア（Secure Score）",
+      "ディレクトリ同期エラー レポート"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "メッセージ センターは、新機能の追加・仕様変更・機能廃止の予定および管理者アクションの要否が事前に通知される場所です。サービス正常性は現在発生している障害（インシデントやアドバイザリ）のリアルタイム確認に使用します。"
+  },
+  {
+    "domain": 0,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "企業内の従業員に対して Microsoft 365 Copilot ライセンスを割り当て、デスクトップ版 Word・Excel・PowerPoint・Outlook を含むすべてのアプリで Copilot 機能を利用可能にするために満たすべき必須要件はどれですか。（2つ選択）",
+    "options": [
+      "対象ユーザーに Microsoft Entra ID アカウントと適格な Microsoft 365 ベース ライセンス（E3/E5、Business Standard/Premium 等）が割り当てられていること",
+      "すべてのクライアント PC がオンプレミス Active Directory ドメインのみに参加しクラウド接続が遮断されていること",
+      "Microsoft 365 Apps の更新チャネルが「半期エンタープライズ チャネル」に固定されていること",
+      "Microsoft 365 Apps が「最新チャネル（Current Channel）」または「月次エンタープライズ チャネル（Monthly Enterprise Channel）」で展開されていること",
+      "全従業員にグローバル管理者ロールが付与されていること"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Microsoft 365 Copilot を完全に利用するには、Microsoft Entra ID 上の職場または学校アカウントと対象ベース ライセンスに加えて、デスクトップ版 Microsoft 365 Apps が「最新チャネル」または「月次エンタープライズ チャネル」である必要があります（半期エンタープライズ チャネルでは Copilot 機能がサポートされません）。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "長年オンプレミスの Active Directory ドメイン サービス（AD DS）で社員アカウントを管理している企業が、既存の ID とグループ構造を維持したまま Microsoft 365 および Microsoft 365 Copilot を利用開始したいと考えています。オンプレミス障害時でもクラウド側で認証を継続できる推奨のハイブリッド ID 構成はどれですか。",
+    "options": [
+      "全社員のアカウントを CSV で毎週手動エクスポートして別名のクラウド専用ユーザーを作る",
+      "ゲスト B2B 招待を使って全社員を個人の無料メール アカウントで招待する",
+      "Microsoft Entra Cloud Sync（または Entra Connect）とパスワード ハッシュ同期（PHS）を構成する",
+      "SharePoint 管理センターから外部匿名リンクを発行して業務システムへアクセスさせる"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Entra Cloud Sync または Microsoft Entra Connect でユーザーとグループを同期し、パスワード ハッシュ同期（PHS）を有効化することで、同一の資格情報によるハイブリッド ID 基盤を構築でき、万が一オンプレミス側が停止してもクラウド認証を継続できます。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "営業担当者が個人所有のスマートフォン（BYOD）に Outlook、Teams、Microsoft 365 Copilot モバイルアプリをインストールして業務利用することを許可します。ただし、プライバシー配慮から個人端末全体の MDM 登録（端末初期化権限など）は求めず、業務アプリ内のデータを個人のクラウド ストレージへ保存したり個人用 SNS アプリへコピー＆ペーストしたりする操作だけを禁止したい場合、最適な機能はどれですか。",
+    "options": [
+      "Microsoft Intune アプリ保護ポリシー（MAM）",
+      "Windows Autopilot デバイス プロビジョニング",
+      "Exchange Online の配布グループ モデレーション",
+      "SharePoint サイト デザイン テンプレート"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Intune アプリ保護ポリシー（モバイル アプリケーション管理: MAM）を使用すると、デバイス自体を MDM 管理下に登録しなくても、アプリ単位で職場アカウントのデータを暗号化し、非管理アプリへのコピー＆ペーストや「名前を付けて保存」、スクリーンショット等を制御できます。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "遅れて参加したオンライン会議の議論内容をその場で要約させたり、会議終了後に決定事項と次回アクション アイテムを Microsoft 365 Copilot で振り返ったりできるようにしたいと考えています。Teams 管理センターの会議ポリシーで有効化しておくべき重要な設定はどれですか。",
+    "options": [
+      "匿名ユーザーによる会議の自動開始",
+      "文字起こし（トランスクリプション）の許可",
+      "外部 PSTN ダイヤルインの無制限開放",
+      "会議チャットおよび画面共有の完全無効化"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Teams 会議で会議終了後も継続して Copilot による要約や質問応答を利用するには、発話テキストの根拠データとなる「文字起こし（トランスクリプション）」が会議ポリシーで有効になっている必要があります（「文字起こしなし」モードは会議開催中のリアルタイム質問に限定され終了後は残りません）。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "巧妙化する中間者攻撃（AiTM）型のフィッシング詐欺から特権管理者アカウントを保護するため、SMS 確認コードや電話音声認証を禁止し、暗号学的にオリジンを検証する「フィッシング耐性のある多要素認証」のみをサインイン時に必須としたいと考えています。Microsoft Entra 条件付きアクセスの「認証強度」で要求すべき方式はどれですか。",
+    "options": [
+      "個人のメール アドレス宛てのワンタイム パスコード",
+      "セキュリティの質問（秘密の合言葉）",
+      "SMS テキスト メッセージによる 6 桁コード",
+      "パスキー（FIDO2 セキュリティ キー）または Windows Hello for Business"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "パスキー（FIDO2）や Windows Hello for Business、証明書ベース認証（CBA）は公開鍵暗号とドメイン バインディングに基づく「フィッシング耐性のある MFA」に分類され、偽サイトによるトークン窃取を防ぎます。SMS や音声通話はフィッシング耐性を持たないため特権保護には不適切です。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "ある部門のプロジェクト リーダーから「特定の SharePoint サイトだけ外部取引先のゲストを招待したいが、サイトの共有設定画面で外部共有オプションがグレーアウトして有効化できない」という相談がありました。原因として確認すべき Microsoft 365 の外部共有ガバナンスの原則はどれですか。",
+    "options": [
+      "個別サイトの外部共有設定は常にテナント全体設定より優先して上書きできる",
+      "Power BI 管理ポータルで外部共有を有効にしない限り SharePoint は共有できない",
+      "個別サイトの外部共有レベルは、テナント全体の SharePoint 外部共有設定および Entra 外部コラボレーション設定より緩くすることはできない",
+      "外部共有はクラシック コミュニケーション サイト以外では仕様上サポートされない"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "SharePoint の外部共有制御は階層構造になっており、テナント全体の共有スライダー（および Microsoft Entra の外部コラボレーション設定）が上限となります。テナント側で「既存ゲストのみ」や「組織内のみ」に制限されている場合、個別サイトだけそれを超えて緩和することはできません。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "人事異動に伴う迅速なアカウント運用のため、ヘルプデスク担当者に「すでに会社が契約・購入済みの Microsoft 365 および Copilot ライセンスをユーザーへ割り当て・解除する権限」のみを付与し、新規サブスクリプションの購入や法人クレジットカード・請求書の閲覧は一切できないようにしたい場合、割り当てるべきロールはどれですか。",
+    "options": [
+      "ライセンス管理者（License Administrator）",
+      "課金管理者（Billing Administrator）",
+      "グローバル閲覧者（Global Reader）",
+      "アプリケーション開発者（Application Developer）"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "ライセンス管理者は既存サブスクリプションのライセンスをユーザーやグループへ割り当て・削除・更新する操作のみに特化した最小権限ロールです。課金管理者はサブスクリプションの購入・数量変更や支払い方法・請求書の管理権限を持つため要件を超過します。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "グローバル展開する企業のテナントにおいて、東京支社のローカル IT 担当者に「東京支社に所属する従業員のパスワード リセットとユーザー情報管理」だけを許可し、ニューヨーク本社やロンドン支社の従業員アカウントには一切操作を行えないように制限したいと考えています。単一テナント内でこの委任スコープを実現する Microsoft Entra ID の機能はどれですか。",
+    "options": [
+      "配布リストの入れ子構成",
+      "管理単位（Administrative Units）",
+      "セルフサービス パスワード リセット（SSPR）の無効化",
+      "条件付きアクセスのネームド ロケーション"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Entra ID の管理単位（Administrative Units）は、特定の地域や部門のユーザー・グループ・デバイスを論理コンテナーにまとめ、ヘルプデスク管理者やライセンス管理者などのロール権限をその管理単位内のメンバーだけに限定（スコープ制限）できる機能です。"
+  },
+  {
+    "domain": 0,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "これまで全社 PC の Microsoft 365 Apps を「半期エンタープライズ チャネル」で運用してきましたが、Microsoft 365 Copilot の導入に伴い、IT 部門が月 1 回の予測可能なスケジュールで機能更新を検証・配信しつつ、デスクトップ アプリの最新 Copilot 機能を利用できるように変更します。移行先として最適な更新チャネルはどれですか。",
+    "options": [
+      "半期エンタープライズ チャネル（プレビューなし）の継続",
+      "Office LTSC 永続ライセンス固定チャネル",
+      "更新プログラムの完全無効化",
+      "月次エンタープライズ チャネル（Monthly Enterprise Channel）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "月次エンタープライズ チャネルは、毎月第 2 火曜日の年 12 回という予測可能なスケジュールで新機能とセキュリティ更新を提供しつつ、Microsoft 365 Copilot のデスクトップ機能をサポートするため、企業の統制と AI 活用を両立する推奨チャネルです。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "Microsoft 365 Copilot が社内ドキュメントやメールから回答を生成する際、単語が完全一致しない質問（例：「来期の関西エリア出店計画のリスクは？」に対して「大阪・京都新規店舗プロジェクト課題一覧.docx」を発見する）でも的確に関連情報を抽出できる技術基盤はどれですか。",
+    "options": [
+      "Exchange トランスポート ルールの正規表現一致",
+      "Microsoft Graph 上で機能するセマンティック インデックス（Semantic Index）",
+      "パブリック インターネット検索エンジンの公開クローラー",
+      "クライアント PC ローカルの Windows ごみ箱キャッシュ"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "セマンティック インデックス（Semantic Index for Copilot）は、Microsoft Graph のデータから文脈や概念的な意味のつながり（ベクトル表現）をマップ化し、クエリ実行時にユーザー自身のアクセス権限（ACL）をリアルタイムに検証しながら高精度なグラウンディングを実現します。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "セキュリティ委員会から「Microsoft 365 Copilot で Web 検索（Web グラウンディング）を許可すると、社内の機密企画書がそのまま外部の検索エンジンへ送信され、AI の再学習に利用されてしまうのではないか」という質問を受けました。Microsoft 365 Copilot の Web 検索の仕組みに関する正確な説明はどれですか。",
+    "options": [
+      "管理者がポリシーで Web 検索のオン・オフを制御でき、有効時もユーザー・テナント識別子を除去した検索キーワードのみが Bing へ送られ、基盤モデルの学習には使用されない",
+      "Web 検索を有効にすると SharePoint 内の全ファイルが自動的にパブリック Web インデックスへ公開される",
+      "Web 検索はテナント単位でもユーザー単位でも無効化する手段が存在しない",
+      "送信された検索クエリと社内添付ファイルはすべて外部広告ネットワークのターゲティング学習に永久保存される"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft 365 Copilot の Web グラウンディングはクラウド ポリシー等で管理者が制御でき、実行される際もプロンプトから生成された短い検索クエリのみがユーザーやテナントの ID を切り離した状態で安全に Bing 検索 API へ送られ、基盤 LLM のトレーニングには一切使用されません。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "全社へ Microsoft 365 Copilot を展開する直前の監査で、過去の古い SharePoint サイト数百件に過剰な共有設定が残っていることが判明しました。各サイトの権限見直しが完了するまでの暫定措置として、テナント全体検索と Copilot が参照できる対象を、情報システム部門が安全性を確認した「最大 100 個の承認済み SharePoint サイト」だけに一時的に限定する機能はどれですか。",
+    "options": [
+      "SharePoint ハブ サイトの関連付け",
+      "OneDrive の既知のフォルダー移動（KFM）",
+      "制限付き SharePoint 検索（Restricted SharePoint Search）",
+      "Exchange Online のアドレス帳ポリシー"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "制限付き SharePoint 検索（Restricted SharePoint Search: RSS）は、過剰共有の点検・是正を進める間の一時的な安全策として、全社検索と Microsoft 365 Copilot のインデックス参照先を管理者が許可リストに登録した最大 100 サイト（ユーザー自身が直近アクセス・所有するファイル等を除く全社横断検索範囲）に絞り込む機能です。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "M&A（企業買収）を検討する極秘プロジェクト用の SharePoint サイトがあります。プロジェクト メンバーが直接サイトを開いて共同編集する既存のアクセス権はそのまま維持しつつ、そのサイト内のドキュメントがテナント全体の Microsoft 365 Copilot の回答根拠や全社検索結果には一切浮上しないようにサイト単位で除外したい場合、構成すべき SharePoint Advanced Management（SAM）の機能はどれですか。",
+    "options": [
+      "サイトの読み取り専用ロック",
+      "ごみ箱の第 2 段階パージ",
+      "サイト テンプレートの抽出",
+      "コンテンツ検出の制限（Restricted Content Discovery: RCD）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "SharePoint Advanced Management のコンテンツ検出の制限（RCD）を特定サイトで有効にすると、サイトの既存アクセス権を変更して業務を止めることなく、そのサイトのコンテンツが Microsoft 365 Copilot の全社横断グラウンディングや組織全体の検索対象になることを防げます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "社内の役員会議資料には Microsoft Purview の秘密度ラベル「極秘（役員限定）」が付与されています。役員本人はファイルを開いて閲覧できますが、コンプライアンス規定により「このラベルが付いたファイルは Microsoft 365 Copilot による要約やプロンプト内での参照・処理の対象から完全に除外する」制御を強制したいと考えています。Microsoft Purview で構成すべき機能はどれですか。",
+    "options": [
+      "「Microsoft 365 Copilot および Copilot Chat」を場所に指定した Purview データ損失防止（DLP）ポリシー",
+      "Exchange Online の迷惑メール フィルター ポリシー",
+      "Microsoft Teams の通話品質ダッシュボード",
+      "Microsoft Entra のセルフサービス サインアップ設定"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Microsoft Purview DLP でポリシーの適用場所に「Microsoft 365 Copilot および Copilot Chat」を選択すると、特定の秘密度ラベルが付与されたドキュメント（または機密情報の種類）に対して、ユーザーが閲覧権限を持っていても Copilot による要約・処理・回答生成をブロックできます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "法務・コンプライアンス部門が、不正調査や訴訟対応（リーガル ホールド）に備えて「特定期間に対象ユーザーが Microsoft 365 Copilot へ入力したプロンプトと AI から返された応答の履歴」を証拠として検索・保全・エクスポートできるようにしたいと考えています。使用する Microsoft Purview のソリューションの組み合わせはどれですか。",
+    "options": [
+      "Microsoft Intune エンドポイント分析と Windows Update リング",
+      "Power BI 使用状況メトリックと SharePoint サイト テーマ",
+      "Microsoft Purview 監査（Audit）および電子情報開示（eDiscovery）",
+      "Microsoft Defender 脆弱性管理とファイアウォール規則"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft 365 Copilot とのプロンプトおよび応答のやり取りはユーザーのメールボックス領域内の Copilot 操作履歴として記録されるため、Microsoft Purview 監査で操作ログを追跡し、Purview 電子情報開示（eDiscovery）で検索・証拠保全（ホールド）・エクスポートを行えます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "社内データ ガバナンス規程により、「従業員と Microsoft 365 Copilot とのチャット履歴（プロンプトと応答）は 180 日間はユーザー自身でも完全消去できないよう保持し、180 日を経過したら自動的に完全削除する」というライフサイクルを自動化したいと考えています。構成すべき機能はどれですか。",
+    "options": [
+      "Microsoft Entra ID のパスワード有効期限ポリシー",
+      "Microsoft Purview の保持ポリシー（データ ライフサイクル管理）",
+      "SharePoint のチェックアウト必須設定",
+      "Teams のライブ キャプション言語設定"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Purview データ ライフサイクル管理の「保持ポリシー」では、対象場所に「Microsoft Copilot エクスペリエンス」を指定することで、プロンプトと応答履歴の一定期間の強制保持および期限到来後の自動削除を一元管理できます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "コンプライアンス担当者が、社内での Microsoft 365 Copilot の利用において、ハラスメントに該当する不適切な生成依頼や、インサイダー取引・社内行動規範違反を示唆する危険なプロンプト入力が行われていないかをポリシーで自動検知し、指定された調査担当者によるレビュー ワークフローを回したいと考えています。最適な機能はどれですか。",
+    "options": [
+      "Microsoft Purview カスタマー ロックボックス",
+      "SharePoint ストレージ クォータ管理",
+      "Microsoft Entra Connect Health",
+      "Microsoft Purview コミュニケーション コンプライアンス（Communication Compliance）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Microsoft Purview コミュニケーション コンプライアンスは、Teams や Exchange メールだけでなく Microsoft 365 Copilot のプロンプトと応答も検査対象に含めることができ、不適切表現・脅迫・機密漏洩・規制違反の兆候を機械学習分類子やキーワードで検出して監査レビューを実施できます。"
+  },
+  {
+    "domain": 1,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "従業員が Microsoft Entra の職場アカウントでサインインして Microsoft 365 Copilot または Microsoft 365 Copilot Chat を利用する際、「エンタープライズ データ保護（Enterprise Data Protection: EDP）」によって保証されるセキュリティおよびプライバシー要件として正しいものはどれですか。（2つ選択）",
+    "options": [
+      "ユーザーが入力したプロンプトは全世界のパブリック LLM モデルの事前学習データとしてリアルタイムに共有される",
+      "プロンプト、AI の応答、および参照された Microsoft Graph データが基盤となる大規模言語モデル（LLM）の学習に使用されることはない",
+      "Copilot を経由すると既存の SharePoint アクセス権限や Purview 秘密度ラベルの暗号化がすべて自動解除される",
+      "すべてのチャット履歴が匿名掲示板としてテナント外の一般コンシューマーと自動同期される",
+      "データは Microsoft 365 のサービス信頼境界内で保護され、保存時および転送時の暗号化とテナント間の論理分離が維持される"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "エンタープライズ データ保護（EDP）のもとでは、職場アカウントで利用する Copilot のプロンプトと応答、および Microsoft Graph データは顧客固有の資産として Microsoft 365 サービス境界内で暗号化・テナント分離され、基盤 LLM のトレーニングに使われることはありません。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "SharePoint 管理センターの「データ アクセス ガバナンス（DAG）」レポートを実行したところ、「組織内のすべてのユーザー」リンク等で広く共有されたままになっている部門サイトが多数見つかりました。IT 部門が独断で権限を削除して業務を止めるのではなく、各現場の責任者に現在の共有状況を確認させて不要な権限を整理させたい場合、活用すべき SharePoint Advanced Management の機能はどれですか。",
+    "options": [
+      "サイト アクセス レビュー（Site Access Reviews）の開始",
+      "テナント全体の SharePoint ライセンスの一括剥奪",
+      "全サイト コレクションの即時削除",
+      "DNS カスタム ドメインの切り離し"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "SharePoint Advanced Management のサイト アクセス レビュー機能を使用すると、DAG レポートで過剰共有リスクが検知された各サイトの「サイト所有者」へ通知を送り、業務実態を把握している所有者自身にアクセス権限の棚卸しと是正を委任できます。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "金融商品取引法の規制を受ける証券会社において、「法人営業（投資銀行）部門」と「株式リサーチ部門」の間で未公開情報のやり取りを法的に遮断（チャイニーズ ウォール）する必要があります。Teams チャットや SharePoint 共有だけでなく、Microsoft 365 Copilot が一方の部門の情報をもう一方の部門のユーザーへ回答すること自体も厳格に禁止する Microsoft Purview の機能はどれですか。",
+    "options": [
+      "秘密度ラベルの透かし（ウォーターマーク）挿入",
+      "メール フローの免責事項（ディスクレーマー）追記",
+      "情報バリア（Information Barriers）",
+      "サービス正常性アラート"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft Purview 情報バリア（Information Barriers）は、利益相反防止などの厳格な規制要件に基づき、定義された組織セグメント間の双方向コミュニケーション、検索、サイト共有、および Copilot によるセグメント横断のデータ参照をシステムレベルで遮断します。"
+  },
+  {
+    "domain": 1,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "SharePoint や OneDrive 上に保存されるファイルの中に「銀行口座番号」や「マイナンバー」が含まれていた場合、作成した社員が手動でラベルを選び忘れても、クラウド側で自動的に「社外秘（暗号化あり）」の秘密度ラベルを付与して過剰共有を防止したいと考えています。使用する機能はどれですか。",
+    "options": [
+      "ユーザーによる手動ラベル選択ガイドのみの配布",
+      "Microsoft Purview の自動ラベル付けポリシー（Auto-labeling policy）",
+      "Windows ディスク デフラグ スケジュール",
+      "Microsoft Forms のアンケート集計"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft Purview の自動ラベル付けポリシーを構成すると、SharePoint・OneDrive・Exchange 内のコンテンツを機密情報の種類（SIT）や学習可能な分類子でスキャンし、ユーザー操作に依存せず適切な秘密度ラベルと暗号化保護を自動適用できます（まずはシミュレーション モードで誤検知を確認してから本番適用可能です）。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "マーケティング担当者が、表記ゆれや欠損値を含む複数の大規模な売上 CSV ファイルと広告実績 Excel ブックを Microsoft 365 Copilot に渡し、熟練データ サイエンティストのように裏側で Python コードを段階的に自動生成・実行させて統計的な相関分析や異常値検知、グラフ作成まで行わせたいと考えています。呼び出すべき組み込み推論エージェントはどれですか。",
+    "options": [
+      "ファシリテーター（Facilitator）",
+      "インタプリター（Interpreter）",
+      "フォーム ビルダー（Forms Builder）",
+      "アナリスト（Analyst）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "「アナリスト（Analyst）」は、データ サイエンティストの思考プロセスを模した推論モデルと Python コード実行環境を備えた Microsoft 365 Copilot の推論エージェントであり、複雑なスプレッドシート群の前処理・定量分析・可視化を反復的に遂行します（長文の調査レポート作成には「リサーチャー（Researcher）」が適しています）。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "業務部門向けに、自社の旅費規程 SharePoint フォルダーと経費精算 API だけに特化して応答・処理を行うエージェントを Microsoft 365 Copilot 上に素早く追加したいと考えています。独自の基盤 LLM やオーケストレーターを自社でホスト・運用せず、Microsoft 365 Copilot 標準の基盤モデルとオーケストレーターをそのまま利用して指示・ナレッジ・アクションを定義するエージェント種別を何と呼びますか。",
+    "options": [
+      "宣言型エージェント（Declarative Agent）",
+      "カスタム エンジン エージェント（Custom Engine Agent）",
+      "オンプレミス ActiveX コントロール",
+      "スタンドアロン仮想マシン エージェント"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "宣言型エージェント（Declarative Agent）は、Microsoft 365 Copilot と同じ基盤モデル・オーケストレーター・エンタープライズ保護基盤の上で、カスタム指示（Instructions）、特定スコープのナレッジ、アクション（プラグイン）を宣言的に構成して拡張する軽量かつ標準的なエージェント形態です。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "品質管理チームの SharePoint サイト内にある「製品検査マニュアル」フォルダーと「不具合対応手順」フォルダーの 2 つだけをナレッジ範囲として指定した「SharePoint エージェント」を作成しました。別部署の一般社員がこのエージェントに質問した場合、アクセス権限はどのように動作しますか。",
+    "options": [
+      "エージェント作成者の権限が常に借用されるため、閲覧権限のない機密ファイルの中身まで全員に回答される",
+      "SharePoint エージェントを作成した瞬間にサイト全体の権限が自動的にパブリック公開へ切り替わる",
+      "指定されたフォルダー範囲のうち、質問したユーザー自身が SharePoint 上で閲覧権限を持っているファイルのみを根拠として回答が生成される",
+      "サイト所有者以外のユーザーは SharePoint エージェントに対して一切チャット入力を行えない"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "SharePoint エージェント（`.agent` ファイル）は指定したサイト・ドキュメント ライブラリ・フォルダーに参照範囲を絞り込めますが、実行時には必ず質問者本人の既存の SharePoint アクセス許可が強制されるため、権限のないファイルの内容が漏洩することはありません。"
+  },
+  {
+    "domain": 2,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "社内で利用している ServiceNow の IT ナレッジ記事や Confluence の技術仕様書など、Microsoft 365 外部のサードパーティ システムにある情報を Microsoft 365 Copilot の回答根拠に統合するため、「Copilot コネクタ（Microsoft Graph コネクタ）」を導入します。この方式がもたらす主なメリットはどれですか。（2つ選択）",
+    "options": [
+      "外部データソース側のアクセス制御リスト（ACL）を同期し、閲覧権限を持つユーザーにのみ該当情報を回答根拠として提示できる",
+      "外部システムのライセンス契約やネットワーク認証をすべて無効化して匿名スクレイピングを実行できる",
+      "取り込まれた外部データがセマンティック インデックスの対象となり、メールや SharePoint 資料とあわせて引用リンク付きで横断検索・要約できる",
+      "クライアント PC をインターネットから切断した完全オフライン状態でも外部 SaaS のリアルタイム更新を取得できる",
+      "基盤 LLM 自体が外部データで再学習され、他社テナントの Copilot からも同じ社内ナレッジを参照できるようになる"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Copilot コネクタ（Microsoft Graph コネクタ）は、サードパーティ製システムやオンプレミス共有のコンテンツを外部のアクセス権（ACL）を維持したまま Microsoft Graph およびセマンティック インデックスへ統合し、Microsoft 365 Copilot から出典リンク付きで安全に横断参照できるようにします。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "企業の AI ガバナンス方針に基づき、「外部ベンダーが公開している未承認のサードパーティ製エージェントを一般社員が勝手に追加することは禁止する一方、情報システム部門が審査・承認した自社開発の宣言型エージェントだけは営業本部のセキュリティ グループに自動展開してピン留めしたい」と考えています。この制御を一元的に行う管理場所はどれですか。",
+    "options": [
+      "Windows デバイス マネージャーのローカル ポリシー",
+      "Microsoft 365 管理センターの「Copilot」および「統合アプリ / エージェント」管理画面",
+      "個人の OneDrive ごみ箱設定",
+      "Exchange Online のメールボックス ストレージ制限"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Microsoft 365 管理センター（Copilot コントロール システムの統合アプリ / エージェント管理）では、外部ストア提供エージェントのブロック・許可制御、組織内カスタム エージェントの審査・公開承認、および特定のユーザーや Microsoft Entra グループへの割り当て・ピン留め展開を一元管理できます。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "経営陣から「Microsoft 365 Copilot の導入後、単に何人がログインしたかだけでなく、導入前の組織の準備状況、会議やメール処理で支援・削減された時間、部門別の定着トレンド、およびユーザー満足度サーベイを組み合わせた投資対効果（ビジネス インパクト）を可視化してほしい」と依頼されました。活用すべき分析機能はどれですか。",
+    "options": [
+      "Microsoft Entra サインイン ログの生データ CSV",
+      "Exchange メール配信トレース レポート",
+      "SharePoint ごみ箱容量レポート",
+      "Viva Insights の Microsoft Copilot ダッシュボード（Copilot Analytics）"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Viva Insights を基盤とする Microsoft Copilot ダッシュボード（Copilot Analytics）は、導入準備（Readiness）・採用定着率（Adoption）・業務への影響と削減時間推計（Impact）・ユーザー感情アンケート（Sentiment）を統合的に可視化し、組織の AI 活用度と ROI 評価を支援します。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "standard",
+    "text": "カスタマー サクセス部門のエース社員が作成した「顧客との定例会議トランスクリプトから課題・競合動向・次週提案事項を定型フォーマットで抽出する高精度なプロンプト」を、自部門のチーム全員が Microsoft Teams や Copilot Chat 上でいつでも呼び出して再利用できるように標準化したいと考えています。最も適した機能はどれですか。",
+    "options": [
+      "Copilot プロンプト ギャラリー（Prompt Gallery）でのプロンプト保存とチームへの共有",
+      "Microsoft Purview の電子情報開示ケースへの登録",
+      "Microsoft Intune のコンプライアンス ポリシー配布",
+      "条件付きアクセスでのサインイン頻度制御"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Copilot プロンプト ギャラリーを使用すると、Microsoft 提供の推奨プロンプトを探せるだけでなく、ユーザー自身が作成した有用なプロンプトを保存し、特定の Microsoft Teams チーム等と共有して部門内のベスト プラクティスとして定着させることができます。"
+  },
+  {
+    "domain": 2,
+    "multi": true,
+    "difficulty": "standard",
+    "text": "適格な Microsoft 365 サブスクリプションに標準で含まれる追加費用なしの「Microsoft 365 Copilot Chat（Web グラウンディング）」だけでは利用できず、有償の「Microsoft 365 Copilot」ユーザー ライセンスを割り当てることで利用可能になる機能はどれですか。（2つ選択）",
+    "options": [
+      "エンタープライズ データ保護（EDP）が適用された状態での公開 Web 情報に基づくチャット質問応答",
+      "自分の Outlook メール、Teams 会議・チャット、SharePoint / OneDrive ファイルを横断参照する職場（Work）データ グラウンディング",
+      "Microsoft Entra 職場アカウントによるシングル サインオン",
+      "デスクトップ版 Word、Excel、PowerPoint、Outlook、および Teams 会議画面内に直接統合されたアプリ内 Copilot 機能",
+      "プロンプト ギャラリー内のサンプル プロンプトの閲覧"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "標準付属の無料版 Microsoft 365 Copilot Chat は EDP で保護された Web ベース チャット（および従量課金設定時のエージェント利用）を提供しますが、Microsoft Graph 上の社内メール・会議・ファイルに根差した Work グラウンディングと、Word・Excel・PowerPoint・Outlook・Teams 等のアプリ内組み込み Copilot には Microsoft 365 Copilot ライセンスが必要です。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "全社員に月額固定の Microsoft 365 Copilot ライセンスを配布するのではなく、総務や店舗スタッフには従量課金制（Pay-As-You-Go）で社内規定用の SharePoint エージェントや Copilot Chat エージェントを使わせたいと考えています。ただし、特定の部門グループだけに利用を限定し、毎月の予算上限を設けて想定外のコスト超過を確実に防ぐには、Microsoft 365 管理センターで何を構成すべきですか。",
+    "options": [
+      "全ユーザーへの試用版ライセンスの無期限自動更新",
+      "Exchange メールボックスの送受信サイズ上限変更",
+      "Azure サブスクリプションを関連付けた Copilot 従量課金の「課金ポリシー（予算上限と対象グループ指定）」",
+      "SharePoint サイトの記憶域制限の手動縮小"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Microsoft 365 管理センターの「Copilot > 課金と使用状況」で Azure サブスクリプションとリソース グループを紐づけた「課金ポリシー（Billing policy）」を構成すると、従量課金エージェントを利用できる対象セキュリティ グループの絞り込みと、月次予算上限（上限到達時の制限）および通知しきい値を細かくガバナンスできます。"
+  },
+  {
+    "domain": 2,
+    "multi": false,
+    "difficulty": "hard",
+    "text": "ある従業員に Microsoft 365 Copilot ライセンスを割り当てて 48 時間以上経過しました。ブラウザから Microsoft 365 Copilot Chat（職場タブを含む）は正常に利用できていますが、PC のデスクトップ版 Word や Excel（最新チャネル）のリボンに Copilot アイコンが一切表示されません。ライセンス更新ボタンを押しても解消しない場合、管理者が真っ先に確認すべきクライアント側のポリシー設定はどれですか。",
+    "options": [
+      "OneDrive ごみ箱の保持日数設定",
+      "グループ ポリシーまたはクラウド ポリシーで「コンテンツを分析する接続エクスペリエンス」等のプライバシー設定が無効化されていないか",
+      "Teams のカスタム背景画像のアップロード制限",
+      "Exchange Online の自動応答（不在通知）設定"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Web 版では動作するのに最新チャネル／月次エンタープライズ チャネルのデスクトップ版 Microsoft 365 Apps にだけ Copilot が表示されない代表的な原因は、Office のプライバシー ポリシー（特に「コンテンツを分析する接続エクスペリエンス」などの接続エクスペリエンス設定）が GPO やクラウド ポリシーで無効化されていることです。"
+  }
+]}};
 let currentExamKey = "AB-900";
 let state = null;
 let timerHandle = null;
