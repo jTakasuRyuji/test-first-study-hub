@@ -5,10 +5,10 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F%20GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/jTakasuRyuji)
 
 > [!TIP]
-> **書籍『[テストファースト学習法](https://link.amazon/B0glPPFUI)』（Amazon）公式コンパニオン・全34資格・1,134問CBTハブ（GitHub Pages）**  
+> **書籍『[テストファースト学習法](https://link.amazon/B0glPPFUI)』（Amazon）公式コンパニオン・全42資格・2,754問CBTハブ（GitHub Pages）**  
 > 👉 **[テスト勉強の入口を開く（GitHub Pages ポータル）](https://jtakasuryuji.github.io/test-first-study-hub/)**
 
-参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全34資格・1,134問** の統合学習ガイド＆本番CBTスプリントハブです。
+参考書を最初から最後まで読む「フルスキャン」をやめ、**「まず10問解く → 6象限で仕分け → AI弱点分析＆リベンジ」** のフィードバックループで合格ライン+20%（良品ゾーン）を目指す、**全42資格・2,754問** の統合学習ガイド＆本番CBTスプリントハブです。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 収録資格一覧（全34資格・合計1,134問）
+## 収録資格一覧（全34資格・合計2,754問）
 
 | カテゴリ | 資格 | 難易度 | 問題数 | CBT模擬試験（GitHub Pages） | 学習ガイド |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -58,35 +58,35 @@
 | **AWS** | AIF-C01 | 🌶️ Essential | 65問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/aws/aif-c01/) | [README](./exams/aws/aif-c01/README.md) |
 | **Azure** | AZ-900 | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-900/) | [README](./exams/azure/az-900/README.md) |
 | **Azure** | AZ-104 | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-104/) | [README](./exams/azure/az-104/README.md) |
-| **Azure** | AZ-305（10問チェック専用） | 🌶️🌶️🌶️🌶️ Expert | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
+| **Azure** | AZ-305 | 🌶️🌶️🌶️🌶️ Expert | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/az-305/) | [README](./exams/azure/az-305/README.md) |
 | **Google Cloud** | CDL | 🌶️ Essential | 64問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/cdl/) | [README](./exams/google-cloud/cdl/README.md) |
-| **Google Cloud** | ACE | 🌶️🌶️ Associate | 54問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/ace/) | [README](./exams/google-cloud/ace/README.md) |
-| **Google Cloud** | PCA（10問チェック専用） | 🌶️🌶️🌶️ Pro | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
+| **Google Cloud** | ACE | 🌶️🌶️ Associate | 56問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/ace/) | [README](./exams/google-cloud/ace/README.md) |
+| **Google Cloud** | PCA | 🌶️🌶️🌶️ Pro | 55問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/pca/) | [README](./exams/google-cloud/pca/README.md) |
 | **FP技能検定** | FP3級（画面電卓付） | 🌶️ Essential | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade3/) | [README](./exams/fp/grade3/README.md) |
 | **FP技能検定** | FP2級（画面電卓付） | 🌶️🌶️ Associate | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/fp/grade2/) | [README](./exams/fp/grade2/README.md) |
 | **IPA 情報処理** | ITパスポート（2027新制度対応） | 🌶️ Essential | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/ip/) | [README](./exams/ipa/ip/README.md) |
-| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 🌶️🌶️ Associate | 80問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
-| **CompTIA** | Tech+ (FC0-U71) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/tech-plus/) | [README](./exams/comptia/tech-plus/README.md) |
-| **CompTIA** | A+ (Core 1+2 統合) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/a-plus/) | [README](./exams/comptia/a-plus/README.md) |
-| **CompTIA** | Network+ (N10-009) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
-| **CompTIA** | Project+ (PK0-005) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
-| **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
-| **Azure** | AI-901 (AI-900後継) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ai-901/) | [README](./exams/azure/ai-901/README.md) |
-| **Google Cloud** | Generative AI Leader | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/genai-leader/) | [README](./exams/google-cloud/genai-leader/README.md) |
-| **GitHub** | GitHub Foundations (GH-900) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-900/) | [README](./exams/github/gh-900/README.md) |
-| **GitHub** | GitHub Copilot (GH-300) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-300/) | [README](./exams/github/gh-300/README.md) |
+| **IPA 情報処理** | 基本情報技術者（FE 科目A+B） | 🌶️🌶️ Associate | 82問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/fe/) | [README](./exams/ipa/fe/README.md) |
+| **CompTIA** | Tech+ (FC0-U71) | 🌶️ Essential | 75問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/tech-plus/) | [README](./exams/comptia/tech-plus/README.md) |
+| **CompTIA** | A+ (Core 1+2 統合) | 🌶️ Essential | 90問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/a-plus/) | [README](./exams/comptia/a-plus/README.md) |
+| **CompTIA** | Network+ (N10-009) | 🌶️🌶️ Associate | 90問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/network-plus/) | [README](./exams/comptia/network-plus/README.md) |
+| **CompTIA** | Project+ (PK0-005) | 🌶️ Essential | 90問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/comptia/project-plus/) | [README](./exams/comptia/project-plus/README.md) |
+| **IPA 情報処理** | 情報セキュリティマネジメント (SG) | 🌶️🌶️ Associate | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ipa/sg/) | [README](./exams/ipa/sg/README.md) |
+| **Azure** | AI-901 (AI-900後継) | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ai-901/) | [README](./exams/azure/ai-901/README.md) |
+| **Google Cloud** | Generative AI Leader | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/google-cloud/genai-leader/) | [README](./exams/google-cloud/genai-leader/README.md) |
+| **GitHub** | GitHub Foundations (GH-900) | 🌶️ Essential | 68問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-900/) | [README](./exams/github/gh-900/README.md) |
+| **GitHub** | GitHub Copilot (GH-300) | 🌶️🌶️ Associate | 68問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/github/gh-300/) | [README](./exams/github/gh-300/README.md) |
 | **Anthropic Claude** | Claude Associate (CCAO-F) | 🌶️ Essential | 70問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-ccao/) | [README](./exams/ai/claude-ccao/README.md) |
-| **Anthropic Claude** | Claude Architect (CCA-F) | 🌶️🌶️ Associate | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-cca/) | [README](./exams/ai/claude-cca/README.md) |
-| **国内AI** | 生成AIパスポート（2027新シラバス） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/genai-passport/) | [README](./exams/ai/genai-passport/README.md) |
-| **Microsoft Learn** | DP-900 (Azure Data Fundamentals) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/dp-900/) | [README](./exams/azure/dp-900/README.md) |
-| **Microsoft Learn** | SC-900 (Security, Compliance & ID) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/sc-900/) | [README](./exams/azure/sc-900/README.md) |
-| **Microsoft Learn** | PL-900 (Power Platform Fundamentals) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/pl-900/) | [README](./exams/azure/pl-900/README.md) |
-| **Microsoft Learn** | AB-900 (M365 Copilot & Agent / 旧MS-900後継) | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ab-900/) | [README](./exams/azure/ab-900/README.md) |
-| **DX・IT基礎 (Lv1)** | Python 3 エンジニア認定基礎試験 | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/python3-basic/) | [README](./exams/dx/python3-basic/README.md) |
-| **DX・IT基礎 (Lv1)** | DS検定（リテラシーレベル） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/ds-literacy/) | [README](./exams/dx/ds-literacy/README.md) |
-| **DX・IT基礎 (Lv1)** | JDLA G検定 | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/g-kentei/) | [README](./exams/dx/g-kentei/README.md) |
-| **DX・IT基礎 (Lv1)** | LinuC レベル 1（101/102 統合） | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/linuc-1/) | [README](./exams/dx/linuc-1/README.md) |
-| **DX・IT基礎 (Lv1)** | ITIL 4 Foundation | 🌶️ Essential | 15問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/itil4-foundation/) | [README](./exams/dx/itil4-foundation/README.md) |
+| **Anthropic Claude** | Claude Architect (CCA-F) | 🌶️🌶️ Associate | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/claude-cca/) | [README](./exams/ai/claude-cca/README.md) |
+| **国内AI** | 生成AIパスポート（2027新シラバス） | 🌶️ Essential | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/ai/genai-passport/) | [README](./exams/ai/genai-passport/README.md) |
+| **Microsoft Learn** | DP-900 (Azure Data Fundamentals) | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/dp-900/) | [README](./exams/azure/dp-900/README.md) |
+| **Microsoft Learn** | SC-900 (Security, Compliance & ID) | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/sc-900/) | [README](./exams/azure/sc-900/README.md) |
+| **Microsoft Learn** | PL-900 (Power Platform Fundamentals) | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/pl-900/) | [README](./exams/azure/pl-900/README.md) |
+| **Microsoft Learn** | AB-900 (M365 Copilot & Agent / 旧MS-900後継) | 🌶️ Essential | 50問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/azure/ab-900/) | [README](./exams/azure/ab-900/README.md) |
+| **DX・IT基礎 (Lv1)** | Python 3 エンジニア認定基礎試験 | 🌶️ Essential | 40問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/python3-basic/) | [README](./exams/dx/python3-basic/README.md) |
+| **DX・IT基礎 (Lv1)** | DS検定（リテラシーレベル） | 🌶️ Essential | 100問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/ds-literacy/) | [README](./exams/dx/ds-literacy/README.md) |
+| **DX・IT基礎 (Lv1)** | JDLA G検定 | 🌶️ Essential | 160問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/g-kentei/) | [README](./exams/dx/g-kentei/README.md) |
+| **DX・IT基礎 (Lv1)** | LinuC レベル 1（101/102 統合） | 🌶️ Essential | 60問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/linuc-1/) | [README](./exams/dx/linuc-1/README.md) |
+| **DX・IT基礎 (Lv1)** | ITIL 4 Foundation | 🌶️ Essential | 40問 | [試験開始](https://jtakasuryuji.github.io/test-first-study-hub/exams/dx/itil4-foundation/) | [README](./exams/dx/itil4-foundation/README.md) |
 
 ---
 
